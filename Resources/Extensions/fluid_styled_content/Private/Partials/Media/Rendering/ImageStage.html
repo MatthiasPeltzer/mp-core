@@ -11,10 +11,10 @@
                 <source media="(min-width: 0)" srcset="{f:uri.image(image: file, cropVariant: 'xsmall', maxWidth: 543, fileExtension: 'webp')}" type="image/webp">
                 <f:if condition="{data.image_zoom}">
                     <f:then>
-                        <f:image additionalAttributes="{fetchpriority:'high'}" class="figure-img img-fluid" cropVariant="default" data="{bs-target: '#Carousel-{data.uid}'}" fileExtension="webp" image="{file}" maxWidth="{data.imagewidth}"/>
+                        <img alt="{file.alternative}" class="figure-img img-fluid" data-bs-target="#Carousel-{data.uid}" fetchpriority="high" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', maxWidth: data.imagewidth)}">
                     </f:then>
                     <f:else>
-                        <f:image additionalAttributes="{fetchpriority:'high'}" class="figure-img img-fluid" cropVariant="default" fileExtension="webp" image="{file}" maxWidth="{data.imagewidth}"/>
+                        <img alt="{file.alternative}" class="figure-img img-fluid" fetchpriority="high" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', maxWidth: data.imagewidth)}">
                     </f:else>
                 </f:if>
             </picture>
@@ -30,10 +30,10 @@
                 <source media="(min-width: 0)" srcset="{f:uri.image(image: file, cropVariant: 'xsmall', maxWidth: 576, fileExtension: 'webp')}" type="image/webp">
                 <f:if condition="{data.image_zoom}">
                     <f:then>
-                        <f:image additionalAttributes="{fetchpriority:'high'}" class="figure-img img-fluid" cropVariant="default" data="{bs-target: '#Carousel-{data.uid}'}" fileExtension="webp" image="{file}" maxWidth="1920"/>
+                        <img alt="{file.alternative}" class="figure-img img-fluid" data-bs-target="#Carousel-{data.uid}" fetchpriority="high" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', maxWidth: 1920)}">
                     </f:then>
                     <f:else>
-                        <f:image additionalAttributes="{fetchpriority:'high'}" class="figure-img img-fluid" cropVariant="default" fileExtension="webp" image="{file}" maxWidth="1920"/>
+                        <img alt="{file.alternative}" class="figure-img img-fluid" fetchpriority="high" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', maxWidth: 1920)}">
                     </f:else>
                 </f:if>
             </picture>

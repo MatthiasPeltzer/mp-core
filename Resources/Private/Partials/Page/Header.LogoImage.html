@@ -8,7 +8,7 @@
     <f:then>
         <f:if condition="{preferSvg}">
             <f:then><mpc:svgInline src="{logoFile}" class="{imageClass}" additionalAttributes="{aria-hidden:'true'}"/></f:then>
-            <f:else><f:image src="{logoFile}" maxHeight="{resolvedMaxHeight}" /></f:else>
+            <f:else><img alt="" class="{imageClass}" src="{f:uri.image(src: logoFile, maxHeight: resolvedMaxHeight)}"></f:else>
         </f:if>
     </f:then>
     <f:else>

@@ -54,13 +54,13 @@
                                                                         <ul class="image-upload-preview">
                                                                             <f:for each="{formValue.value}" as="value">
                                                                                 <li class="image-{value.originalResource.extension}">
-                                                                                    <f:image image="{value}" maxWidth="{formValue.element.properties.imageMaxWidth}" maxHeight="{formValue.element.properties.imageMaxHeight}" alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}"/>
+                                                                                    <img alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}" src="{f:uri.image(image: value, maxWidth: formValue.element.properties.imageMaxWidth, maxHeight: formValue.element.properties.imageMaxHeight)}">
                                                                                 </li>
                                                                             </f:for>
                                                                         </ul>
                                                                     </f:then>
                                                                     <f:else>
-                                                                        <f:image image="{formValue.value}" maxWidth="{formValue.element.properties.imageMaxWidth}" maxHeight="{formValue.element.properties.imageMaxHeight}" alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}"/>
+                                                                        <img alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}" src="{f:uri.image(image: formValue.value, maxWidth: formValue.element.properties.imageMaxWidth, maxHeight: formValue.element.properties.imageMaxHeight)}">
                                                                     </f:else>
                                                                 </f:if>
                                                             </f:then>

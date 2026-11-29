@@ -28,13 +28,13 @@
                     <f:then>
                         <f:alias map="{mpc:format.json.decode(json: newsItem.mediaPreviews.0.originalResource.properties.crop)}">
                             <picture data-aspectratio-xl="{default.selectedRatio}" data-aspectratio-lg="{large.selectedRatio}" data-aspectratio-md="{medium.selectedRatio}" data-aspectratio-sm="{small.selectedRatio}" data-aspectratio-xs="{xsmall.selectedRatio}">
-                                <f:image src="{newsItem.mediaPreviews.0.originalResource.properties.uid}" maxWidth="575" cropVariant="default" fileExtension="webp" treatIdAsReference="1" class="figure-img img-fluid rounded" loading="lazy" decoding="async"/>
+                                <img alt="{newsItem.mediaPreviews.0.originalResource.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(src: newsItem.mediaPreviews.0.originalResource.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', maxWidth: 575)}">
                             </picture>
                         </f:alias>
                     </f:then>
                     <f:else>
                         <f:if condition="{settings.displayDummyIfNoMedia}">
-                            <f:image class="img-dummy figure-img img-fluid rounded" src="{settings.list.media.dummyImage}" alt="{mediaElement.originalResource.title}" fileExtension="webp" maxWidth="{settings.list.media.image.maxWidth}" maxHeight="{settings.list.media.image.maxHeight}"/>
+                            <img alt="{mediaElement.originalResource.title}" class="img-dummy figure-img img-fluid rounded" src="{f:uri.image(src: settings.list.media.dummyImage, fileExtension: 'webp', maxWidth: settings.list.media.image.maxWidth, maxHeight: settings.list.media.image.maxHeight)}">
                         </f:if>
                     </f:else>
                 </f:if>

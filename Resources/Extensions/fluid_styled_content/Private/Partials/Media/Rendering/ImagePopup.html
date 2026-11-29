@@ -22,7 +22,7 @@
                     <div class="row g-0">
                         <figure class="image figure">
                             <picture>
-                                <f:image class="figure-img img-fluid rounded" crop="false" decoding="async" fileExtension="webp" image="{file}" loading="lazy" maxWidth="1920"/>
+                                <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, crop: 'false', fileExtension: 'webp', maxWidth: 1920)}">
                             </picture>
                             <f:if condition="{file.description} || {file.properties.caption} || {file.properties.copyright}">
                                 <figcaption class="image-caption">

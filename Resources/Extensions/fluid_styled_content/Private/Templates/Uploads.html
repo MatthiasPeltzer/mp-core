@@ -130,7 +130,7 @@
                                 <f:if condition="{f:uri.image(src: 'file:{f:if(condition: file.originalFile, then: \'file:{file.originalFile.uid}\', else: \'file:{file.uid}\')}')} != '/'">
                                     <f:then>
                                         <a class="d-block" href="{file.publicUrl}" download="" {f:if(condition:data.target,then: ' target="{data.target}"')}{f:if(condition: file.title, then: ' title="{file.title}"')}>
-                                        <f:media file="{file}" width="64" class="figure-img img-fluid rounded" alt="{file.alternative}"/>
+                                        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, width: 64)}" width="64">
                                         </a>
                                     </f:then>
                                     <f:else>

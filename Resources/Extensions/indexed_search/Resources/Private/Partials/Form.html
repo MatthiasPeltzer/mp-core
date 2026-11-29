@@ -26,10 +26,12 @@
           <div class="input-group">
             <f:if condition="{settings.autosuggest}">
               <f:then>
-                <f:form.textfield name="search[sword]" value="{sword}" id="tx-indexedsearch-searchbox-sword" class="form-control tx-indexedsearch-searchbox-sword"
-                  additionalAttributes="{role: 'combobox', autocomplete: 'off'}"
-                  aria="{expanded: 'false', controls: 'tx-indexedsearch-suggest-list', autocomplete: 'list'}"
-                  data="{autosuggest-url: searchSuggestUri, suggest-header: searchSuggestHeader}" />
+                <div class="tx-indexedsearch-combobox" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="tx-indexedsearch-suggest-list">
+                  <f:form.textfield name="search[sword]" value="{sword}" id="tx-indexedsearch-searchbox-sword" class="form-control tx-indexedsearch-searchbox-sword"
+                    additionalAttributes="{autocomplete: 'off'}"
+                    aria="{controls: 'tx-indexedsearch-suggest-list', autocomplete: 'list'}"
+                    data="{autosuggest-url: searchSuggestUri, suggest-header: searchSuggestHeader}" />
+                </div>
               </f:then>
               <f:else>
                 <f:form.textfield name="search[sword]" value="{sword}" id="tx-indexedsearch-searchbox-sword" class="form-control tx-indexedsearch-searchbox-sword"

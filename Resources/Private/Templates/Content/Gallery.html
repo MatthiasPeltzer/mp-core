@@ -223,26 +223,26 @@
 
 <f:section name="GallerySingle">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '0', bs-target: '#galleryCarousel-0'}" decoding="async" fileExtension="webp" height="731c" image="{file}" loading="lazy" maxHeight="731" maxWidth="1300" width="1300c"/>
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="0" data-bs-target="#galleryCarousel-0" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
     </picture>
 </f:section>
 
 <f:section name="GalleryTiles">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="153c" image="{file}" loading="lazy" maxHeight="153" maxWidth="272" width="272c"/>
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '153c', maxHeight: 153, maxWidth: 272, width: '272c')}">
     </picture>
 </f:section>
 
 <f:section name="GallerySlide">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
         <f:if condition="{data.gallery_columns} == '1'">
-            <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="731c" image="{file}" loading="lazy" maxHeight="731" maxWidth="1300" width="1300c"/>
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
         </f:if>
         <f:if condition="{data.gallery_columns} == '2'">
-            <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="366c" image="{file}" loading="lazy" maxHeight="366" maxWidth="650" width="650c"/>
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '366c', maxHeight: 366, maxWidth: 650, width: '650c')}">
         </f:if>
         <f:if condition="{data.gallery_columns} == '3' || {data.gallery_columns} == '4'">
-            <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="310c" image="{file}" loading="lazy" maxHeight="310" maxWidth="551" width="551c"/>
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '310c', maxHeight: 310, maxWidth: 551, width: '551c')}">
         </f:if>
     </picture>
 </f:section>
@@ -250,7 +250,7 @@
 <f:section name="GalleryThumb">
     <figure class="figure">
         <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-            <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="675c" loading="lazy" maxHeight="675c" maxWidth="1200c" src="{file.properties.uid}" treatIdAsReference="1" width="1200c"/>
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '675c', maxHeight: '675c', maxWidth: '1200c', width: '1200c')}">
         </picture>
         <f:if condition="{file.properties.caption}">
             <figcaption class="figure-caption">
@@ -293,7 +293,7 @@
 
 <f:section name="GalleryThumbnail">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <f:image class="figure-img img-fluid rounded" cropVariant="default" data="{bs-slide-to: '{i.index}', bs-target: '#galleryCarousel-{data.uid}'}" decoding="async" fileExtension="webp" height="225c" loading="lazy" maxHeight="225c" maxWidth="400c" src="{file.properties.uid}" treatIdAsReference="1" width="400c"/>
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '225c', maxHeight: '225c', maxWidth: '400c', width: '400c')}">
     </picture>
 </f:section>
 
@@ -301,7 +301,7 @@
     <div class="image-wrapper-original image figure">
         <figure class="image figure">
             <picture>
-                <f:image class="figure-img img-fluid rounded" crop="false" decoding="async" fileExtension="webp" loading="lazy" maxWidth="1920" src="{file.uid}" treatIdAsReference="1"/>
+                <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(src: file.uid, treatIdAsReference: 1, crop: 'false', fileExtension: 'webp', maxWidth: 1920)}">
             </picture>
             <f:if condition="{file.properties.caption}">
                 <figcaption class="figure-caption">

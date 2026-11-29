@@ -81,6 +81,8 @@ class Autosuggest {
    */
   constructor(input) {
     this.input = input;
+    this.combobox =
+      input.closest('[role="combobox"]') instanceof HTMLElement ? input.closest('[role="combobox"]') : input;
     this.endpoint = input.dataset.autosuggestUrl;
     this.pagesHeading = input.dataset.suggestHeader || '';
     this.listbox = document.getElementById(input.getAttribute('aria-controls'));
@@ -138,7 +140,11 @@ class Autosuggest {
     });
 
     document.addEventListener('click', (event) => {
-      if (!this.input.contains(event.target) && !this.listbox.contains(event.target)) {
+      const target = event.target;
+      if (!(target instanceof Node)) {
+        return;
+      }
+      if (!this.combobox.contains(target) && !this.listbox.contains(target)) {
         this.close();
       }
     });
@@ -270,7 +276,7 @@ class Autosuggest {
    * @param {KeyboardEvent} event
    */
   onKeydown(event) {
-    const isOpen = this.input.getAttribute('aria-expanded') === 'true';
+    const isOpen = this.combobox.getAttribute('aria-expanded') === 'true';
 
     switch (event.key) {
       case 'ArrowDown':
@@ -369,13 +375,13 @@ class Autosuggest {
 
   open() {
     this.listbox.hidden = false;
-    this.input.setAttribute('aria-expanded', 'true');
+    this.combobox.setAttribute('aria-expanded', 'true');
   }
 
   close() {
     this.controller?.abort();
     this.listbox.hidden = true;
-    this.input.setAttribute('aria-expanded', 'false');
+    this.combobox.setAttribute('aria-expanded', 'false');
     this.input.removeAttribute('aria-activedescendant');
     this.activeIndex = -1;
     this.options.forEach((option) => {

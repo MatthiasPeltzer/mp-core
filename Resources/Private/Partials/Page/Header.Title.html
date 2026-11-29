@@ -52,7 +52,7 @@
                         <source media="(min-width: 768px)" srcset="{f:uri.image(image: file, cropVariant: 'medium', maxWidth: 992, fileExtension: 'webp')}" type="image/webp">
                         <source media="(min-width: 576px)" srcset="{f:uri.image(image: file, cropVariant: 'small', maxWidth: 768, fileExtension: 'webp')}" type="image/webp">
                         <source media="(min-width: 0)" srcset="{f:uri.image(image: file, cropVariant: 'xsmall', maxWidth: 576, fileExtension: 'webp')}" type="image/webp">
-                        <f:image additionalAttributes="{fetchpriority:'high'}" class="figure-img img-fluid" cropVariant="default" fileExtension="webp" image="{file}" maxWidth="1920"/>
+                        <img alt="{file.alternative}" class="figure-img img-fluid" fetchpriority="high" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', maxWidth: 1920)}">
                     </picture>
                 </f:alias>
             </div>

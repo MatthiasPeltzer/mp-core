@@ -97,7 +97,7 @@
                                                 </div>
                                             </td>
                                             <td class="col-title-flexible">
-                                                <f:image src="{l.icon}" />
+                                                <img alt="" src="{f:uri.image(src: l.icon)}">
                                                 <f:format.crop maxCharacters="{backendUserTitleLength}" respectHtml="false">{l.item_title}</f:format.crop>
                                             </td>
                                             <f:switch expression="{mode}">

@@ -70,12 +70,12 @@
                                             <f:if condition="{xsmall.selectedRatio} == 'NaN'">
                                                 <f:then>
                                                     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-                                                        <f:image class="figure-img img-fluid rounded" cropVariant="default" image="{file}" loading="lazy" decoding="async" fileExtension="webp" width="{f:if(condition:'{data.grid_columns} != 1', then:'640c', else: '1920c')}" height="{f:if(condition:'{data.grid_columns} != 1', then:'360c', else: '1080c')}"/>
+                                                        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', width: '{f:if(condition:\'{data.grid_columns} != 1\', then:\'640c\', else: \'1920c\')}', height: '{f:if(condition:\'{data.grid_columns} != 1\', then:\'360c\', else: \'1080c\')}')}">
                                                     </picture>
                                                 </f:then>
                                                 <f:else>
                                                     <picture data-aspectratio-lg="{xsmall.selectedRatio}" data-aspectratio-md="{xsmall.selectedRatio}" data-aspectratio-sm="{xsmall.selectedRatio}" data-aspectratio-xl="{xsmall.selectedRatio}" data-aspectratio-xs="{xsmall.selectedRatio}">
-                                                        <f:image class="figure-img img-fluid rounded" cropVariant="xsmall" image="{file}" loading="lazy" decoding="async" fileExtension="webp" maxWidth="{f:if(condition:'{data.grid_columns} != 1', then:'640', else: '1920')}"/>
+                                                        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'xsmall', fileExtension: 'webp', maxWidth: '{f:if(condition:\'{data.grid_columns} != 1\', then:\'640\', else: \'1920\')}')}">
                                                     </picture>
                                                 </f:else>
                                             </f:if>

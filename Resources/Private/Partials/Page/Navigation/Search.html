@@ -30,7 +30,9 @@
                 <label class="visually-hidden" for="header-search-input{searchIdSuffix}">{f:translate(key: 'search.inputLabel', extensionName: 'mp_core')}</label>
                 <f:if condition="{site.settings.search.autosuggest}">
                     <f:then>
-                        <input class="form-control" id="header-search-input{searchIdSuffix}" maxlength="300" name="tx_indexedsearch_pi2[search][sword]" type="search" value="" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="header-search-suggest-list{searchIdSuffix}" data-autosuggest-url="{searchPageUri}" data-suggest-header="{f:translate(key: 'search.suggestHeader', extensionName: 'mp_core')}">
+                        <div class="tx-indexedsearch-combobox" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="header-search-suggest-list{searchIdSuffix}">
+                            <input class="form-control" id="header-search-input{searchIdSuffix}" maxlength="300" name="tx_indexedsearch_pi2[search][sword]" type="search" value="" autocomplete="off" aria-autocomplete="list" aria-controls="header-search-suggest-list{searchIdSuffix}" data-autosuggest-url="{searchPageUri}" data-suggest-header="{f:translate(key: 'search.suggestHeader', extensionName: 'mp_core')}">
+                        </div>
                     </f:then>
                     <f:else>
                         <input class="form-control" id="header-search-input{searchIdSuffix}" maxlength="300" name="tx_indexedsearch_pi2[search][sword]" type="search" value="" autocomplete="off">
