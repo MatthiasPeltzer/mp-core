@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.2] - 2026-12-05
+
+### Accessibility
+
+- Skip link (“jump to content”): use theme body background so focused link has readable contrast in light mode.
+- Gallery Swiper: avoid duplicate NVDA announcements of image alt text (live region omits alt-derived titles; thumb button graphics are decorative; disable Swiper wrapper `aria-live`).
+- Content Swiper (`SwiperSlider`): same live-region rules for heading- and alt-derived titles; dedupe img alt inside controls that already expose the same `aria-label` (teaser/stage sliders).
+- Carousel navigation: variant-specific short prev/next labels (e.g. teaser); live region says „Teaser X von Y“; fraction pagination hidden from AT; no `aria-controls` on nav (avoids NVDA „Seite X von Y“ with buttons).
+- Swiper fade/single-slide carousels: only the active slide stays keyboard-focusable (`inert` on hidden slides; fixes tab stop on the next slide’s `teaser-link` headline).
+- Carousel a11y (APG-style): `role="region"` + `aria-roledescription` on the wrapper, optional `data-carousel-label`, visually hidden instructions via `aria-describedby`, position announced on first focus or slide change only, prev/next hints with target teaser headline, bullet labels per variant.
+- Carousel keyboard: Home/End (Pos1/End) jump to first/last slide inside the region; single-slide carousels downgrade to a plain labelled region (no carousel chrome).
+- Carousel tab order: prev/next/pagination first in DOM (visually still below via flex `order`); controls hidden when only one slide; autoplay off when `prefers-reduced-motion: reduce`.
+- Gallery thumbs: roving `tabindex` + `role="toolbar"` (arrow keys between thumbnails); skip-past link as first focusable in multi-slide carousels; `aria-keyshortcuts` on region; pagination bullets keyboard-focusable with visible focus ring.
+- Gallery and content Swiper carousels: polite live announcements on slide change (title or image alt), variant-specific roles (gallery / teaser / stage / content), thumb strip keyboard controls with `aria-current`.
+
+### Fixed
+
+- Gallery Vue mount: store slide HTML in memory before mount so large galleries no longer lose slides when `data-slides-data` exceeds attribute limits; read `<template>` thumbnail markup correctly for thumbs layout.
+- Vue mount: skip elements already marked `swiper-vue-ready` so carousels are not mounted twice.
+
+### Changed
+
+- Gallery and Slider templates pass the content element header as `data-carousel-label`; galleries set `data-a11y-variant="gallery"`.
+- Carousel prev/next labels (DE/EN) shortened to „Vorherige/Nächste Folie“ / “Previous/Next slide” with variant-specific wording.
+- Vite: shared slide metadata/payload helpers bundled into a separate `swiper-slide-payload` chunk (avoids circular import through the `vue.js` entry); rebuilt public JS/CSS.
+- Frontend dependencies: `vue` 3.5.47, `@vitejs/plugin-vue` 6.1.1, `eslint-plugin-vue` 10.13.0, `globals` 17.15.0, `stylelint` 18.2.0, `vite` 8.4.1.
+
+### Tests
+
+- Vitest: carousel i18n labels, gallery thumb roving tabindex, slide metadata extraction and slides payload storage.
+
 ## [1.4.1] - 2026-11-29
 
 ### Fixed
@@ -1038,6 +1069,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial tracked release.
 
+[1.4.2]: https://github.com/MatthiasPeltzer/mp-core/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/MatthiasPeltzer/mp-core/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/MatthiasPeltzer/mp-core/compare/v1.3.6...v1.4.0
 [1.3.6]: https://github.com/MatthiasPeltzer/mp-core/compare/v1.3.5...v1.3.6
