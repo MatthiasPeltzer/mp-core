@@ -155,6 +155,11 @@ html[data-bs-theme="light"] {
 
     .swiper-pagination-bullet {
         pointer-events: auto;
+
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: 2px;
+        }
     }
 
     &:has(.swiper-pagination-fraction) .swiper-pagination,
@@ -317,6 +322,17 @@ html[data-bs-theme="light"] {
     width: 100%;
 }
 
+.gallery-thumb-button {
+    cursor: pointer;
+    display: block;
+    text-align: inherit;
+
+    &:is(:hover, :focus, :focus-visible) {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: 2px;
+    }
+}
+
 // =============================================================================
 // VUE COMPONENT WRAPPERS
 // =============================================================================
@@ -361,6 +377,28 @@ html[data-bs-theme="light"] {
 
     .swiper-autoheight:not(.gallery-thumbs-swiper) .swiper-wrapper {
         align-items: stretch;
+    }
+
+    > .mpc-skip-past-carousel {
+        align-self: flex-start;
+        order: 0;
+    }
+
+    // DOM: navigation before main swiper (keyboard tab order). Visual: main, thumbs, controls.
+    > .swiper-navigation {
+        order: 3;
+    }
+
+    > .swiper:not(.gallery-thumbs-swiper) {
+        order: 1;
+    }
+
+    > .gallery-thumbs-strip {
+        order: 2;
+    }
+
+    > .swiper-scrollbar {
+        order: 4;
     }
 }
 

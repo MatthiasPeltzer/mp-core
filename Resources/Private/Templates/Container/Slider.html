@@ -26,6 +26,7 @@
         data-container="vue"
         data-component="SwiperSlider"
         data-slider-id="slider-{data.uid}"
+        data-carousel-label="{data.header -> f:format.stripTags()}"
         data-effect="{data.slider_type}"
         data-slides-per-view="{data.slider_slides_per_view}"
         data-slides-per-group="{data.slider_slides_per_group -> f:if(condition: '{data.slider_slides_per_group}', then: '{data.slider_slides_per_group}', else: '1')}"

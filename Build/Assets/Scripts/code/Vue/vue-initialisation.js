@@ -19,6 +19,11 @@
  */
 
 import {createApp} from 'vue';
+import { extractA11yFromHtml, extractA11yFromSlideRoot } from '../swiper-slide-metadata.js';
+import {
+  extractGallerySlideHtml,
+  storeSlidesPayload
+} from '../swiper-slides-payload.js';
 
 /**
  * Lazy component loaders. Each entry returns the dynamic import promise for
@@ -38,31 +43,38 @@ function captureSlides(element, slideSelector, extract) {
     return;
   }
   const slidesData = Array.from(slideElements).map((el, index) => extract(el, index));
-  element.setAttribute('data-slides-data', JSON.stringify(slidesData));
+  storeSlidesPayload(element, slidesData);
 }
 
 function preserveSlideContent(element, componentName) {
   if (componentName === 'SwiperSlider') {
-    captureSlides(element, '.swiper-slide-content', (el, index) => ({
-      id: index,
-      content: el.innerHTML
-    }));
+    captureSlides(element, '.swiper-slide-content', (el, index) => {
+      const a11y = extractA11yFromSlideRoot(el, 'auto');
+      return {
+        id: index,
+        content: el.innerHTML,
+        a11y
+      };
+    });
     return;
   }
 
   if (componentName === 'GallerySwiper') {
     captureSlides(element, '.gallery-slide-content', (el, index) => {
-      const mainContentEl = el.querySelector('.gallery-main-content');
-      const content = mainContentEl ? mainContentEl.innerHTML : el.innerHTML;
+      const { content, thumbnail } = extractGallerySlideHtml(el);
 
-      // Thumbnail comes from a <template> element to avoid rendering it twice
-      const thumbnailTemplate = el.querySelector('.gallery-thumbnail-template');
-      const thumbnail = thumbnailTemplate ? thumbnailTemplate.innerHTML : content;
+      const a11y = extractA11yFromSlideRoot(el, 'gallery');
+      const thumbA11y = extractA11yFromHtml(thumbnail, 'gallery');
+      if (!a11y.title && thumbA11y.title) {
+        a11y.title = thumbA11y.title;
+        a11y.titleIsImageAlt = thumbA11y.titleIsImageAlt;
+      }
 
       return {
         id: index,
         content: content.trim(),
-        thumbnail: thumbnail.trim()
+        thumbnail: thumbnail.trim(),
+        a11y
       };
     });
   }
@@ -71,6 +83,9 @@ function preserveSlideContent(element, componentName) {
 async function mountComponent(element, componentName) {
   const loader = componentLoaders[componentName];
   if (!loader) {
+    return;
+  }
+  if (element.classList.contains('swiper-vue-ready')) {
     return;
   }
 

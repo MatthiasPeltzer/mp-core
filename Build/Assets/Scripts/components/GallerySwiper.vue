@@ -1,5 +1,14 @@
 <script setup>
-import { ref, computed, onBeforeMount, onMounted, nextTick, inject } from 'vue';
+import {
+  ref,
+  computed,
+  onBeforeMount,
+  onBeforeUnmount,
+  onMounted,
+  nextTick,
+  inject,
+  watch
+} from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import {
   A11y,
@@ -17,19 +26,29 @@ import {
   Thumbs
 } from 'swiper/modules';
 import {
-  prevSlideMessage,
-  nextSlideMessage,
-  firstSlideMessage,
-  lastSlideMessage,
-  paginationBulletMessage,
-  slideLabelMessage,
-  itemRoleDescriptionMessage,
   pauseAutoplayMessage,
   playAutoplayMessage
 } from '../code/i18n.js';
 import { bindEqualSwiperSlideHeights } from '../code/swiper-equal-heights.js';
 import { bindSwiperEffectParams } from '../code/swiper-effect-params.js';
 import { bindVidplySwiperLifecycle, notifyDynamicContentReady } from '../code/vidply-dynamic-content.js';
+import {
+  bindSwiperA11y,
+  getSwiperA11yModuleConfig,
+  getThumbAriaLabel
+} from '../code/swiper-a11y.js';
+import {
+  extractA11yFromHtml,
+  extractA11yFromSlideRoot,
+  resolveCarouselVariant
+} from '../code/swiper-slide-metadata.js';
+import {
+  extractGallerySlideHtml,
+  readSlidesPayload,
+  sanitizeThumbnailHtmlForButtons
+} from '../code/swiper-slides-payload.js';
+import { prefersReducedMotion } from '../code/motion-preference.js';
+import { bindGalleryThumbsRoving } from '../code/gallery-thumbs-roving.js';
 
 /** TYPO3 mount target injected by vue-initialisation.js (avoids DOM query races). */
 const mountElement = inject('mpcMountElement', null);
@@ -40,8 +59,12 @@ const mountElement = inject('mpcMountElement', null);
 
 const mainSwiperRef = ref(null);
 const thumbsSwiperRef = ref(null);
+const wrapperRef = ref(null);
+const activeSlideIndex = ref(0);
 const autoplayPausedByUser = ref(false);
 const slides = ref([]);
+/** @type {{ syncFromSlide: (n: number) => void, destroy: () => void } | null} */
+let thumbsRovingController = null;
 const config = ref({
   galleryId: 'default',
   layout: 'slider', // 'slider' or 'thumbs'
@@ -148,7 +171,7 @@ const modules = computed(() => {
   return mods;
 });
 
-const thumbsModules = [A11y, FreeMode];
+const thumbsModules = [FreeMode];
 
 const navigationConfig = computed(() => {
   if (!config.value.navigationEnabled) return false;
@@ -168,8 +191,10 @@ const paginationConfig = computed(() => {
   };
 });
 
+const showCarouselChrome = computed(() => slides.value.length > 1);
+
 const autoplayConfig = computed(() => {
-  if (!config.value.autoplayEnabled) return false;
+  if (!config.value.autoplayEnabled || prefersReducedMotion()) return false;
   return {
     delay: config.value.autoplayDelay,
     disableOnInteraction: config.value.autoplayDisableOnInteraction,
@@ -220,21 +245,34 @@ const thumbsBreakpoints = computed(() => ({
   992: { slidesPerView: config.value.thumbsPerView }
 }));
 
-// A11y configuration (with i18n translations)
-const a11yConfig = computed(() => ({
-  enabled: true,
-  prevSlideMessage: prevSlideMessage,
-  nextSlideMessage: nextSlideMessage,
-  firstSlideMessage: firstSlideMessage,
-  lastSlideMessage: lastSlideMessage,
-  paginationBulletMessage: paginationBulletMessage,
-  slideLabelMessage: slideLabelMessage,
-  itemRoleDescriptionMessage: itemRoleDescriptionMessage
-}));
+const carouselVariant = computed(() => {
+  const mount = mountElement;
+  const fromDataset = mount?.dataset?.a11yVariant;
+  return resolveCarouselVariant(slides.value, fromDataset ?? 'gallery');
+});
+
+const a11yConfig = computed(() => getSwiperA11yModuleConfig(carouselVariant.value));
+
+
 
 // =============================================================================
 // LIFECYCLE
 // =============================================================================
+
+function normalizeGallerySlides(rawSlides) {
+  if (!Array.isArray(rawSlides) || rawSlides.length === 0) {
+    return [];
+  }
+  return rawSlides.map((slide, index) => {
+    const thumbSource = (slide.thumbnail ?? slide.content ?? '').trim();
+    return {
+      id: slide.id ?? index,
+      content: (slide.content ?? '').trim(),
+      thumbnail: sanitizeThumbnailHtmlForButtons(thumbSource),
+      a11y: slide.a11y ?? extractA11yFromHtml(slide.content ?? '', 'gallery')
+    };
+  });
+}
 
 onBeforeMount(() => {
   const element = mountElement;
@@ -242,25 +280,30 @@ onBeforeMount(() => {
     return;
   }
 
-  // Try data attribute first
-  const slidesDataAttr = element.getAttribute('data-slides-data');
-  if (slidesDataAttr) {
-    try {
-      slides.value = JSON.parse(slidesDataAttr);
-    } catch {
-      // Failed to parse - will try DOM extraction
-    }
+  const parsed = readSlidesPayload(element);
+  if (parsed) {
+    slides.value = normalizeGallerySlides(parsed);
   }
 
-  // Fallback: extract from DOM
+  // Fallback: extract from DOM before Vue replaces markup
   if (slides.value.length === 0) {
     const slideElements = element.querySelectorAll('.gallery-slide-content');
     if (slideElements.length > 0) {
-      slides.value = Array.from(slideElements).map((el, index) => ({
-        id: index,
-        content: el.innerHTML.trim(),
-        thumbnail: el.dataset.thumbnail || ''
-      }));
+      slides.value = Array.from(slideElements).map((el, index) => {
+        const { content, thumbnail } = extractGallerySlideHtml(el);
+        const a11y = extractA11yFromSlideRoot(el, 'gallery');
+        const thumbA11y = extractA11yFromHtml(thumbnail, 'gallery');
+        if (!a11y.title && thumbA11y.title) {
+          a11y.title = thumbA11y.title;
+          a11y.titleIsImageAlt = thumbA11y.titleIsImageAlt;
+        }
+        return {
+          id: index,
+          content,
+          thumbnail: sanitizeThumbnailHtmlForButtons(thumbnail),
+          a11y
+        };
+      });
     }
   }
 
@@ -269,12 +312,43 @@ onBeforeMount(() => {
   if (element.hasAttribute('data-slides-data')) {
     element.removeAttribute('data-slides-data');
   }
+  delete element.__mpcSlidesPayload;
 });
+
+function setupThumbsRoving() {
+  if (config.value.layout !== 'thumbs' || slides.value.length <= 1) {
+    return;
+  }
+  const strip = wrapperRef.value?.querySelector('.gallery-thumbs-strip');
+  if (!(strip instanceof HTMLElement)) {
+    return;
+  }
+  thumbsRovingController?.destroy();
+  thumbsRovingController = bindGalleryThumbsRoving(strip, {
+    getActiveIndex: () => activeSlideIndex.value,
+    onSelect: (index) => goToGallerySlide(index)
+  });
+}
+
+watch(activeSlideIndex, (index) => {
+  thumbsRovingController?.syncFromSlide(index);
+});
+
+watch(
+  () => [config.value.layout, slides.value.length],
+  () => nextTick(() => setupThumbsRoving())
+);
 
 onMounted(() => {
   nextTick(() => {
+    setupThumbsRoving();
     notifyDynamicContentReady(mountElement);
   });
+});
+
+onBeforeUnmount(() => {
+  thumbsRovingController?.destroy();
+  thumbsRovingController = null;
 });
 
 // =============================================================================
@@ -321,17 +395,63 @@ function bindAutoplayState(swiperInstance) {
   });
 }
 
+function attachMainSwiperA11y(swiper) {
+  bindSwiperA11y(swiper, {
+    slidesMeta: slides.value,
+    carouselVariant: carouselVariant.value,
+    liveRegionHost: wrapperRef.value ?? mountElement,
+    regionHost: wrapperRef.value ?? mountElement,
+    navigationRoot: wrapperRef.value,
+    instanceId: config.value.galleryId,
+    carouselLabel: mountElement?.dataset?.carouselLabel ?? ''
+  });
+  swiper.on('slideChange', () => {
+    if (!swiper.params) {
+      return;
+    }
+    activeSlideIndex.value = swiper.params.loop ? swiper.realIndex : swiper.activeIndex;
+  });
+  if (swiper.params) {
+    activeSlideIndex.value = swiper.params.loop ? swiper.realIndex : swiper.activeIndex;
+  }
+}
+
 const onMainSwiper = (swiper) => {
   mainSwiperRef.value = swiper;
   observeRedundantAria(swiper);
   bindAutoplayState(swiper);
+  if (prefersReducedMotion() && swiper.autoplay) {
+    swiper.autoplay.stop();
+  }
   bindSwiperEffectParams(swiper, config.value);
   if (config.value.effect !== 'coverflow') {
     bindEqualSwiperSlideHeights(swiper);
   }
   bindVidplySwiperLifecycle(swiper);
+  attachMainSwiperA11y(swiper);
+  nextTick(() => setupThumbsRoving());
   notifyDynamicContentReady(mountElement);
 };
+
+function goToGallerySlide(index) {
+  const swiper = mainSwiperRef.value;
+  if (!swiper) {
+    return;
+  }
+  if (swiper.params.loop) {
+    swiper.slideToLoop(index);
+  } else {
+    swiper.slideTo(index);
+  }
+}
+
+function thumbAriaLabel(slide, index) {
+  return getThumbAriaLabel(slide, index, slides.value.length);
+}
+
+function isActiveThumb(index) {
+  return activeSlideIndex.value === index;
+}
 
 const onThumbsSwiper = (swiper) => {
   thumbsSwiperRef.value = swiper;
@@ -348,132 +468,37 @@ const thumbsSwiper = computed(() => thumbsSwiperRef.value);
   <!-- SECURITY: All v-html bindings below render server-side TYPO3 Fluid output (trusted editors only).
        Never populate slides from untrusted user input without server-side sanitization. -->
   <div
+    ref="wrapperRef"
     class="gallery-swiper-wrapper"
     :class="{ 'is-swiper-effect-coverflow': config.layout === 'slider' && config.effect === 'coverflow' }"
   >
-    <!-- Thumbs layout: main swiper first, then thumbnails below -->
-    <template v-if="config.layout === 'thumbs'">
-      <!-- Thumbnails swiper (hidden, renders first for thumbs linking) -->
-      <div class="gallery-thumbs-strip" style="order: 2;">
-        <swiper
-          :modules="thumbsModules"
-          :a11y="a11yConfig"
-          :slides-per-view="3"
-          :space-between="config.thumbsSpaceBetween"
-          :free-mode="true"
-          :watch-slides-progress="true"
-          :breakpoints="thumbsBreakpoints"
-          @swiper="onThumbsSwiper"
-          class="swiper gallery-thumbs-swiper"
-        >
-          <swiper-slide
-            v-for="slide in slides"
-            :key="`thumb-${slide.id}`"
-            class="swiper-slide gallery-thumb-slide"
-          >
-            <div v-html="slide.thumbnail || slide.content" class="gallery-thumb-content"></div>
-          </swiper-slide>
-        </swiper>
-      </div>
-      
-      <!-- Main swiper with thumbs -->
-      <swiper
-        v-if="thumbsSwiper"
-        :modules="modules"
-        :a11y="a11yConfig"
-        :slides-per-view="1"
-        :space-between="config.spaceBetween"
-        :speed="config.speed"
-        :loop="config.loop"
-        :keyboard="keyboardConfig"
-        :navigation="navigationConfig"
-        :pagination="paginationConfig"
-        :autoplay="autoplayConfig"
-        :thumbs="{ swiper: thumbsSwiper }"
-        @swiper="onMainSwiper"
-        class="swiper gallery-main-swiper"
-        style="order: 1;"
-      >
-        <swiper-slide
-          v-for="slide in slides"
-          :key="`main-${slide.id}`"
-          class="swiper-slide"
-        >
-          <div v-html="slide.content"></div>
-        </swiper-slide>
-      </swiper>
-    </template>
-    
-    <!-- Simple slider layout -->
-    <template v-else>
-      <swiper
-        v-if="slides.length"
-        :modules="modules"
-        :a11y="a11yConfig"
-        :effect="config.effect"
-        :slides-per-view="mainSlidesPerView"
-        :space-between="config.spaceBetween"
-        :speed="config.speed"
-        :loop="config.loop"
-        :centered-slides="config.effect === 'coverflow'"
-        :keyboard="keyboardConfig"
-        :navigation="navigationConfig"
-        :pagination="paginationConfig"
-        :autoplay="autoplayConfig"
-        :fade-effect="config.effect === 'fade' ? { crossFade: config.fadeCrossFade } : undefined"
-        :cube-effect="config.effect === 'cube' ? {
-          shadow: config.cubeShadow,
-          slideShadows: config.cubeSlideShadows
-        } : undefined"
-        :coverflow-effect="config.effect === 'coverflow' ? {
-          rotate: config.coverflowRotate,
-          stretch: config.coverflowStretch,
-          depth: config.coverflowDepth,
-          modifier: config.coverflowModifier,
-          scale: 0.86,
-          slideShadows: false
-        } : undefined"
-        :breakpoints="mainBreakpoints"
-        :grab-cursor="config.effect === 'slide' || config.effect === 'coverflow'"
-        @swiper="onMainSwiper"
-        class="swiper gallery-swiper"
-      >
-        <swiper-slide
-          v-for="slide in slides"
-          :key="slide.id"
-          class="swiper-slide"
-        >
-          <div v-html="slide.content"></div>
-        </swiper-slide>
-      </swiper>
-    </template>
-    
-    <!-- Navigation (shared for both layouts) -->
-    <div v-if="config.navigationEnabled || config.paginationEnabled" class="swiper-navigation" style="order: 3;">
+    <!-- Navigation first in tab order; visual order via flex in vue.scss -->
+    <div
+      v-if="showCarouselChrome && (config.navigationEnabled || config.paginationEnabled)"
+      class="swiper-navigation"
+    >
       <button
         v-if="config.navigationEnabled"
         type="button"
         class="swiper-button swiper-button-prev"
         :data-gallery-id="config.galleryId"
-        :aria-label="prevSlideMessage"
       >
         <svg class="swiper-navigation-icon" width="11" height="20" viewBox="0 0 11 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0.38296 20.0762C0.111788 19.805 0.111788 19.3654 0.38296 19.0942L9.19758 10.2796L0.38296 1.46497C0.111788 1.19379 0.111788 0.754138 0.38296 0.482966C0.654131 0.211794 1.09379 0.211794 1.36496 0.482966L10.4341 9.55214C10.8359 9.9539 10.8359 10.6053 10.4341 11.007L1.36496 20.0762C1.09379 20.3474 0.654131 20.3474 0.38296 20.0762Z" fill="currentColor"/>
         </svg>
       </button>
-      
+
       <div
         v-if="config.paginationEnabled"
         class="swiper-pagination"
         :data-gallery-id="config.galleryId"
       ></div>
-      
+
       <button
         v-if="config.navigationEnabled"
         type="button"
         class="swiper-button swiper-button-next"
         :data-gallery-id="config.galleryId"
-        :aria-label="nextSlideMessage"
       >
         <svg class="swiper-navigation-icon" width="11" height="20" viewBox="0 0 11 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0.38296 20.0762C0.111788 19.805 0.111788 19.3654 0.38296 19.0942L9.19758 10.2796L0.38296 1.46497C0.111788 1.19379 0.111788 0.754138 0.38296 0.482966C0.654131 0.211794 1.09379 0.211794 1.36496 0.482966L10.4341 9.55214C10.8359 9.9539 10.8359 10.6053 10.4341 11.007L1.36496 20.0762C1.09379 20.3474 0.654131 20.3474 0.38296 20.0762Z" fill="currentColor"/>
@@ -481,7 +506,7 @@ const thumbsSwiper = computed(() => thumbsSwiperRef.value);
       </button>
 
       <button
-        v-if="config.autoplayEnabled && config.navigationEnabled"
+        v-if="autoplayConfig && config.navigationEnabled"
         type="button"
         class="swiper-button swiper-button-autoplay"
         :data-gallery-id="config.galleryId"
@@ -516,6 +541,109 @@ const thumbsSwiper = computed(() => thumbsSwiperRef.value);
         </svg>
       </button>
     </div>
+
+    <!-- Thumbs layout: main swiper before thumbnail strip (tab order after nav) -->
+    <template v-if="config.layout === 'thumbs'">
+      <swiper
+        v-if="thumbsSwiper"
+        :modules="modules"
+        :a11y="a11yConfig"
+        :slides-per-view="1"
+        :space-between="config.spaceBetween"
+        :speed="config.speed"
+        :loop="config.loop"
+        :keyboard="keyboardConfig"
+        :navigation="navigationConfig"
+        :pagination="paginationConfig"
+        :autoplay="autoplayConfig"
+        :thumbs="{ swiper: thumbsSwiper }"
+        :watch-slides-progress="true"
+        @swiper="onMainSwiper"
+        class="swiper gallery-main-swiper"
+      >
+        <swiper-slide
+          v-for="slide in slides"
+          :key="`main-${slide.id}`"
+          class="swiper-slide"
+        >
+          <div v-html="slide.content"></div>
+        </swiper-slide>
+      </swiper>
+
+      <div class="gallery-thumbs-strip">
+        <swiper
+          :modules="thumbsModules"
+          :slides-per-view="3"
+          :space-between="config.thumbsSpaceBetween"
+          :free-mode="true"
+          :watch-slides-progress="true"
+          :breakpoints="thumbsBreakpoints"
+          @swiper="onThumbsSwiper"
+          class="swiper gallery-thumbs-swiper"
+        >
+          <swiper-slide
+            v-for="(slide, thumbIndex) in slides"
+            :key="`thumb-${slide.id}`"
+            class="swiper-slide gallery-thumb-slide"
+          >
+            <button
+              type="button"
+              class="gallery-thumb-button border-0 bg-transparent p-0 w-100"
+              :aria-label="thumbAriaLabel(slide, thumbIndex)"
+              :aria-current="isActiveThumb(thumbIndex) ? 'true' : undefined"
+              @click="goToGallerySlide(thumbIndex)"
+            >
+              <span v-html="slide.thumbnail || slide.content" class="gallery-thumb-content d-block"></span>
+            </button>
+          </swiper-slide>
+        </swiper>
+      </div>
+    </template>
+    
+    <!-- Simple slider layout -->
+    <template v-else>
+      <swiper
+        v-if="slides.length"
+        :modules="modules"
+        :a11y="a11yConfig"
+        :effect="config.effect"
+        :slides-per-view="mainSlidesPerView"
+        :space-between="config.spaceBetween"
+        :speed="config.speed"
+        :loop="config.loop"
+        :centered-slides="config.effect === 'coverflow'"
+        :keyboard="keyboardConfig"
+        :navigation="navigationConfig"
+        :pagination="paginationConfig"
+        :autoplay="autoplayConfig"
+        :fade-effect="config.effect === 'fade' ? { crossFade: config.fadeCrossFade } : undefined"
+        :cube-effect="config.effect === 'cube' ? {
+          shadow: config.cubeShadow,
+          slideShadows: config.cubeSlideShadows
+        } : undefined"
+        :coverflow-effect="config.effect === 'coverflow' ? {
+          rotate: config.coverflowRotate,
+          stretch: config.coverflowStretch,
+          depth: config.coverflowDepth,
+          modifier: config.coverflowModifier,
+          scale: 0.86,
+          slideShadows: false
+        } : undefined"
+        :breakpoints="mainBreakpoints"
+        :watch-slides-progress="true"
+        :grab-cursor="config.effect === 'slide' || config.effect === 'coverflow'"
+        @swiper="onMainSwiper"
+        class="swiper gallery-swiper"
+      >
+        <swiper-slide
+          v-for="slide in slides"
+          :key="slide.id"
+          class="swiper-slide"
+        >
+          <div v-html="slide.content"></div>
+        </swiper-slide>
+      </swiper>
+    </template>
   </div>
 </template>
 

@@ -41,6 +41,18 @@ function vendorChunkFor(id) {
   return undefined;
 }
 
+/** Shared by vue.js (capture) and lazy Swiper/Gallery chunks — must not re-export via vue.js entry (circular import). */
+function applicationChunkFor(id) {
+  const normalized = id.replace(/\\/g, '/');
+  if (
+    normalized.includes('/swiper-slide-metadata.js')
+    || normalized.includes('/swiper-slides-payload.js')
+  ) {
+    return 'swiper-slide-payload';
+  }
+  return undefined;
+}
+
 export default defineConfig(async ({mode}) => {
   const isDev = mode === 'development';
 
@@ -78,7 +90,7 @@ export default defineConfig(async ({mode}) => {
           entryFileNames: 'JavaScripts/[name].js',
           chunkFileNames: 'JavaScripts/[name]-[hash].js',
           manualChunks(id) {
-            return vendorChunkFor(id);
+            return vendorChunkFor(id) ?? applicationChunkFor(id);
           },
           assetFileNames: (assetInfo) => {
             const name = assetInfo.names?.[0] ?? assetInfo.name ?? '';
