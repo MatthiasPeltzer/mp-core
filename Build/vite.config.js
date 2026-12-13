@@ -70,8 +70,13 @@ export default defineConfig(async ({mode}) => {
           silenceDeprecations: ['if-function', 'color-functions', 'global-builtin', 'import'],
           sourcemap: isDev ? 'inline' : false // SCSS sourcemaps
         }
-      },
-      devSourcemap: true // Dev server CSS sourcemaps
+      }
+    },
+
+    dev: {
+      sourcemap: {
+        css: true
+      }
     },
 
     plugins,
