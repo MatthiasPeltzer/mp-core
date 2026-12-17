@@ -1,0 +1,253 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+	xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
+	xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+	data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Split"/>
+
+<f:section name="content">
+	<f:variable name="ll" value="LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:" />
+	<f:variable name="config" value="{resultSet.usedSearchRequest.contextTypoScriptConfiguration}" />
+	<div id="tx-solr-search" class="d-grid gap-4">
+
+		<div class="row">
+			<div class="tx-solr-search-form col">
+				<f:render partial="Search/Form" section="Form" arguments="{search:search, additionalFilters:additionalFilters, pluginNamespace: pluginNamespace, resultSet: resultSet}" />
+			</div>
+		</div>
+
+		<f:if condition="{resultSet.hasSearched}">
+			<f:if condition="({config.searchFaceting} && {resultSet.facets.available -> f:count()}) || ({config.searchSorting} && {resultSet.allResultCount})">
+				<div class="tx-solr-toolbar d-flex flex-wrap align-items-center gap-3" role="group" aria-label="{f:translate(key: '{ll}search.filter.label')}">
+					<f:if condition="{config.searchFaceting}">
+						<f:for each="{resultSet.facets.available}" as="facet">
+							<f:if condition="{facet.name} == 'categoryGroup'">
+								<f:then>
+									<f:for each="{facet.options}" as="group" iteration="groupIteration">
+										<f:if condition="{resultSet.facets.available.category}">
+											<f:render section="FacetDropdown" arguments="{facet: resultSet.facets.available.category, group: group.value, label: group.label, id: 'category-{groupIteration.index}', ll: ll}" />
+										</f:if>
+									</f:for>
+								</f:then>
+								<f:else if="{facet.name} != 'category'">
+									<f:render section="FacetDropdown" arguments="{facet: facet, id: facet.name, ll: ll}" />
+								</f:else>
+							</f:if>
+						</f:for>
+					</f:if>
+					<f:if condition="{config.searchSorting} && {resultSet.allResultCount}">
+						<f:render section="SortingDropdown" arguments="{resultSet: resultSet, ll: ll}" />
+					</f:if>
+				</div>
+			</f:if>
+
+			<f:if condition="{resultSet.facets.used -> f:count()}">
+				<div class="tx-solr-active-filters d-flex flex-wrap align-items-center gap-2">
+					<p class="text-body-secondary mb-0" id="tx-solr-active-filters-label">
+						<f:translate key="{ll}search.activeFilters" />:
+					</p>
+					<ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-labelledby="tx-solr-active-filters-label">
+						<f:for each="{resultSet.facets.used}" as="facet">
+							<f:for each="{facet.allFacetItems.selected}" as="item">
+								<li>
+									<a href="{s:uri.facet.removeFacetItem(facet: facet, facetItem: item)}" class="btn btn-light border rounded-pill">
+										<f:if condition="{facet.name} == 'category'">
+											<f:then>{item.value -> f:split(separator: '/', limit: 2) -> f:join(separator: ': ')}</f:then>
+											<f:else><f:translate key="{ll}search.facet.{facet.name}" default="{facet.label}" />: {item.label}</f:else>
+										</f:if>
+										<span aria-hidden="true" class="ms-1">&times;</span>
+										<span class="visually-hidden"><f:translate key="{ll}search.removeFilter" /></span>
+									</a>
+								</li>
+							</f:for>
+						</f:for>
+					</ul>
+					<a href="{s:uri.facet.removeAllFacets()}" class="btn btn-link">
+						<f:translate key="{ll}search.removeAllFilters" />
+					</a>
+				</div>
+			</f:if>
+		</f:if>
+
+		<f:if condition="{resultSet.hasSearched}">
+			<div class="tx-solr-summary d-grid gap-1 mt-2">
+				<f:if condition="{resultSet.isAutoCorrected}">
+					<p class="mb-0">
+						<f:translate key="no_results_nothing_found" arguments="{0: resultSet.initialQueryString}" extensionName="solr">Nothing found for "%s".</f:translate>
+						<f:translate key="no_results_showing_results_suggestion" arguments="{0: resultSet.correctedQueryString}" extensionName="solr">Showing results for "%s".</f:translate>
+					</p>
+				</f:if>
+
+				<f:if condition="{resultSet.hasSpellCheckingCollations}">
+					<f:then>
+						<p class="tx-solr-did-you-mean mb-0">
+							<f:translate key="{ll}search.didYouMean" />
+							<f:for each="{resultSet.spellCheckingCollations}" as="collation" iteration="iteration">
+								<a class="fw-semibold" href="{s:uri.search.startNewSearch(queryString: collation)}">{collation}</a>{f:if(condition: iteration.isLast, else: ', ')}
+							</f:for>?
+						</p>
+					</f:then>
+					<f:else if="{resultSet.hasSpellCheckingSuggestions}">
+						<p class="tx-solr-did-you-mean mb-0">
+							<f:translate key="{ll}search.didYouMean" />
+							<f:for each="{resultSet.spellCheckingSuggestions}" as="suggestion" iteration="iteration">
+								<a class="fw-semibold" href="{s:uri.search.startNewSearch(queryString: suggestion.fullQuery)}">{suggestion.fullQuery}</a>{f:if(condition: iteration.isLast, else: ', ')}
+							</f:for>?
+						</p>
+					</f:else>
+				</f:if>
+
+				<f:variable name="searchTerm" value="{f:if(condition: resultSet.isAutoCorrected, then: resultSet.correctedQueryString, else: resultSet.usedQuery.rawSearchTerm)}" />
+				<h2 class="tx-solr-results-heading h5 mb-0">
+					<f:if condition="!{searchTerm} && {resultSet.allResultCount}">
+						<f:then><f:translate key="{ll}search.results.all" arguments="{0: resultSet.allResultCount}" /></f:then>
+						<f:else if="{resultSet.allResultCount} == 1"><f:translate key="{ll}search.results.one" arguments="{0: searchTerm}" /></f:else>
+						<f:else if="{resultSet.allResultCount}"><f:translate key="{ll}search.results.count" arguments="{0: resultSet.allResultCount, 1: searchTerm}" /></f:else>
+						<f:else><f:translate key="{ll}search.results.none" arguments="{0: searchTerm}" /></f:else>
+					</f:if>
+				</h2>
+				<f:if condition="{resultSet.allResultCount} > {resultSet.searchResults -> f:count()}">
+					<p class="result-range small text-body-secondary mb-0">
+						<s:pageBrowserRange>
+							<f:translate key="results_range" arguments="{0: from, 1: to, 2: total}" extensionName="solr">Results %d until %d of %d</f:translate>
+						</s:pageBrowserRange>
+					</p>
+				</f:if>
+			</div>
+		</f:if>
+
+		<div class="row">
+			<div class="col-md-12 d-grid gap-3">
+				<f:if condition="{resultSet.hasSearched}">
+					<f:if condition="{resultSet.searchresults.hasGroups}">
+						<f:then>
+							<f:for each="{resultSet.searchresults.groups}" as="group">
+								<h2>{group.groupname}</h2>
+								<f:for each="{group.groupitems}" as="groupItem">
+									<strong>{groupItem.groupValue} <span>({groupItem.allResultCount})</span></strong>
+									<s:groupItemPaginate groupItem="{groupItem}" resultSet="{resultSet}">
+
+										<f:comment>
+											<f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet: resultSet, groupItem: groupItem, pagination: pagination, currentPage: currentPage}"/>
+										</f:comment>
+
+										<ol start="{pagination.resultCountStart}" class="results-list mb-0">
+											<f:for each="{documents}" as="document">
+												<li class="results-list-item">
+													<f:render partial="Result/Document" section="Document" arguments="{resultSet:resultSet, document:document}" />
+												</li>
+											</f:for>
+										</ol>
+									</s:groupItemPaginate>
+								</f:for>
+							</f:for>
+						</f:then>
+						<f:else if="{resultSet.allResultCount}">
+							<ol start="{pagination.startRecordNumber}" class="results-list mb-0">
+								<f:for each="{resultSet.searchResults}" as="document">
+									<li class="results-list-item">
+										<f:render partial="Result/Document" section="Document" arguments="{resultSet: resultSet, document: document}" />
+									</li>
+								</f:for>
+							</ol>
+							<f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet: resultSet, pagination: pagination, currentPage: currentPage}"/>
+						</f:else>
+					</f:if>
+				</f:if>
+			</div>
+		</div>
+
+	</div>
+</f:section>
+
+<f:comment>Facets render in the toolbar above the results, not beside them.</f:comment>
+<f:section name="extra"></f:section>
+
+<f:comment>With "group", only the category options "group/category" of that group are shown.</f:comment>
+<f:section name="FacetDropdown">
+	<f:if condition="{group}">
+		<f:then>
+			<f:variable name="selectedMarks"><f:for each="{facet.allFacetItems.selected}" as="item"><f:if condition="{item.value -> f:split(separator: '/', limit: 2) -> f:first()} == {group}">|</f:if></f:for></f:variable>
+			<f:variable name="selectedCount" value="{selectedMarks -> f:split(separator: '|') -> f:count()}" />
+			<f:variable name="selectedCount" value="{selectedCount - 1}" />
+		</f:then>
+		<f:else>
+			<f:variable name="selectedCount" value="{facet.allFacetItems.selected -> f:count()}" />
+		</f:else>
+	</f:if>
+	<div class="dropdown">
+		<button type="button" class="btn {f:if(condition: selectedCount, then: 'btn-primary', else: 'border text-body')} dropdown-toggle"
+			id="tx-solr-facet-{id}" data-bs-toggle="dropdown" aria-expanded="false">
+			<f:if condition="{label}">
+				<f:then>{label}</f:then>
+				<f:else><f:translate key="{ll}search.facet.{facet.name}" default="{facet.label}" /></f:else>
+			</f:if>
+			<f:if condition="{selectedCount}">
+				<span class="d-inline-block rounded-pill text-bg-light px-2 ms-1 small">{selectedCount}<span class="visually-hidden"> <f:translate key="{ll}search.facet.selected" /></span></span>
+			</f:if>
+		</button>
+		<ul class="dropdown-menu" aria-labelledby="tx-solr-facet-{id}" data-facet-name="{facet.name}">
+			<f:for each="{facet.options}" as="option">
+				<f:variable name="optionParts" value="{option.value -> f:split(separator: '/', limit: 2)}" />
+				<f:if condition="!{group} || {optionParts.0} == {group}">
+					<f:variable name="optionLabel" value="{f:if(condition: group, then: optionParts.1, else: option.label)}" />
+					<li>
+						<f:if condition="{option.selected}">
+							<f:then>
+								<a class="dropdown-item fw-semibold d-flex justify-content-between align-items-center gap-3" aria-current="true"
+									href="{s:uri.facet.removeFacetItem(facet: facet, facetItem: option)}" data-facet-item-value="{option.value}">
+									<f:render section="OptionContent" arguments="{option: option, label: optionLabel, ll: ll}" />
+								</a>
+							</f:then>
+							<f:else>
+								<a class="dropdown-item d-flex justify-content-between align-items-center gap-3"
+									href="{s:uri.facet.addFacetItem(facet: facet, facetItem: option)}" data-facet-item-value="{option.value}">
+									<f:render section="OptionContent" arguments="{option: option, label: optionLabel, ll: ll}" />
+								</a>
+							</f:else>
+						</f:if>
+					</li>
+				</f:if>
+			</f:for>
+		</ul>
+	</div>
+</f:section>
+
+<f:section name="OptionContent">
+	<span>
+		<f:if condition="{option.selected}"><span aria-hidden="true" class="me-1">&check;</span></f:if>
+		{label}
+	</span>
+	<span class="rounded-pill bg-body-secondary text-body px-2 small" aria-hidden="true">{option.documentCount}</span>
+	<span class="visually-hidden">(<f:translate key="{ll}search.facet.count" arguments="{0: option.documentCount}" />)</span>
+</f:section>
+
+<f:section name="SortingDropdown">
+	<div class="dropdown ms-auto">
+		<button type="button" class="btn border text-body dropdown-toggle" id="tx-solr-sorting" data-bs-toggle="dropdown" aria-expanded="false">
+			<f:translate key="{ll}search.sorting.label" />:
+			<f:for each="{resultSet.sortings}" as="sorting"><f:if condition="{sorting.selected}"><f:translate key="{ll}search.sorting.{sorting.name}" default="{sorting.label}" /></f:if></f:for>
+		</button>
+		<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tx-solr-sorting">
+			<f:for each="{resultSet.sortings}" as="sorting">
+				<li>
+					<f:if condition="{sorting.isResetOption}">
+						<f:then><f:variable name="sortingUrl" value="{s:uri.sorting.removeSorting()}" /></f:then>
+						<f:else><f:variable name="sortingUrl" value="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}" /></f:else>
+					</f:if>
+					<f:if condition="{sorting.selected}">
+						<f:then>
+							<a class="dropdown-item fw-semibold" href="{sortingUrl}" aria-current="true"><span aria-hidden="true" class="me-1">&check;</span><f:translate key="{ll}search.sorting.{sorting.name}" default="{sorting.label}" /></a>
+						</f:then>
+						<f:else>
+							<a class="dropdown-item" href="{sortingUrl}"><f:translate key="{ll}search.sorting.{sorting.name}" default="{sorting.label}" /></a>
+						</f:else>
+					</f:if>
+				</li>
+			</f:for>
+		</ul>
+	</div>
+</f:section>
+
+</html>

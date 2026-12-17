@@ -253,6 +253,12 @@
     flex: 1 1 auto;
     width: 100%;
   }
+
+  // Bootstrap only flattens direct input-group children; the wrapped input joins the button seamlessly.
+  &:not(:last-child) > .form-control {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+  }
 }
 
 .tx-indexedsearch-suggest-list {

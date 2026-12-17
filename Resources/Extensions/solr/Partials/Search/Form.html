@@ -1,0 +1,21 @@
+<html data-namespace-typo3-fluid="true"
+      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:solr="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers">
+<f:section name="Form">
+    <solr:searchForm id="tx-solr-search-form-pi-results" additionalFilters="{additionalFilters}" addSuggestUrl="{false}">
+        <f:for each="{existingParameters}" key="name" as="value">
+            <input type="hidden" name="{pluginNamespace}{name}" value="{value}">
+        </f:for>
+        <f:variable name="suggestUrl">{f:cObject(typoscriptObjectPath: 'lib.mpcSolrSuggestUrl')}</f:variable>
+        <f:render partial="Search/Fields" arguments="{
+            inputId: 'solr-results-query',
+            listId: 'solr-results-suggestions',
+            inputName: '{pluginNamespace}[q]',
+            query: q,
+            suggestUrl: suggestUrl,
+            suggestProvider: 'solr',
+            size: 'lg'
+        }" />
+    </solr:searchForm>
+</f:section>
+</html>

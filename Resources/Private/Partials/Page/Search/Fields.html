@@ -1,0 +1,19 @@
+<div class="tx-indexedsearch-suggest">
+    <div class="input-group">
+        <label class="visually-hidden" for="{inputId}">{f:translate(key: 'search.inputLabel', extensionName: 'mp_core')}</label>
+        <f:if condition="{suggestUrl}">
+            <f:then>
+                <div class="tx-indexedsearch-combobox" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="{listId}">
+                    <input class="form-control{f:if(condition: size, then: ' form-control-{size}')}" id="{inputId}" maxlength="300" name="{inputName}" type="search" value="{query}" autocomplete="off" aria-autocomplete="list" aria-controls="{listId}" data-autosuggest-url="{suggestUrl}" data-suggest-provider="{suggestProvider}" data-suggest-header="{f:translate(key: 'search.suggestHeader', extensionName: 'mp_core')}">
+                </div>
+            </f:then>
+            <f:else>
+                <input class="form-control{f:if(condition: size, then: ' form-control-{size}')}" id="{inputId}" maxlength="300" name="{inputName}" type="search" value="{query}" autocomplete="off">
+            </f:else>
+        </f:if>
+        <button class="btn btn-primary{f:if(condition: size, then: ' btn-{size}')}" type="submit">{f:translate(key: 'search.submit', extensionName: 'mp_core')}</button>
+    </div>
+    <f:if condition="{suggestUrl}">
+        <ul id="{listId}" class="tx-indexedsearch-suggest-list" role="listbox" aria-label="{f:translate(key: 'search.suggestions', extensionName: 'mp_core')}" hidden="hidden"></ul>
+    </f:if>
+</div>

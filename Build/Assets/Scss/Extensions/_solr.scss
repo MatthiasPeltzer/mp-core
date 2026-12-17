@@ -1,0 +1,63 @@
+// solr search toolbar: unselected filter/sort buttons get a theme-aware surface (dark/light mode)
+.tx-solr-toolbar .btn:not(.btn-primary) {
+  --bs-btn-bg: var(--bs-tertiary-bg);
+  --bs-btn-hover-bg: var(--bs-secondary-bg);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-hover-border-color: var(--bs-body-color);
+  --bs-btn-active-border-color: var(--bs-body-color);
+}
+
+// solr search results
+
+.results-list {
+  list-style: none;
+  padding-left: 0;
+
+  > li {
+    // Badge (min 40px) + gap, so the teaser hover/focus outline (2px offset) clears the number
+    padding-left: 56px;
+    position: relative;
+
+    + li {
+      margin-top: 8px;
+    }
+
+    // Native list-item counter, so the ol start attribute keeps numbering across pages
+    &::before {
+      background-color: var(--bs-primary);
+      border-radius: 20px;
+      color: var(--bs-white);
+      content: counter(list-item);
+      font-weight: 700;
+      left: 0;
+      letter-spacing: normal;
+      line-height: 28px;
+      min-width: 40px;
+      padding: 0 8px;
+      position: absolute;
+      text-align: center;
+      top: 16px;
+
+      @include font-size(map-get($font-size-scale, sm));
+    }
+  }
+
+  // File references stay clickable above the stretched headline link
+  .references {
+    position: relative;
+    z-index: 2;
+  }
+
+  // Theme-aware surface (dark/light mode) in addition to the teaser outline
+  .teaser {
+    transition: background-color .2s ease;
+
+    &:has(.teaser-link:is(:hover, :focus, :focus-visible, :active)) {
+      background-color: var(--bs-tertiary-bg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

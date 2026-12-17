@@ -203,6 +203,10 @@
         <source>Pagination</source>
         <target>Seitennavigation</target>
       </trans-unit>
+      <trans-unit id="search.activeFilters" resname="search.activeFilters" approved="yes">
+        <source>Active filters</source>
+        <target>Aktive Filter</target>
+      </trans-unit>
       <trans-unit id="search.button" resname="search.button" approved="yes">
         <source>Search</source>
         <target>Suche</target>
@@ -215,9 +219,65 @@
         <source>.</source>
         <target>,</target>
       </trans-unit>
+      <trans-unit id="search.didYouMean" resname="search.didYouMean" approved="yes">
+        <source>Did you mean</source>
+        <target>Meinten Sie</target>
+      </trans-unit>
+      <trans-unit id="search.facet.count" resname="search.facet.count" approved="yes">
+        <source>%s results</source>
+        <target>%s Treffer</target>
+      </trans-unit>
+      <trans-unit id="search.facet.section" resname="search.facet.section" approved="yes">
+        <source>Section</source>
+        <target>Bereich</target>
+      </trans-unit>
+      <trans-unit id="search.facet.selected" resname="search.facet.selected" approved="yes">
+        <source>selected</source>
+        <target>ausgewählt</target>
+      </trans-unit>
+      <trans-unit id="search.filter.label" resname="search.filter.label" approved="yes">
+        <source>Filter and sort results</source>
+        <target>Ergebnisse filtern und sortieren</target>
+      </trans-unit>
       <trans-unit id="search.inputLabel" resname="search.inputLabel" approved="yes">
         <source>Enter search term(s)</source>
         <target>Suchbegriff(e) eingeben</target>
+      </trans-unit>
+      <trans-unit id="search.removeAllFilters" resname="search.removeAllFilters" approved="yes">
+        <source>Remove all filters</source>
+        <target>Alle Filter entfernen</target>
+      </trans-unit>
+      <trans-unit id="search.removeFilter" resname="search.removeFilter" approved="yes">
+        <source>Remove filter</source>
+        <target>Filter entfernen</target>
+      </trans-unit>
+      <trans-unit id="search.results.all" resname="search.results.all" approved="yes">
+        <source>%s results</source>
+        <target>%s Ergebnisse</target>
+      </trans-unit>
+      <trans-unit id="search.results.count" resname="search.results.count" approved="yes">
+        <source>%1$s results for “%2$s”</source>
+        <target>%1$s Ergebnisse für „%2$s“</target>
+      </trans-unit>
+      <trans-unit id="search.results.none" resname="search.results.none" approved="yes">
+        <source>No results for “%s”</source>
+        <target>Keine Ergebnisse für „%s“</target>
+      </trans-unit>
+      <trans-unit id="search.results.one" resname="search.results.one" approved="yes">
+        <source>1 result for “%s”</source>
+        <target>1 Ergebnis für „%s“</target>
+      </trans-unit>
+      <trans-unit id="search.sorting.changed" resname="search.sorting.changed" approved="yes">
+        <source>Newest first</source>
+        <target>Neueste zuerst</target>
+      </trans-unit>
+      <trans-unit id="search.sorting.label" resname="search.sorting.label" approved="yes">
+        <source>Sort</source>
+        <target>Sortierung</target>
+      </trans-unit>
+      <trans-unit id="search.sorting.relevance" resname="search.sorting.relevance" approved="yes">
+        <source>Relevance</source>
+        <target>Relevanz</target>
       </trans-unit>
       <trans-unit id="search.submit" resname="search.submit" approved="yes">
         <source>Search</source>
@@ -231,9 +291,17 @@
         <source>Search suggestions</source>
         <target>Suchvorschläge</target>
       </trans-unit>
+      <trans-unit id="search.tags" resname="search.tags" approved="yes">
+        <source>Topics</source>
+        <target>Themen</target>
+      </trans-unit>
       <trans-unit id="search.thousandsSeparator" resname="search.thousandsSeparator" approved="yes">
         <source>,</source>
         <target>.</target>
+      </trans-unit>
+      <trans-unit id="search.updated" resname="search.updated" approved="yes">
+        <source>Updated</source>
+        <target>Aktualisiert</target>
       </trans-unit>
       <trans-unit id="slider.next" resname="slider.next" approved="yes">
         <source>Next slide</source>

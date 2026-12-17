@@ -1,0 +1,45 @@
+<html data-namespace-typo3-fluid="true"
+      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:solr="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers">
+<f:section name="Document">
+    <article class="search-result results-entry teaser h-auto border-bottom px-3 py-3{f:if(condition: document.isElevated, then: ' results-elevated')}"
+             data-document-score="{document.score}" data-document-id="{document.id}" data-document-url="{document.url}">
+        <f:if condition="{document.isElevated}">
+            <p class="results-elevated-label small mb-1"><f:translate key="sponsored" extensionName="solr" /></p>
+        </f:if>
+        <h3 class="results-topic h5 mb-1">
+            <a class="teaser-link stretched-link" href="{solr:uri.result.addSearchWordList(url: document.url, searchWords: resultSet.usedQuery.query)}"><span>{document.title}</span></a>
+        </h3>
+        <f:variable name="ll" value="LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:" />
+        <f:variable name="dateFormat"><f:translate key="{ll}search.dateFormat" /></f:variable>
+        <p class="result-meta small text-body-secondary mb-2">
+            <f:if condition="{document.section_stringS}"><span class="result-section">{document.section_stringS}</span><span aria-hidden="true"> · </span></f:if>
+            <span class="result-date"><f:translate key="{ll}search.updated" /> <time datetime="{document.changed}">{document.changed -> f:format.date(format: dateFormat)}</time></span>
+        </p>
+        <f:if condition="{document.content}">
+            <p class="result-content small text-body-secondary text-break mb-0"><f:format.crop maxCharacters="220"><solr:document.highlightResult resultSet="{resultSet}" document="{document}" fieldName="content" /></f:format.crop></p>
+        </f:if>
+        <f:if condition="{document.category_stringM}">
+            <ul class="result-tags categories list-inline d-flex flex-wrap gap-2 mt-3 mb-0" aria-label="{f:translate(key: '{ll}search.tags')}">
+                <f:for each="{document.category_stringM}" as="category">
+                    <li class="list-inline-item m-0"><span class="kicker fs-sm mb-0">{category}</span></li>
+                </f:for>
+            </ul>
+        </f:if>
+        <f:if condition="{document.type} == 'tx_solr_file'">
+            <p class="small mt-2 mb-0"><f:translate key="file_mimetype" extensionName="solr" />: {document.fileMimeType}</p>
+            <f:if condition="{document.fileReferenceUrl} || {document.variants}">
+                <p class="small mb-1"><f:translate key="file_referenced" extensionName="solr" />:</p>
+                <ul class="references small mb-0">
+                    <f:if condition="{document.fileReferenceUrl}">
+                        <li><f:link.typolink parameter="{document.fileReferenceUrl}">{document.fileReferenceTitle}</f:link.typolink></li>
+                    </f:if>
+                    <f:for each="{document.variants}" as="variant">
+                        <li><f:link.typolink parameter="{variant.fileReferenceUrl}">{variant.fileReferenceTitle}</f:link.typolink></li>
+                    </f:for>
+                </ul>
+            </f:if>
+        </f:if>
+    </article>
+</f:section>
+</html>

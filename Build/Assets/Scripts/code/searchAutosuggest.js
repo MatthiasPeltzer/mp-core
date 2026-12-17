@@ -1,5 +1,5 @@
 /**
- * Accessible autosuggest for the indexed_search frontend.
+ * Accessible autosuggest for site search.
  *
  * Implements the WAI-ARIA 1.2 "Editable Combobox With List Autocomplete"
  * pattern: DOM focus stays in the text input at all times, the popup is a
@@ -7,7 +7,7 @@
  * `aria-activedescendant` (WCAG 2.1.1 Keyboard, 4.1.2 Name/Role/Value).
  *
  * Suggestions are fetched as JSON from the URL in `data-autosuggest-url`
- * (served by SearchSuggestMiddleware). Word suggestions fill the field and
+ * (served by SearchSuggestMiddleware or EXT:solr). Word suggestions fill the field and
  * submit the search; page suggestions navigate straight to the page.
  */
 
@@ -41,6 +41,16 @@ function safeSameOriginHref(raw) {
   } catch {
     return null;
   }
+}
+
+function getSolrSuggestions(data) {
+  const words = Object.keys(data.suggestions ?? {}).map((query) => ({ type: 'word', label: query, query }));
+  const pages = Array.isArray(data.documents)
+    ? data.documents
+        .filter((document) => typeof document?.title === 'string' && typeof document.link === 'string')
+        .map(({ title, link }) => ({ type: 'page', label: title, url: link }))
+    : [];
+  return [...words, ...pages];
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -84,6 +94,7 @@ class Autosuggest {
     this.combobox =
       input.closest('[role="combobox"]') instanceof HTMLElement ? input.closest('[role="combobox"]') : input;
     this.endpoint = input.dataset.autosuggestUrl;
+    this.useSolr = input.dataset.suggestProvider === 'solr';
     this.pagesHeading = input.dataset.suggestHeader || '';
     this.listbox = document.getElementById(input.getAttribute('aria-controls'));
     this.form = input.closest('form');
@@ -161,8 +172,12 @@ class Autosuggest {
     this.controller = new AbortController();
 
     const url = new URL(this.endpoint, window.location.origin);
-    url.searchParams.set('tx_mpcore_suggest', '1');
-    url.searchParams.set('q', term);
+    if (this.useSolr) {
+      url.searchParams.set('tx_solr[queryString]', term);
+    } else {
+      url.searchParams.set('tx_mpcore_suggest', '1');
+      url.searchParams.set('q', term);
+    }
 
     try {
       const response = await fetch(url.href, {
@@ -178,7 +193,7 @@ class Autosuggest {
       if (this.input.value.trim() !== term) {
         return;
       }
-      this.render(Array.isArray(data.suggestions) ? data.suggestions : []);
+      this.render(this.useSolr ? getSolrSuggestions(data) : (Array.isArray(data.suggestions) ? data.suggestions : []));
     } catch (error) {
       if (error.name !== 'AbortError') {
         this.close();

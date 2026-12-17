@@ -153,6 +153,9 @@
       <trans-unit id="pagination.label" resname="pagination.label">
         <source>Pagination</source>
       </trans-unit>
+      <trans-unit id="search.activeFilters" resname="search.activeFilters">
+        <source>Active filters</source>
+      </trans-unit>
       <trans-unit id="search.button" resname="search.button">
         <source>Search</source>
       </trans-unit>
@@ -162,8 +165,50 @@
       <trans-unit id="search.decimalSeparator" resname="search.decimalSeparator">
         <source>.</source>
       </trans-unit>
+      <trans-unit id="search.didYouMean" resname="search.didYouMean">
+        <source>Did you mean</source>
+      </trans-unit>
+      <trans-unit id="search.facet.count" resname="search.facet.count">
+        <source>%s results</source>
+      </trans-unit>
+      <trans-unit id="search.facet.section" resname="search.facet.section">
+        <source>Section</source>
+      </trans-unit>
+      <trans-unit id="search.facet.selected" resname="search.facet.selected">
+        <source>selected</source>
+      </trans-unit>
+      <trans-unit id="search.filter.label" resname="search.filter.label">
+        <source>Filter and sort results</source>
+      </trans-unit>
       <trans-unit id="search.inputLabel" resname="search.inputLabel">
         <source>Enter search term(s)</source>
+      </trans-unit>
+      <trans-unit id="search.removeAllFilters" resname="search.removeAllFilters">
+        <source>Remove all filters</source>
+      </trans-unit>
+      <trans-unit id="search.removeFilter" resname="search.removeFilter">
+        <source>Remove filter</source>
+      </trans-unit>
+      <trans-unit id="search.results.all" resname="search.results.all">
+        <source>%s results</source>
+      </trans-unit>
+      <trans-unit id="search.results.count" resname="search.results.count">
+        <source>%1$s results for “%2$s”</source>
+      </trans-unit>
+      <trans-unit id="search.results.none" resname="search.results.none">
+        <source>No results for “%s”</source>
+      </trans-unit>
+      <trans-unit id="search.results.one" resname="search.results.one">
+        <source>1 result for “%s”</source>
+      </trans-unit>
+      <trans-unit id="search.sorting.changed" resname="search.sorting.changed">
+        <source>Newest first</source>
+      </trans-unit>
+      <trans-unit id="search.sorting.label" resname="search.sorting.label">
+        <source>Sort</source>
+      </trans-unit>
+      <trans-unit id="search.sorting.relevance" resname="search.sorting.relevance">
+        <source>Relevance</source>
       </trans-unit>
       <trans-unit id="search.submit" resname="search.submit">
         <source>Search</source>
@@ -174,8 +219,14 @@
       <trans-unit id="search.suggestions" resname="search.suggestions">
         <source>Search suggestions</source>
       </trans-unit>
+      <trans-unit id="search.tags" resname="search.tags">
+        <source>Topics</source>
+      </trans-unit>
       <trans-unit id="search.thousandsSeparator" resname="search.thousandsSeparator">
         <source>,</source>
+      </trans-unit>
+      <trans-unit id="search.updated" resname="search.updated">
+        <source>Updated</source>
       </trans-unit>
       <trans-unit id="slider.next" resname="slider.next">
         <source>Next slide</source>
