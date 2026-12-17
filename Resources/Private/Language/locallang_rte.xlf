@@ -18,6 +18,21 @@
       <trans-unit id="definitionList.title" resname="definitionList.title">
         <source>Definition List</source>
       </trans-unit>
+      <trans-unit id="footnotes.backlink" resname="footnotes.backlink">
+        <source>Back to reference</source>
+      </trans-unit>
+      <trans-unit id="footnotes.insert" resname="footnotes.insert">
+        <source>Insert footnote</source>
+      </trans-unit>
+      <trans-unit id="footnotes.placeholder" resname="footnotes.placeholder">
+        <source>Enter footnote text.</source>
+      </trans-unit>
+      <trans-unit id="footnotes.placement.article" resname="footnotes.placement.article">
+        <source>At end of article</source>
+      </trans-unit>
+      <trans-unit id="footnotes.placement.content" resname="footnotes.placement.content">
+        <source>After this content element</source>
+      </trans-unit>
       <trans-unit id="heading.h1" resname="heading.h1">
         <source>Heading 1</source>
       </trans-unit>

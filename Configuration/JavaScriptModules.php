@@ -15,7 +15,8 @@ return [
         'backend.form',
     ],
     'imports' => [
-        // CKEditor 5 Definition List Plugin
+        // CKEditor 5 plugins
         '@mpc/mp-core/ckeditor/definition-list.js' => 'EXT:mp_core/Resources/Public/JavaScripts/ckeditor/definition-list.js',
+        '@mpc/mp-core/ckeditor/footnotes-v22.js' => 'EXT:mp_core/Resources/Public/JavaScripts/ckeditor/footnotes-v22.js',
     ],
 ];

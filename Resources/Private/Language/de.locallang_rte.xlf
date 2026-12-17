@@ -36,6 +36,26 @@
         <source>Definition List</source>
         <target>Definitionsliste</target>
       </trans-unit>
+      <trans-unit id="footnotes.backlink" resname="footnotes.backlink" approved="yes">
+        <source>Back to reference</source>
+        <target>Zurück zum Verweis</target>
+      </trans-unit>
+      <trans-unit id="footnotes.insert" resname="footnotes.insert" approved="yes">
+        <source>Insert footnote</source>
+        <target>Fußnote einfügen</target>
+      </trans-unit>
+      <trans-unit id="footnotes.placeholder" resname="footnotes.placeholder" approved="yes">
+        <source>Enter footnote text.</source>
+        <target>Fußnotentext eingeben.</target>
+      </trans-unit>
+      <trans-unit id="footnotes.placement.article" resname="footnotes.placement.article" approved="yes">
+        <source>At end of article</source>
+        <target>Am Ende des Artikels</target>
+      </trans-unit>
+      <trans-unit id="footnotes.placement.content" resname="footnotes.placement.content" approved="yes">
+        <source>After this content element</source>
+        <target>Nach diesem Inhaltselement</target>
+      </trans-unit>
       <trans-unit id="heading.h1" resname="heading.h1" approved="yes">
         <source>Heading 1</source>
         <target>Überschrift 1</target>

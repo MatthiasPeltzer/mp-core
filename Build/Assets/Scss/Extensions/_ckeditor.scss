@@ -2,6 +2,78 @@
 .ck {
   @extend %opensansweb;
 
+  .ck-footnotes-heading {
+    display: none !important;
+  }
+
+  section[aria-labelledby="footnotes-heading"] > ol {
+    counter-reset: article-footnote content-footnote;
+    list-style: none;
+    padding-left: 0;
+
+    > .ck-footnote-item {
+      border-left: 2px solid var(--typo3-border-color);
+      margin-bottom: .5rem;
+      min-height: 2rem;
+      padding: .5rem .5rem .5rem 2.5rem;
+      position: relative;
+
+      &::before {
+        font-weight: 700;
+        left: .75rem;
+        position: absolute;
+        top: .5rem;
+      }
+
+      &.ck-footnote-item-article {
+        counter-increment: article-footnote;
+
+        &::before {
+          content: counter(article-footnote) ".";
+        }
+      }
+
+      &.ck-footnote-item-content {
+        counter-increment: content-footnote;
+
+        &::before {
+          content: counter(content-footnote) ".";
+        }
+      }
+    }
+
+    > .ck-footnote-item-article:first-child,
+    > .ck-footnote-item-content:first-child,
+    > .ck-footnote-item-article + .ck-footnote-item-content {
+      padding-top: 2.75rem;
+
+      &::after {
+        color: var(--typo3-text-color-secondary);
+        content: attr(data-footnote-group-label);
+        font-size: .875rem;
+        font-weight: 700;
+        left: .75rem;
+        position: absolute;
+        top: .5rem;
+      }
+    }
+
+    > .ck-footnote-item-article + .ck-footnote-item-content {
+      counter-reset: content-footnote;
+      counter-increment: content-footnote;
+      margin-top: 1rem;
+    }
+  }
+
+  a[data-footnote-display] {
+    font-size: 0;
+
+    &::after {
+      content: "[" attr(data-footnote-display) "]";
+      font-size: 1rem;
+    }
+  }
+
   .ck-editor__main {
     > .ck-editor__editable {
       background: var(--typo3-surface-base) !important;

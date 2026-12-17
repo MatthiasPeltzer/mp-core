@@ -1,6 +1,7 @@
 <html data-namespace-typo3-fluid="true" lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+xmlns:mpc="http://typo3.org/ns/Mpc/MpCore/ViewHelpers">
 
 <f:layout name="Default"/>
 
@@ -54,12 +55,16 @@
             <div class="row">
 
                 <div class="col-12{f:if(condition: site.configuration.subnav, then: ' col-lg-8 col-xl-9')}{f:if(condition: '!{site.configuration.subnavOrder}', then: ' order-1')}">
-                    <div class="article">
+                    <article class="article">
                         <!--TYPO3SEARCH_begin-->
-                        <f:format.raw>{main}</f:format.raw>
-                        <f:format.raw>{bottom}</f:format.raw>
+                        <mpc:footnotes
+                            heading="{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:footnotes.heading')}"
+                            backlink="{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:footnotes.backlink')}">
+                            <f:format.raw>{main}</f:format.raw>
+                            <f:format.raw>{bottom}</f:format.raw>
+                        </mpc:footnotes>
                         <!--TYPO3SEARCH_end-->
-                    </div>
+                    </article>
                     <f:if condition="{data.socialmedia} != 1">
                         <f:render arguments="{_all}" partial="Footer.Share"/>
                     </f:if>

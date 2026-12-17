@@ -87,6 +87,12 @@
       <trans-unit id="footer.socialmediaheader" resname="footer.socialmediaheader">
         <source>Follow me at</source>
       </trans-unit>
+      <trans-unit id="footnotes.backlink" resname="footnotes.backlink">
+        <source>Back to reference</source>
+      </trans-unit>
+      <trans-unit id="footnotes.heading" resname="footnotes.heading">
+        <source>Footnotes</source>
+      </trans-unit>
       <trans-unit id="gallery.copyright.button" resname="gallery.copyright.button">
         <source>Show/hide copyright text</source>
       </trans-unit>

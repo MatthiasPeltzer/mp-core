@@ -115,6 +115,14 @@
         <source>Follow me at</source>
         <target>Folge mir auf</target>
       </trans-unit>
+      <trans-unit id="footnotes.backlink" resname="footnotes.backlink" approved="yes">
+        <source>Back to reference</source>
+        <target>Zurück zum Verweis</target>
+      </trans-unit>
+      <trans-unit id="footnotes.heading" resname="footnotes.heading" approved="yes">
+        <source>Footnotes</source>
+        <target>Fußnoten</target>
+      </trans-unit>
       <trans-unit id="gallery.copyright.button" resname="gallery.copyright.button" approved="yes">
         <source>Show/hide copyright text</source>
         <target>Copyright-Text ein-/ausklappen</target>
