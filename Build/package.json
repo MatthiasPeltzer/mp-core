@@ -49,7 +49,7 @@
 		"stylelint-config-standard": "^41.1.0",
 		"stylelint-order": "^9.0.0",
 		"stylelint-scss": "^7.5.0",
-		"vite": "^8.4.2",
+		"vite": "^8.4.4",
 		"vitest": "^5.1.2"
 	},
 	"allowScripts": {
