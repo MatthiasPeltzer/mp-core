@@ -14,10 +14,10 @@ Build system, asset pipeline, JavaScript/SCSS architecture, and best practices.
 - **Vite 8** -- Build tool with HMR
 - **Vue.js 3.5** -- Interactive components (TodoList, GallerySwiper, SwiperSlider)
 - **Bootstrap 5.3** -- UI framework
-- **Sass 1.99** -- CSS preprocessing (modern-compiler API)
+- **Sass 1.109** -- CSS preprocessing (modern-compiler API)
 - **PostCSS** -- preset-env, pxtorem
-- **ESLint 10** / **Stylelint 17** -- Code quality
-- **Swiper 12** -- Touch sliders (integrated via Vue components)
+- **ESLint 10** / **Stylelint 18** -- Code quality
+- **Swiper 14** -- Touch sliders (integrated via Vue components)
 - **Jarallax 3** -- Parallax scrolling
 
 ---
@@ -30,7 +30,7 @@ npm ci
 npm run watch   # Auto-rebuild on file changes
 ```
 
-In an **mpc monorepo** with DDEV running, you can also build from the site root: `ddev mp-core-build` (same as `npm run build` inside `libs/mp-core/Build/`).
+In an **mpc monorepo** with DDEV running, you can also build from the site root: `ddev mp-core-build` (same as `npm run build` inside `packages/mp-core/Build/`).
 
 Output goes to `Resources/Public/` (JavaScripts, StyleSheets, Fonts, Icons, Images, **Favicons**, BackendLayouts).
 

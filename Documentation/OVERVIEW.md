@@ -27,6 +27,8 @@ Overview of all functions, features, and integrations provided by **mpc/mp-core*
 4. `mpc/mp-core-news` -- News extension integration (`georgringer/news`)
 5. `mpc/mp-core-form` -- Form framework configuration, branded mail finishers (`BrandedEmailFinisher`), `form.email.*` site settings
 6. `mpc/mp-core-seo` -- SEO optimization settings
+7. `mpc/mp-core-page` -- Alternative page rendering set without the SEO set;
+   use instead of the `mpc/mp-core` aggregator when another extension supplies SEO
 
 **Custom feature sets** must depend on `mpc/mp-core-base`, not on `mpc/mp-core` — otherwise TYPO3’s SetRegistry can deadlock (`aggregator → child → aggregator → …`). See `Configuration/Sets/mp-core/config.yaml`.
 
@@ -43,7 +45,7 @@ Activated automatically when the extension is installed:
 
 ## Frontend Stack
 
-- Vite 8, Bootstrap 5.3, Vue.js 3.5, Sass 1.99, PostCSS, ESLint 10, Stylelint 17, Swiper 12, Jarallax 3
+- Vite 8, Bootstrap 5.3, Vue.js 3.5, Sass 1.109, PostCSS, ESLint 10, Stylelint 18, Swiper 14, Jarallax 3
 - ITCSS-based SCSS architecture with light/dark themes
 - Code splitting, tree shaking, lazy loading, WOFF2 font subsetting
 
