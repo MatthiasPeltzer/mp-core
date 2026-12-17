@@ -45,12 +45,6 @@
       <trans-unit id="MPCoreNavigation.label" resname="MPCoreNavigation.label">
         <source>Navigation</source>
       </trans-unit>
-      <trans-unit id="MPCoreSearch.description" resname="MPCoreSearch.description">
-        <source>Search field and autosuggest settings</source>
-      </trans-unit>
-      <trans-unit id="MPCoreSearch.label" resname="MPCoreSearch.label">
-        <source>Search</source>
-      </trans-unit>
       <trans-unit id="MPCoreNews.description" resname="MPCoreNews.description">
         <source>Configuration for news extension</source>
       </trans-unit>
@@ -68,6 +62,12 @@
       </trans-unit>
       <trans-unit id="MPCoreSEO.label" resname="MPCoreSEO.label">
         <source>SEO Settings</source>
+      </trans-unit>
+      <trans-unit id="MPCoreSearch.description" resname="MPCoreSearch.description">
+        <source>Search field and autosuggest settings</source>
+      </trans-unit>
+      <trans-unit id="MPCoreSearch.label" resname="MPCoreSearch.label">
+        <source>Search</source>
       </trans-unit>
       <trans-unit id="MPCoreTemplates.description" resname="MPCoreTemplates.description">
         <source>Template root paths, resources, and JSON-LD options (site layer)</source>
@@ -255,6 +255,36 @@
       <trans-unit id="form.confirmationPage.enabled.form.label" resname="form.confirmationPage.enabled.form.label">
         <source>Enable Confirmation Page</source>
       </trans-unit>
+      <trans-unit id="form.email.footerColor.form.description" resname="form.email.footerColor.form.description">
+        <source>Optional CSS color for the mail footer band. Empty = site configuration color-secondary.</source>
+      </trans-unit>
+      <trans-unit id="form.email.footerColor.form.label" resname="form.email.footerColor.form.label">
+        <source>Form email footer color</source>
+      </trans-unit>
+      <trans-unit id="form.email.footerText.form.description" resname="form.email.footerText.form.description">
+        <source>Limited HTML footer for form emails (links, paragraphs). Only site administrators should edit this. Output is sanitized like finisher messages. Empty = copyright and legal links from site configuration.</source>
+      </trans-unit>
+      <trans-unit id="form.email.footerText.form.label" resname="form.email.footerText.form.label">
+        <source>Form email footer</source>
+      </trans-unit>
+      <trans-unit id="form.email.headerColor.form.description" resname="form.email.headerColor.form.description">
+        <source>Optional CSS color for the mail header band. Empty = site configuration color-primary.</source>
+      </trans-unit>
+      <trans-unit id="form.email.headerColor.form.label" resname="form.email.headerColor.form.label">
+        <source>Form email header color</source>
+      </trans-unit>
+      <trans-unit id="form.email.logo.form.description" resname="form.email.logo.form.description">
+        <source>FAL file reference for the mail header only (e.g. t3://file?uid=123). Empty = no logo in form mails. Does not use the site header logo.</source>
+      </trans-unit>
+      <trans-unit id="form.email.logo.form.label" resname="form.email.logo.form.label">
+        <source>Form email logo (FAL)</source>
+      </trans-unit>
+      <trans-unit id="form.email.logoAlt.form.description" resname="form.email.logoAlt.form.description">
+        <source>Alternative text for the mail logo image. Empty = decorative (empty alt).</source>
+      </trans-unit>
+      <trans-unit id="form.email.logoAlt.form.label" resname="form.email.logoAlt.form.label">
+        <source>Form email logo alt text</source>
+      </trans-unit>
       <trans-unit id="form.email.replyToEmail.form.description" resname="form.email.replyToEmail.form.description">
         <source>Default reply-to email address</source>
       </trans-unit>
@@ -272,36 +302,6 @@
       </trans-unit>
       <trans-unit id="form.email.senderName.form.label" resname="form.email.senderName.form.label">
         <source>Email Sender Name</source>
-      </trans-unit>
-      <trans-unit id="form.email.logo.form.description" resname="form.email.logo.form.description">
-        <source>FAL file reference for the mail header only (e.g. t3://file?uid=123). Empty = no logo in form mails. Does not use the site header logo.</source>
-      </trans-unit>
-      <trans-unit id="form.email.logo.form.label" resname="form.email.logo.form.label">
-        <source>Form email logo (FAL)</source>
-      </trans-unit>
-      <trans-unit id="form.email.logoAlt.form.description" resname="form.email.logoAlt.form.description">
-        <source>Alternative text for the mail logo image. Empty = decorative (empty alt).</source>
-      </trans-unit>
-      <trans-unit id="form.email.logoAlt.form.label" resname="form.email.logoAlt.form.label">
-        <source>Form email logo alt text</source>
-      </trans-unit>
-      <trans-unit id="form.email.footerText.form.description" resname="form.email.footerText.form.description">
-        <source>Limited HTML footer for form emails (links, paragraphs). Only site administrators should edit this. Output is sanitized like finisher messages. Empty = copyright and legal links from site configuration.</source>
-      </trans-unit>
-      <trans-unit id="form.email.footerText.form.label" resname="form.email.footerText.form.label">
-        <source>Form email footer</source>
-      </trans-unit>
-      <trans-unit id="form.email.headerColor.form.description" resname="form.email.headerColor.form.description">
-        <source>Optional CSS color for the mail header band. Empty = site configuration color-primary.</source>
-      </trans-unit>
-      <trans-unit id="form.email.headerColor.form.label" resname="form.email.headerColor.form.label">
-        <source>Form email header color</source>
-      </trans-unit>
-      <trans-unit id="form.email.footerColor.form.description" resname="form.email.footerColor.form.description">
-        <source>Optional CSS color for the mail footer band. Empty = site configuration color-secondary.</source>
-      </trans-unit>
-      <trans-unit id="form.email.footerColor.form.label" resname="form.email.footerColor.form.label">
-        <source>Form email footer color</source>
       </trans-unit>
       <trans-unit id="form.honeypot.enabled.form.description" resname="form.honeypot.enabled.form.description">
         <source>Enable honeypot spam protection</source>
@@ -771,11 +771,11 @@
       <trans-unit id="seo.sitemap.excludeHiddenPages.form.label" resname="seo.sitemap.excludeHiddenPages.form.label">
         <source>Exclude Hidden Pages</source>
       </trans-unit>
-      <trans-unit id="seo.sitemap.priority.form.description" resname="seo.sitemap.priority.form.description">
-        <source>Default priority for sitemap entries (0.0 to 1.0)</source>
+      <trans-unit id="seo.sitemap.news.detailPageId.form.description" resname="seo.sitemap.news.detailPageId.form.description">
+        <source>Page UID of the news detail view used to build article URLs in the sitemap (required together with storage PID).</source>
       </trans-unit>
-      <trans-unit id="seo.sitemap.priority.form.label" resname="seo.sitemap.priority.form.label">
-        <source>Default Sitemap Priority</source>
+      <trans-unit id="seo.sitemap.news.detailPageId.form.label" resname="seo.sitemap.news.detailPageId.form.label">
+        <source>News Sitemap Detail Page UID</source>
       </trans-unit>
       <trans-unit id="seo.sitemap.news.storagePid.form.description" resname="seo.sitemap.news.storagePid.form.description">
         <source>Comma-separated storage folder UIDs for EXT:news records included in the XML sitemap. Leave empty to omit the news section until configured.</source>
@@ -783,11 +783,11 @@
       <trans-unit id="seo.sitemap.news.storagePid.form.label" resname="seo.sitemap.news.storagePid.form.label">
         <source>News Sitemap Storage PID(s)</source>
       </trans-unit>
-      <trans-unit id="seo.sitemap.news.detailPageId.form.description" resname="seo.sitemap.news.detailPageId.form.description">
-        <source>Page UID of the news detail view used to build article URLs in the sitemap (required together with storage PID).</source>
+      <trans-unit id="seo.sitemap.priority.form.description" resname="seo.sitemap.priority.form.description">
+        <source>Default priority for sitemap entries (0.0 to 1.0)</source>
       </trans-unit>
-      <trans-unit id="seo.sitemap.news.detailPageId.form.label" resname="seo.sitemap.news.detailPageId.form.label">
-        <source>News Sitemap Detail Page UID</source>
+      <trans-unit id="seo.sitemap.priority.form.label" resname="seo.sitemap.priority.form.label">
+        <source>Default Sitemap Priority</source>
       </trans-unit>
       <trans-unit id="seo.twitter.cardType.form.description" resname="seo.twitter.cardType.form.description">
         <source>Twitter Card type (summary, summary_large_image, app, player)</source>

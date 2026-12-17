@@ -458,7 +458,7 @@ services:
 
 #### Project tooling (`bin/`)
 
-Project-local scripts live in `mpcore/bin/` (outside any extension repository). Full command reference: **[mpcore/README.md](../../../README.md#project-tooling-bin)**.
+Project-local scripts live in `mpcore/bin/` (outside any extension repository). See the project README for the full command reference.
 
 ##### Docs-site import (`bin/docsite-import.php`)
 
