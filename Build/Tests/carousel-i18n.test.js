@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   carouselInstructionsForVariant,
   carouselNavLabel,
-  formatCarouselNavButtonLabel
+  formatCarouselNavButtonLabel,
+  submenuButtonLabel
 } from '../Assets/Scripts/code/i18n.js';
 
 describe('carousel i18n', () => {
@@ -25,5 +26,14 @@ describe('carousel i18n', () => {
     const text = carouselInstructionsForVariant('teaser');
     expect(text.length).toBeGreaterThan(30);
     expect(carouselInstructionsForVariant('gallery')).not.toBe(text);
+  });
+
+  it('names the submenu controlled by an icon button', () => {
+    const button = document.createElement('button');
+    button.dataset.submenuTitle = 'MP-Core';
+
+    expect(submenuButtonLabel(button, false)).toContain('MP-Core');
+    expect(submenuButtonLabel(button, true)).toContain('MP-Core');
+    expect(submenuButtonLabel(button, true)).not.toBe(submenuButtonLabel(button, false));
   });
 });

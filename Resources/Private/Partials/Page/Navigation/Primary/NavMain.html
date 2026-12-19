@@ -120,8 +120,8 @@
             </f:else>
         </f:if>
         <f:if condition="{mainChild.children}">
-            <button aria-controls="menu-{mainChild.data.uid}" aria-expanded="false" class="btn-open collapsed dropdown-item" data-bs-target="#menu-{mainChild.data.uid}" data-bs-toggle="collapse" type="button">
-                <span class="visually-hidden">{f:translate(key: 'header.submenuOpen', extensionName: 'mp_core')}</span>
+            <button aria-controls="menu-{mainChild.data.uid}" aria-expanded="false" class="btn-open collapsed dropdown-item" data-bs-target="#menu-{mainChild.data.uid}" data-bs-toggle="collapse" data-submenu-title="{mainChild.title}" type="button">
+                <span class="visually-hidden">{f:translate(key: 'header.submenuOpen', extensionName: 'mp_core')}: {mainChild.title}</span>
             </button>
             <ul class="list-unstyled collapse" id="menu-{mainChild.data.uid}">
                 <f:for as="mainChild" each="{mainChild.children}">

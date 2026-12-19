@@ -1,6 +1,6 @@
 import {
   closeButtonMessage,
-  openButtonMessage
+  submenuButtonLabel
 } from './../../i18n.js';
 
 import {
@@ -30,12 +30,13 @@ const CONFIG = {
 function updateButtonState(button, isOpen) {
   if (!button) return;
 
+  const label = submenuButtonLabel(button, isOpen);
   const buttonText = button.querySelector('.visually-hidden');
   if (buttonText) {
-    buttonText.textContent = isOpen ? closeButtonMessage : openButtonMessage;
+    buttonText.textContent = label;
   }
-  
-  button.setAttribute('title', isOpen ? closeButtonMessage : openButtonMessage);
+
+  button.setAttribute('title', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   button.classList.toggle('collapsed', !isOpen);
 }

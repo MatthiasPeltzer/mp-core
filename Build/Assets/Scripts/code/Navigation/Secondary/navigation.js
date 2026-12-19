@@ -9,9 +9,9 @@ import {
   closeButtonMessage,
   closeNavMessage,
   closeTitleMessage,
-  openButtonMessage,
   openNavMessage,
-  openTitleMessage
+  openTitleMessage,
+  submenuButtonLabel
 } from './../../i18n.js';
 
 import {
@@ -52,7 +52,9 @@ const navDesktop = document.getElementById('nav-desktop');
 function updateButtonState(button, isOpen) {
   if (!button) return;
 
-  button.setAttribute('title', isOpen ? closeButtonMessage : openButtonMessage);
+  const label = submenuButtonLabel(button, isOpen);
+  button.setAttribute('title', label);
+  button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   button.classList.toggle('collapsed', !isOpen);
 }
@@ -85,7 +87,9 @@ function getTriggerButton(event) {
 function updateDesktopButtonTitles() {
   document.querySelectorAll(CONFIG.desktop.buttonSelector).forEach(button => {
     const isOpen = button.classList.contains('show');
-    button.setAttribute('title', isOpen ? closeButtonMessage : openButtonMessage);
+    const label = submenuButtonLabel(button, isOpen);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-label', label);
   });
 }
 
@@ -230,15 +234,7 @@ function initMobileNavigation() {
     if (!button) return;
 
     const isCurrentlyCollapsed = button.classList.contains('collapsed');
-    if (isCurrentlyCollapsed) {
-      button.classList.remove('collapsed');
-      button.setAttribute('aria-expanded', 'true');
-      button.setAttribute('title', closeButtonMessage);
-    } else {
-      button.classList.add('collapsed');
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('title', openButtonMessage);
-    }
+    updateButtonState(button, isCurrentlyCollapsed);
   });
 
   document.addEventListener('show.bs.collapse', (event) => {

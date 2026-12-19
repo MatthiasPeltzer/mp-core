@@ -10,9 +10,9 @@ import {
   closeButtonMessage,
   closeNavMessage,
   closeTitleMessage,
-  openButtonMessage,
   openNavMessage,
-  openTitleMessage
+  openTitleMessage,
+  submenuButtonLabel
 } from './../../i18n.js';
 
 import {
@@ -52,7 +52,7 @@ const CONFIG = {
 function updateButtonState(button, isOpen, updateVisuallyHidden = false, toggleCollapsed = true) {
   if (!button) return;
 
-  const label = isOpen ? closeButtonMessage : openButtonMessage;
+  const label = submenuButtonLabel(button, isOpen);
 
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');

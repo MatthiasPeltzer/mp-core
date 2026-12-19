@@ -62,7 +62,9 @@ const messages = {
         openTitle: 'Menü öffnen',
         closeTitle: 'Menü schließen',
         openButton: 'Untermenü öffnen',
+        openButtonNamed: 'Untermenü {{name}} öffnen',
         closeButton: 'Untermenü schließen',
+        closeButtonNamed: 'Untermenü {{name}} schließen',
         audio: 'Audio. ',
         chart: 'Chart. ',
         download: 'Herunterladen. ',
@@ -146,7 +148,9 @@ const messages = {
         openTitle: 'Open menu',
         closeTitle: 'Close menu',
         openButton: 'Open Submenu',
+        openButtonNamed: 'Open {{name}} submenu',
         closeButton: 'Close Submenu',
+        closeButtonNamed: 'Close {{name}} submenu',
         audio: 'Audio. ',
         chart: 'Chart. ',
         download: 'Download. ',
@@ -200,6 +204,21 @@ export const i18n = {
 };
 
 export const newWindowMessage = i18n.newWindow;
+
+/**
+ * @param {HTMLElement} button
+ * @param {boolean} isOpen
+ * @returns {string}
+ */
+export function submenuButtonLabel(button, isOpen) {
+  const name = button.dataset.submenuTitle?.trim();
+  if (!name) {
+    return isOpen ? i18n.closeButton : i18n.openButton;
+  }
+
+  const template = isOpen ? i18n.closeButtonNamed : i18n.openButtonNamed;
+  return template.replace('{{name}}', name);
+}
 
 const TITLE_PART_SEPARATOR = ': ';
 
