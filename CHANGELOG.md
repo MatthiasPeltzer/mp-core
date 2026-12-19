@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Navigation submenu controls include the controlled section title in their accessible names.
 - Opening a desktop submenu keeps focus on the activated branch instead of moving it to the current-page link in another branch.
+- Navtype 1 preserves named submenu labels after automatic current-page expansion and closes nested menus one Escape level at a time.
 
 ### Changed
 
