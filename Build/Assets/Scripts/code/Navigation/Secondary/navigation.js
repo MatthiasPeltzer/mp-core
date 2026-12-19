@@ -111,7 +111,6 @@ function initDesktopNavigation() {
     if (!event.target.closest(CONFIG.desktop.container)) return;
     syncActiveNavClasses();
     updateDesktopButtonTitles();
-    scrollToCurrentElement(CONFIG.desktop.container);
   });
 
   document.addEventListener('hide.bs.dropdown', (event) => {

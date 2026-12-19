@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Accessibility
 
 - Navigation submenu controls include the controlled section title in their accessible names.
+- Opening a desktop submenu keeps focus on the activated branch instead of moving it to the current-page link in another branch.
 
 ### Changed
 

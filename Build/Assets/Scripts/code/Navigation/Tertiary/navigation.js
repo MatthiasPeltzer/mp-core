@@ -195,7 +195,6 @@ function initDesktopNavigation() {
 
   document.addEventListener('shown.bs.dropdown', (event) => {
     if (!event.target.closest(desktopRoot)) return;
-    scrollToCurrentElement(CONFIG.desktop.container);
     syncDesktopNavOverlay();
     syncDesktopDropdownButtonStates();
   });
