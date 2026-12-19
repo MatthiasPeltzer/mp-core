@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Navigation submenu controls include the controlled section title in their accessible names.
 - Opening a desktop submenu keeps focus on the activated branch instead of moving it to the current-page link in another branch.
 - Navtype 1 preserves named submenu labels after automatic current-page expansion and closes nested menus one Escape level at a time.
+- Navtype 2 preserves search and submenu accessible names and closes nested desktop and mobile menus one Escape level at a time.
+- Opening the mobile menu no longer auto-focuses its inline search field or opens the on-screen keyboard; desktop search dropdowns still focus their input.
+- Mobile navigation expands the current-page ancestors before focusing the current page for navtypes 1, 2 and 3.
 
 ### Changed
 

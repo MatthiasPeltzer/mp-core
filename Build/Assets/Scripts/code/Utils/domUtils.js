@@ -124,9 +124,8 @@ export function toggleAriaLabelAndTitle(element, openLabel, closeLabel) {
  * `menuSelector` without opening child menus below the current element.
  *
  * @param {string} menuSelector
- * @param {string} openText
  */
-export function openCurrentPageParents(menuSelector = '.collapse', openText = 'Close Submenu') {
+export function openCurrentPageParents(menuSelector = '.collapse') {
   const currentPageElements = document.querySelectorAll('[aria-current="page"], .current');
 
   currentPageElements.forEach(currentElement => {
@@ -147,18 +146,6 @@ export function openCurrentPageParents(menuSelector = '.collapse', openText = 'C
       if (button) {
         button.classList.remove('collapsed');
         button.setAttribute('aria-expanded', 'true');
-        button.setAttribute('aria-label', openText);
-        button.setAttribute('title', openText);
-
-        const svgTitle = button.querySelector('svg title');
-        if (svgTitle) {
-          svgTitle.textContent = openText;
-        }
-
-        const buttonText = button.querySelector('.visually-hidden');
-        if (buttonText) {
-          buttonText.textContent = openText;
-        }
       }
     });
   });

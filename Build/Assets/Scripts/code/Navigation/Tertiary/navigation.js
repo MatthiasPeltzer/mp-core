@@ -7,7 +7,6 @@
  */
 
 import {
-  closeButtonMessage,
   closeNavMessage,
   closeTitleMessage,
   openNavMessage,
@@ -25,6 +24,7 @@ import {
   openCurrentPageParents,
   scrollToCurrentElement
 } from '../../Utils/domUtils.js';
+import { registerTieredEscapeHandler } from '../../Utils/navEscape.js';
 
 const CONFIG = {
   desktop: {
@@ -216,7 +216,7 @@ function initDesktopNavigation() {
   registerCollapseHandlers(CONFIG.desktop, false);
 
   setTimeout(() => {
-    openCurrentPageParents(CONFIG.desktop.parentMenuSelector, closeButtonMessage);
+    openCurrentPageParents(CONFIG.desktop.parentMenuSelector);
     syncAllButtonStates(CONFIG.desktop.container, CONFIG.desktop.buttonSelector, null, false);
     syncDesktopDropdownButtonStates();
   }, 100);
@@ -236,7 +236,6 @@ function initMobileNavigation() {
     () => {
       toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText,
                      openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
-      scrollToCurrentElement(CONFIG.mobile.container);
     },
     (event) => {
       if (isDropdownNavLinkClick(event.clickEvent)) return;
@@ -244,6 +243,15 @@ function initMobileNavigation() {
                      openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
     }
   );
+
+  dropdown.addEventListener('shown.bs.dropdown', (event) => {
+    if (dropdown.querySelector('.dropdown-menu.show') instanceof HTMLElement
+      && !(event.target instanceof Element && event.target.matches('.btn-search-nav'))) {
+      openCurrentPageParents(CONFIG.mobile.parentMenuSelector);
+      syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.buttonSelector, null, true);
+      scrollToCurrentElement(CONFIG.mobile.container);
+    }
+  });
 
   document.querySelectorAll('.main-menu-desktop .btn-close').forEach(button => {
     button.addEventListener('click', () => {
@@ -261,7 +269,7 @@ function initMobileNavigation() {
   registerCollapseHandlers(CONFIG.mobile, true);
 
   setTimeout(() => {
-    openCurrentPageParents(CONFIG.mobile.parentMenuSelector, closeButtonMessage);
+    openCurrentPageParents(CONFIG.mobile.parentMenuSelector);
     syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.buttonSelector, null, true);
   }, 100);
 }
@@ -317,12 +325,24 @@ function initResponsiveBehavior() {
 }
 
 function init() {
-  if (document.querySelector('.mainnav-desktop')) {
+  const desktopNav = document.querySelector('.mainnav-desktop');
+  if (desktopNav instanceof HTMLElement) {
     initDesktopNavigation();
+    registerTieredEscapeHandler({
+      container: desktopNav,
+      collapseButtonSelector: CONFIG.desktop.buttonSelector,
+      collapseSelector: CONFIG.desktop.parentMenuSelector
+    });
   }
 
-  if (document.getElementById('main-menu')) {
+  const mobileNav = document.getElementById('main-menu');
+  if (mobileNav instanceof HTMLElement) {
     initMobileNavigation();
+    registerTieredEscapeHandler({
+      container: mobileNav,
+      collapseButtonSelector: CONFIG.mobile.buttonSelector,
+      collapseSelector: CONFIG.mobile.parentMenuSelector
+    });
   }
 
   initResponsiveBehavior();

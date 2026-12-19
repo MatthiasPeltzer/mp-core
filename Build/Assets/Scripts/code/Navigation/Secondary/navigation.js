@@ -6,7 +6,6 @@
  */
 
 import {
-  closeButtonMessage,
   closeNavMessage,
   closeTitleMessage,
   openNavMessage,
@@ -22,6 +21,7 @@ import {
   scheduleNavOverlaySync,
   scrollToCurrentElement
 } from '../../Utils/domUtils.js';
+import { registerTieredEscapeHandler } from '../../Utils/navEscape.js';
 
 const CONFIG = {
   desktop: {
@@ -51,6 +51,17 @@ const navDesktop = document.getElementById('nav-desktop');
  */
 function updateButtonState(button, isOpen) {
   if (!button) return;
+
+  if (!button.dataset.submenuTitle) {
+    const visibleLabel = button.textContent?.replace(/\s+/g, ' ').trim();
+    button.removeAttribute('aria-label');
+    if (visibleLabel) {
+      button.setAttribute('title', visibleLabel);
+    }
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    button.classList.toggle('collapsed', !isOpen);
+    return;
+  }
 
   const label = submenuButtonLabel(button, isOpen);
   button.setAttribute('title', label);
@@ -86,6 +97,15 @@ function getTriggerButton(event) {
 
 function updateDesktopButtonTitles() {
   document.querySelectorAll(CONFIG.desktop.buttonSelector).forEach(button => {
+    if (!button.dataset.submenuTitle) {
+      const visibleLabel = button.textContent?.replace(/\s+/g, ' ').trim();
+      button.removeAttribute('aria-label');
+      if (visibleLabel) {
+        button.setAttribute('title', visibleLabel);
+      }
+      return;
+    }
+
     const isOpen = button.classList.contains('show');
     const label = submenuButtonLabel(button, isOpen);
     button.setAttribute('title', label);
@@ -179,7 +199,7 @@ function initDesktopNavigation() {
   });
 
   setTimeout(() => {
-    openCurrentPageParents(CONFIG.desktop.subnavMenuSelector, closeButtonMessage);
+    openCurrentPageParents(CONFIG.desktop.subnavMenuSelector);
     syncAllButtonStates(CONFIG.desktop.container, CONFIG.desktop.collapseButtonSelector);
   }, 100);
 }
@@ -212,7 +232,6 @@ function handleMobileDropdown(event, isOpening) {
   if (isOpening) {
     document.body.classList.add('active-nav-body');
     headerWrapper?.classList.add('active-nav');
-    scrollToCurrentElement(CONFIG.mobile.container);
   } else {
     scheduleNavOverlaySync(
       document.body,
@@ -227,6 +246,15 @@ function handleMobileDropdown(event, isOpening) {
 function initMobileNavigation() {
   document.addEventListener('show.bs.dropdown', (event) => handleMobileDropdown(event, true));
   document.addEventListener('hide.bs.dropdown', (event) => handleMobileDropdown(event, false));
+  document.addEventListener('shown.bs.dropdown', (event) => {
+    const openMobileMenu = document.querySelector(`${CONFIG.mobile.dropdownSelector}.show`);
+    if (openMobileMenu instanceof HTMLElement
+      && !(event.target instanceof Element && event.target.matches('.btn-search-nav'))) {
+      openCurrentPageParents(CONFIG.mobile.menuSelector);
+      syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.collapseButtonSelector);
+      scrollToCurrentElement(CONFIG.mobile.container);
+    }
+  });
 
   document.addEventListener('click', (event) => {
     const button = event.target.closest(`${CONFIG.mobile.container} ${CONFIG.mobile.collapseButtonSelector}`);
@@ -277,7 +305,7 @@ function initMobileNavigation() {
   });
 
   setTimeout(() => {
-    openCurrentPageParents(CONFIG.mobile.menuSelector, closeButtonMessage);
+    openCurrentPageParents(CONFIG.mobile.menuSelector);
     syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.collapseButtonSelector);
   }, 100);
 }
@@ -338,6 +366,23 @@ function init() {
 
   if (document.getElementById('main-menu')) {
     initMobileNavigation();
+  }
+
+  if (navDesktop instanceof HTMLElement) {
+    registerTieredEscapeHandler({
+      container: navDesktop,
+      collapseButtonSelector: CONFIG.desktop.collapseButtonSelector,
+      collapseSelector: CONFIG.desktop.subnavMenuSelector
+    });
+  }
+
+  const mainMenu = document.getElementById('main-menu');
+  if (mainMenu instanceof HTMLElement) {
+    registerTieredEscapeHandler({
+      container: mainMenu,
+      collapseButtonSelector: CONFIG.mobile.collapseButtonSelector,
+      collapseSelector: CONFIG.mobile.menuSelector
+    });
   }
 
   initResponsiveBehavior();

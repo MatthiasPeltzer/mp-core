@@ -425,7 +425,7 @@ function initSearchAutosuggest() {
 function initHeaderSearchFocus() {
   document.addEventListener('shown.bs.dropdown', (event) => {
     const toggle = event.target;
-    if (!(toggle instanceof Element)) {
+    if (!(toggle instanceof Element) || !toggle.matches('.btn-search-nav')) {
       return;
     }
     const menu = toggle.parentElement?.querySelector('.dropdown-menu');
