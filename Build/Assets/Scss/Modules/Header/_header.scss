@@ -98,6 +98,7 @@
 .header-wrapper:has(.mainnav-desktop .menu.show) .layer,
 .header-wrapper:has(#nav-desktop .menu.show) .layer,
 .header-wrapper:has(.navtype-1 .main-menu-desktop.show) .layer,
+.header-wrapper:has(#main-menu > .menu.show) .layer,
 .header-wrapper:has(#menu.drawer.show) .layer {
   display: block;
 }

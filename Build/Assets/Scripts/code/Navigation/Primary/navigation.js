@@ -61,28 +61,29 @@ function getTriggerButton(event) {
 
 function initPrimaryNavigation() {
   const navigation = document.getElementById('main-menu');
-  const drawer = document.getElementById('menu');
-  if (!(navigation instanceof HTMLElement) || !(drawer instanceof HTMLDialogElement)) return;
+  const menu = document.getElementById('menu');
+  if (!(navigation instanceof HTMLElement) || !menu?.classList.contains('menu')) return;
 
   const body = document.body;
   const headerWrapper = document.querySelector('.header-wrapper');
   const navbarToggler = document.querySelector('.navbar-toggler');
   const navbarTogglerText = document.querySelector('.navbar-toggler span.txt > .visually-hidden');
 
-  drawer.addEventListener('show.bs.drawer', () => {
-    navbarToggler?.setAttribute('aria-expanded', 'true');
+  navigation.addEventListener('show.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
 
-  drawer.addEventListener('shown.bs.drawer', () => {
+  navigation.addEventListener('shown.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     openCurrentPageParents(CONFIG.menuSelector);
     syncAllButtonStates();
     scrollToCurrentElement(CONFIG.container);
   });
   
-  drawer.addEventListener('hide.bs.drawer', () => {
-    navbarToggler?.setAttribute('aria-expanded', 'false');
+  navigation.addEventListener('hide.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });

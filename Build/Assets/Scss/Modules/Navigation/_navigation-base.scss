@@ -94,6 +94,27 @@
         padding-inline: 0;
       }
     }
+
+    // Navtype 1: full-width dropdown below the header (Bootstrap Menu with
+    // `data-bs-display="static"`), matching the Bootstrap 5 `.dropdown-menu`.
+    > .menu {
+      --menu-bg: var(--bg-body);
+
+      border: 0 none;
+      border-radius: var(--radius-0);
+      box-shadow: none;
+      font-size: inherit;
+      left: 0;
+      margin: 0;
+      max-height: none;
+      max-width: none;
+      overflow-wrap: normal;
+      padding: 0;
+      right: 0;
+      top: 101%;
+      transform: none;
+      transition: none;
+    }
   }
 
   li {

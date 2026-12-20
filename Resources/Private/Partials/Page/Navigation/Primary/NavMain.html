@@ -5,26 +5,12 @@
 <f:if condition="{mainNav}">
     <nav aria-label="{f:translate(key: 'header.mainnavigation', extensionName: 'mp_core')}" class="col main-menu-layer flex-grow-0" id="main-menu">
         <button aria-controls="menu" aria-expanded="false" class="navbar-toggler" data-bs-auto-close="outside"
-                data-bs-display="static" data-bs-reference="parent"
-                data-bs-target="#menu" data-bs-toggle="drawer" id="main-menu-button"
+                data-bs-display="static" data-bs-toggle="menu" id="main-menu-button"
                 title="{f:translate(key: 'header.openMenuTitle', extensionName: 'mp_core')}" type="button">
             <span class="line"></span> <span class="txt">{f:translate(key: 'header.openMenu', extensionName: 'mp_core')}</span>
         </button>
-        <dialog class="drawer drawer-top" id="menu">
-            <div class="drawer-header">
-                <div class="container">
-                    <button
-                        aria-label="{f:translate(key: 'header.closeMenuTitleClose', extensionName: 'mp_core')}"
-                        class="navbar-toggler show menu-close"
-                        data-bs-dismiss="drawer"
-                        title="{f:translate(key: 'header.closeMenuTitle', extensionName: 'mp_core')}"
-                        type="button"
-                    >
-                        <span class="line"></span> <span class="txt">{f:translate(key: 'header.closeMenuTitleClose', extensionName: 'mp_core')}</span>
-                    </button>
-                </div>
-            </div>
-            <div class="drawer-body navbar-wrapper">
+        <div class="menu" id="menu">
+            <div class="navbar-wrapper">
                 <div class="meta-mobile" id="meta-mobile"></div>
                 <f:if condition="{site.settings.search.headerSearch}">
                     <div class="mobile-search md:container lg:d-none">
@@ -89,7 +75,7 @@
                 </div>
                 <f:render arguments="{mainNavMeta: mainNavMeta}" partial="Navigation/Primary/NavMainMeta"/>
             </div>
-        </dialog>
+        </div>
     </nav>
 </f:if>
 
