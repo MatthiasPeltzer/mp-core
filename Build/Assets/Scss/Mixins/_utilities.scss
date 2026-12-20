@@ -1,3 +1,4 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
 // =============================================================================
 // UTILITY MIXINS
 // Common patterns used across the codebase
@@ -70,20 +71,9 @@
   }
 }
 
-// -----------------------------------------------------------------------------
-// FORCED COLORS (Accessibility)
-// High contrast mode / Windows High Contrast
-// -----------------------------------------------------------------------------
-
-@mixin forced-colors {
-  @media (forced-colors: active) {
-    @content;
-  }
-}
-
 // Shorthand for icon with forced-colors fallback
 @mixin icon-with-fallback($icon-url, $size: 24px) {
-  background-color: var(--bs-body-color);
+  background-color: var(--fg-body);
   mask-image: url($icon-url);
   mask-position: center;
   mask-repeat: no-repeat;

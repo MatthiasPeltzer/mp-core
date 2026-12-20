@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // lists
 
 ul {
@@ -103,14 +106,14 @@ ul {
 }
 
 .description-term {
-  color: var(--bs-body-color);
+  color: var(--fg-body);
   display: block;
   font-weight: 700;
   margin-bottom: 16px;
 }
 
 .description-element {
-  color: var(--bs-body-color);
+  color: var(--fg-body);
   display: block;
   margin-bottom: 16px;
   margin-left: 0;
@@ -118,7 +121,7 @@ ul {
   position: relative;
 
 
-  @include font-size(map-get($font-size-scale, base));
+  @include font-size(map.get($font-size-scale, base));
 
   &:last-child {
     margin-bottom: 0;

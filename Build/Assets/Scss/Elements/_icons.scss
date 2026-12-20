@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // Variables: Definition of all global values
 $icon-base-path: "../Images/Icons/";
 $icon-default-size: 18px;
@@ -27,13 +29,13 @@ $icon-mapping: (
 // Dynamic generation of icon classes
 @each $class, $icon in $icon-mapping {
   a.#{$class} .icon,
-  .modal-trigger-label.#{$class} .icon,
+  .dialog-trigger-label.#{$class} .icon,
   .teaser .teaser-link span.#{$class} .icon,
   .stage .stage-link span.#{$class} .icon,
   .stage span.#{$class}.teaser-link .icon {
     display: inline;
 
-    @include apply-icon-style($icon);
+    @include apply-icon-style($icon, $icon-base-path);
   }
 }
 
@@ -45,7 +47,7 @@ a.modal-link {
   &::before {
     @include masked-icon("#{$icon-base-path}icon-modal.svg", $icon-default-size);
 
-    background-color: var(--bs-body-color);
+    background-color: var(--fg-body);
     left: $icon-default-offset;
     top: 1px;
   }
@@ -62,7 +64,7 @@ a .icon,
   position: relative;
 
   &::before {
-    background-color: var(--bs-body-color);
+    background-color: var(--fg-body);
     content: "";
     display: block;
     height: 19px;
@@ -87,5 +89,5 @@ a .icon,
 ul.list-scroll a .icon {
   display: inline;
 
-  @include apply-icon-style("icon-scroll");
+  @include apply-icon-style("icon-scroll", $icon-base-path);
 }

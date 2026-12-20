@@ -1,5 +1,6 @@
 import postcssPresetEnv from 'postcss-preset-env';
 import pxtorem from 'postcss-pxtorem';
+import postcss from 'postcss';
 
 /** @type {import('postcss').Config} */
 
@@ -15,6 +16,31 @@ const removeVendorPrefixes = () => ({
 });
 removeVendorPrefixes.postcss = true;
 
+const wrapProjectStylesInCustomLayer = () => ({
+  postcssPlugin: 'wrap-project-styles-in-custom-layer',
+  Once(root, { result }) {
+    const source = result.opts.from?.replaceAll('\\', '/');
+    const layeredEntries = [
+      '/screen.scss',
+      '/navigationPrimary.scss',
+      '/navigationSecondary.scss',
+      '/navigationTertiary.scss'
+    ];
+    if (!source || !layeredEntries.some(entry => source.endsWith(entry))) {
+      return;
+    }
+
+    const layer = postcss.atRule({
+      name: 'layer',
+      params: 'custom'
+    });
+    layer.append(...root.nodes);
+    root.removeAll();
+    root.append(layer);
+  }
+});
+wrapProjectStylesInCustomLayer.postcss = true;
+
 export default {
   map: {
     inline: false, // Generate external .map files
@@ -22,11 +48,15 @@ export default {
     sourcesContent: true // Include original source in map
   },
   plugins: [
+    wrapProjectStylesInCustomLayer(),
+
     // preset-env
     postcssPresetEnv({
       browsers: 'last 1 Chrome version, not dead, fully supports es6',
       autoprefixer: false, // Don't add -webkit- and other vendor prefixes
       features: {
+        // Preserve Bootstrap 6 cascade layers in current browser targets.
+        'cascade-layers': false,
         // Keep :is() as-is (97%+ browser support)
         'is-pseudo-class': false
       }

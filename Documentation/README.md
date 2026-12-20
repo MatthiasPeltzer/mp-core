@@ -34,7 +34,7 @@ Documentation hub for **mpc/mp-core** — the TYPO3 13.4 / 14.3 site package (`e
 ## External Resources
 
 - [TYPO3 Documentation](https://docs.typo3.org/)
-- [Bootstrap 5](https://getbootstrap.com/docs/5.3/)
+- [Bootstrap 6](https://getbootstrap.com/docs/6.0/)
 - [Vue.js 3](https://vuejs.org/)
 - [Vite](https://vitejs.dev/)
 - [Swiper](https://swiperjs.com/)

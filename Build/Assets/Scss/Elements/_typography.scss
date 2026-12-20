@@ -1,4 +1,13 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // typography
+
+.lead {
+  font-size: map.get($font-size-scale, lg);
+  font-weight: 300;
+  line-height: 1.5;
+}
 
 .bold {
   font-weight: 700;
@@ -12,11 +21,11 @@
   p {
     a:not(.btn) {
       line-height: 1.7;
-      text-decoration: underline dotted var(--bs-orange);
+      text-decoration: underline dotted var(--orange-500);
       text-underline-offset: 7px;
 
       @include light-theme {
-        text-decoration: underline dotted var(--bs-green);
+        text-decoration: underline dotted var(--green-500);
       }
     }
   }

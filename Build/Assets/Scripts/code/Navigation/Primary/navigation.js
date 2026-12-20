@@ -39,7 +39,6 @@ function updateButtonState(button, isOpen) {
   button.setAttribute('title', label);
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  button.classList.toggle('collapsed', !isOpen);
 }
 
 function syncAllButtonStates() {
@@ -61,26 +60,29 @@ function getTriggerButton(event) {
 }
 
 function initPrimaryNavigation() {
-  const dropdown = document.getElementById('main-menu');
-  if (!dropdown) return;
+  const navigation = document.getElementById('main-menu');
+  const drawer = document.getElementById('menu');
+  if (!(navigation instanceof HTMLElement) || !(drawer instanceof HTMLDialogElement)) return;
 
   const body = document.body;
   const headerWrapper = document.querySelector('.header-wrapper');
   const navbarToggler = document.querySelector('.navbar-toggler');
   const navbarTogglerText = document.querySelector('.navbar-toggler span.txt > .visually-hidden');
 
-  dropdown.addEventListener('show.bs.dropdown', () => {
+  drawer.addEventListener('show.bs.drawer', () => {
+    navbarToggler?.setAttribute('aria-expanded', 'true');
     toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
 
-  dropdown.addEventListener('shown.bs.dropdown', () => {
+  drawer.addEventListener('shown.bs.drawer', () => {
     openCurrentPageParents(CONFIG.menuSelector);
     syncAllButtonStates();
     scrollToCurrentElement(CONFIG.container);
   });
   
-  dropdown.addEventListener('hide.bs.dropdown', () => {
+  drawer.addEventListener('hide.bs.drawer', () => {
+    navbarToggler?.setAttribute('aria-expanded', 'false');
     toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
@@ -128,7 +130,7 @@ function initPrimaryNavigation() {
   }, 100);
 
   registerTieredEscapeHandler({
-    container: dropdown,
+    container: navigation,
     collapseButtonSelector: CONFIG.buttonSelector,
     collapseSelector: CONFIG.menuSelector
   });

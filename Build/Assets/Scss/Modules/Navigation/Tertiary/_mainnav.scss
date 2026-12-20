@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // =============================================================================
 // TERTIARY MAINNAV - Variant-specific styles
 // Base styles are in ../navigation-base.scss
@@ -45,7 +48,7 @@
     width: 100%;
 
     a {
-      color: var(--bs-body-color);
+      color: var(--fg-body);
       hyphens: auto;
       overflow-wrap: break-word;
       position: relative;
@@ -54,13 +57,15 @@
     }
 
     // Desktop submenu button rotation for all levels
-    .dropdown-item-button {
+    .menu-item-button {
+      margin-inline-start: auto;
+
       svg {
         transform: rotate(0deg);
         transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      &:not(.collapsed) {
+      &[aria-expanded="true"] {
         svg {
           transform: rotate(180deg);
         }
@@ -69,6 +74,7 @@
 
     .container {
       background-color: transparent;
+      padding-inline: 12px;
       position: relative;
 
       // Exclude the indexed_search autosuggest listbox: it is shown/hidden via
@@ -112,15 +118,16 @@
       // vertical list with their own styling, not the three-column mega-menu grid.
       li:not(.tx-indexedsearch-suggest-option, .tx-indexedsearch-suggest-heading) {
         align-items: center;
-        border-bottom: 1px solid var(--bs-gray-700);
+        border-bottom: 1px solid var(--gray-700);
         display: flex;
         width: 33.3333%;
 
-        @include font-size(map-get($font-size-scale, xl));
+        @include font-size(map.get($font-size-scale, xl));
 
         a,
         button {
           background-color: transparent;
+          border-radius: 0;
           outline-offset: -3px !important;
           padding: 18px 40px;
           transition: background-color 0.5s ease,
@@ -146,7 +153,7 @@
               font-weight: 500;
 
               &::before {
-                background-color: var(--bs-gray-500) !important;
+                background-color: var(--gray-500) !important;
                 height: 2px !important;
               }
             }
@@ -154,7 +161,7 @@
         }
 
         ul {
-          background-image: linear-gradient(to top, transparent 0%, var(--bs-body-color) 1000%);
+          background-image: linear-gradient(to top, transparent 0%, var(--fg-body) 1000%);
           left: 33.7%;
           position: absolute;
           top: 0;
@@ -175,7 +182,7 @@
             }
 
             ul {
-              background-image: linear-gradient(to top, transparent 0%, var(--bs-body-color) 500%);
+              background-image: linear-gradient(to top, transparent 0%, var(--fg-body) 500%);
               left: 100%;
               top: 0;
               width: calc(100% - 23px);
@@ -197,9 +204,9 @@
   .first-nav {
     background-color: transparent;
     border: 0 none;
-    color: var(--bs-body-color);
+    color: var(--fg-body);
     display: inline-block;
-    font-family: var(--#{$prefix}font-sans-serif);
+    font-family: var(--heading-font-family);
     font-weight: 700;
     line-height: 1;
     margin-bottom: 0;
@@ -216,7 +223,7 @@
     &-button {
       align-items: center;
       background-color: transparent;
-      border: 1px solid var(--bs-gray-700);
+      border: 1px solid var(--gray-700);
       display: inline-flex;
       height: 28px;
       justify-content: center;
@@ -244,12 +251,12 @@
       }
     }
 
-    @include font-size(map-get($font-size-scale, lg));
+    @include font-size(map.get($font-size-scale, lg));
 
     &[aria-expanded="true"],
     &.act,
     &:is(:hover, :focus, :active) {
-      text-decoration: underline 2px var(--bs-body-color);
+      text-decoration: underline 2px var(--fg-body);
       text-underline-offset: -1px;
       text-underline-position: under;
     }
@@ -262,7 +269,7 @@
     text-decoration: underline;
 
     &::before {
-      background-color: var(--bs-gray-500) !important;
+      background-color: var(--gray-500) !important;
       height: 2px !important;
     }
   }
@@ -280,7 +287,7 @@
 // -----------------------------------------------------------------------------
 
 .navbar-wrapper {
-  background-color: var(--bs-quaternary);
+  background-color: var(--quaternary);
 }
 
 .main-menu {
@@ -288,11 +295,12 @@
     flex: 0 1 0;
   }
 
-  .dropdown-item {
+  .menu-item,
+  .nav-menu-item {
     width: calc(100% - 50px);
   }
 
-  .dropdown-item-button {
+  .menu-item-button {
     height: 40px;
     position: absolute;
     right: 12px;
@@ -301,7 +309,7 @@
   }
 
   a[role="button"] {
-    background-color: var(--bs-tertiary);
+    background-color: var(--tertiary);
     padding-right: 30px !important;
     position: relative;
 
@@ -313,9 +321,9 @@
 
   .first-child {
     background-color: transparent;
-    color: var(--bs-body-color);
+    color: var(--fg-body);
     display: block;
-    font-family: var(--#{$prefix}font-sans-serif);
+    font-family: var(--heading-font-family);
     font-weight: 500;
     margin-bottom: 0;
     outline-offset: -2px;
@@ -323,15 +331,15 @@
     position: relative;
     text-transform: uppercase;
 
-    @include font-size(map-get($font-size-scale, md));
+    @include font-size(map.get($font-size-scale, md));
 
     @include on-interact {
-      color: var(--bs-body-color);
+      color: var(--fg-body);
       outline-offset: -2px;
       text-decoration: underline;
     }
 
-    + .dropdown-item-button {
+    + .menu-item-button {
       top: 16px;
     }
   }
@@ -351,7 +359,7 @@
     }
 
     &::before {
-      background-color: var(--bs-gray-700);
+      background-color: var(--gray-700);
       bottom: 0;
       content: '';
       display: block;
@@ -365,7 +373,7 @@
     &:has(> a[aria-expanded="true"]),
     &:has(> a.act.hassub) {
       &::before {
-        background-color: var(--bs-gray-500);
+        background-color: var(--gray-500);
         height: 2px;
       }
     }
@@ -373,7 +381,7 @@
 
   ul {
     li:first-child::after {
-      background-color: var(--bs-gray-700);
+      background-color: var(--gray-700);
       content: '';
       display: block;
       height: 1px;
@@ -385,7 +393,7 @@
     }
 
     li {
-      .dropdown-item-button {
+      .menu-item-button {
         right: 0;
       }
 
@@ -429,7 +437,7 @@
   }
 
   .sub {
-    @include font-size(map-get($font-size-scale, md));
+    @include font-size(map.get($font-size-scale, md));
 
     margin-bottom: 0;
     outline-offset: -2px;
@@ -449,16 +457,16 @@
 
   .current {
     &::before {
-      background-color: var(--bs-gray-500) !important;
+      background-color: var(--gray-500) !important;
       height: 2px !important;
     }
   }
 }
 
 // Tertiary dropdown button styles
-.dropdown-item-button {
+.menu-item-button {
   align-items: center;
-  border: 1px solid var(--bs-gray-700);
+  border: 1px solid var(--gray-700);
   display: flex;
   flex: 0 0 auto;
   height: 50px;
@@ -474,7 +482,7 @@
     width: 22px;
   }
 
-  &:not(.collapsed) {
+  &[aria-expanded="true"] {
     svg {
       transform: rotate(180deg);
     }

@@ -13,8 +13,8 @@ Build system, asset pipeline, JavaScript/SCSS architecture, and best practices.
 
 - **Vite 8** -- Build tool with HMR
 - **Vue.js 3.5** -- Interactive components (TodoList, GallerySwiper, SwiperSlider)
-- **Bootstrap 5.3** -- UI framework
-- **Sass 1.109** -- CSS preprocessing (modern-compiler API)
+- **Bootstrap 6 alpha.2** -- UI framework
+- **Sass 2.2.0** -- CSS preprocessing (modern-compiler API)
 - **PostCSS** -- preset-env, pxtorem
 - **ESLint 10** / **Stylelint 18** -- Code quality
 - **Swiper 14** -- Touch sliders (integrated via Vue components)
@@ -36,7 +36,8 @@ Output goes to `Resources/Public/` (JavaScripts, StyleSheets, Fonts, Icons, Imag
 
 | Script | Description |
 |--------|-------------|
-| `build` | Lint + production build (minified, optimized) + bundle-size gate |
+| `build` | Bootstrap 6 audit + lint + production build + bundle-size gate |
+| `audit:bs6` | Check frontend sources for selected Bootstrap 5 patterns and Sass `@import` |
 | `build:analyze` | Production build with `rollup-plugin-visualizer` (writes `reports/bundle-stats.html`) |
 | `dev` | Lint + development build with source maps |
 | `watch` | Development build with file watcher |
@@ -46,6 +47,46 @@ Output goes to `Resources/Public/` (JavaScripts, StyleSheets, Fonts, Icons, Imag
 | `stylelint` / `stylelint.fix` | CSS/SCSS linting |
 
 Clean build: `rm -rf node_modules Resources/Public && npm ci && npm run build`
+
+---
+
+## Bootstrap 6 upgrade notes
+
+MP Core pins Bootstrap `6.0.0-alpha.2` and Dart Sass `2.2.0` for its
+**frontend**. Upgrade the rendered templates and the compiled CSS and JavaScript
+together. These notes do not apply to TYPO3 backend templates or modules.
+
+### Review site-specific overrides
+
+| Bootstrap 5 override | What to use in MP Core |
+|---|---|
+| Modal (`.modal`, `data-bs-toggle="modal"`, `*.bs.modal`) | Use a native `<dialog class="dialog">`, `data-bs-toggle="dialog"`, and `*.bs.dialog` events. Keep existing content modal IDs such as `#modal-{uid}` so links still point at the right element. |
+| Offcanvas (`.offcanvas`, `data-bs-toggle="offcanvas"`) | Use `<dialog class="drawer">` and `data-bs-toggle="drawer"`. Read the drawer's `open` property, not a `.show` class, when synchronizing a custom trigger. |
+| Dropdown (`.dropdown-menu`, `data-bs-toggle="dropdown"`, `dropstart`) | Use `.menu` and `data-bs-toggle="menu"`. For an image menu that opens toward the inline start, set `data-bs-placement="start-start"` on the trigger. Reserve `.menu-item` for Bootstrap Menu markup; MP Core's navigation links use `.nav-menu-item`. |
+| Bootstrap-styled accordion panels driven by Collapse | Use the shipped `<details>` / `<summary>` structure. A panel's `open` attribute controls its initial state, and a shared `name` groups panels when only one should open at a time. |
+| Responsive utilities such as `col-md-6`, `row-cols-xl-3`, or `xxl` | Use `md:col-6`, `xl:row-cols-3`, and `2xl` in markup. The shipped Grid template already maps saved `xxl` values and legacy gutter selections. |
+| Button variants such as `btn btn-primary` | Use `btn btn-solid theme-primary` (or the equivalent secondary, tertiary, or quaternary theme). Review old classes in saved link layouts and rich-text HTML as well as copied templates. |
+| Site CSS using `--bs-primary`, `--bs-body-font-family`, or `--bs-font-sans-serif` for headings | Use `--primary-base`, `--body-font-family`, and `--heading-font-family`, respectively. The built-in site color and web font settings already emit the new tokens; review custom `styles` and theme overrides separately. |
+
+### Rebuild and verify
+
+1. From `Build/`, run `npm ci` and `npm run build` with Node.js 26 or newer.
+   The build audits the package sources, lints, compiles, and checks bundle
+   sizes. Review your own overrides separately; the audit only covers this
+   package.
+2. Use `@use` and `@forward` in Sass overrides instead of `@import`, and leave
+   Sass deprecation suppression disabled. Vite 8.4.4 still declares an optional
+   Sass 1.x peer range, so npm can report a peer warning even when the locked
+   Sass 2.2.0 build succeeds.
+3. Keep Bootstrap's native CSS cascade layers. PostCSS puts `screen` and
+   `navigation*` in Bootstrap's `custom` layer so utility classes retain their
+   intended precedence. The Vue/Swiper stylesheet stays unlayered so it can
+   override third-party CSS. Flattening the layers can reintroduce layout and
+   component styling regressions.
+4. In a staging browser, check the desktop mega-menu, mobile drawer, nested
+   Escape and focus behavior, and the theme switch in both color modes. Check
+   the [gallery](ContentElements.md#gallery-gallery) as well: image overlays
+   and the fullscreen lightbox use different controls.
 
 ---
 
@@ -106,9 +147,10 @@ If a bundle grew legitimately (new component, intentional dependency upgrade),
 update `scripts/bundle-budgets.json` in the **same commit** as the size
 change. Never raise a budget just to silence the gate.
 
-### Baseline (2026-06-03)
+### Historical baseline (2026-06-03)
 
-Captured against Vite 8, Bootstrap 5.3.8, Vue 3.5, Swiper 12.
+Captured against Vite 8, Bootstrap 5.3.8, Vue 3.5, and Swiper 12. For current
+Bootstrap 6 bundle sizes and budgets, run `npm run check-size`.
 
 | Bundle | Raw | Gzip | Brotli |
 |---|---:|---:|---:|
@@ -146,7 +188,7 @@ the affected budgets in `scripts/bundle-budgets.json`.
 | `vendor-vue` | `vue`, `@vue/*` |
 | `vendor-swiper` | `swiper` |
 | `vendor-bootstrap` | `bootstrap` |
-| `vendor-popper` | `@popperjs/core` |
+| `vendor-floating-ui` | `@floating-ui/dom` |
 | `vendor-jarallax` | `jarallax` |
 
 Vendor chunks change only when the pinned dependency changes, so they stay
@@ -233,7 +275,8 @@ Defined in `Build/vite.config.js`:
 
 - `debounce(func, wait)` -- Performance-safe resize/scroll handling
 - `toggleNavState(...)` -- Navigation open/closed state
-- `handleDropdownVisibility(element, showCb, hideCb)` -- Bootstrap dropdown events
+- `isMenuNavLinkClick(event)` -- Detect navigation away from a Bootstrap menu
+- `scheduleNavOverlaySync(...)` -- Synchronize the header overlay after menu/drawer state changes
 - `toggleAriaLabelAndTitle(element, openLabel, closeLabel)` -- Accessible label toggling
 
 ---
@@ -316,7 +359,7 @@ Template path precedence: higher numbers override lower (`0` = core, `10` = exte
 
 | Extension | Path | Notes |
 |-----------|------|-------|
-| fluid_styled_content | `Resources/Extensions/fluid_styled_content/Private/` | Bootstrap 5 styled |
+| fluid_styled_content | `Resources/Extensions/fluid_styled_content/Private/` | Bootstrap 6 styled |
 | form | `Resources/Extensions/form/` | Bootstrap forms + YAML config |
 | news | `Resources/Extensions/news/` | List, detail, category views |
 | indexed_search | `Resources/Extensions/indexed_search/` | Bootstrap search results + autosuggest combobox |
@@ -378,4 +421,4 @@ Frontend module: `Build/Assets/Scripts/code/searchAutosuggest.js` (bundled in `s
 
 - [Favicons](Favicons.md) -- Favicon assets and Fluid partial (do not overwrite with `output.html`)
 - [Configuration](Configuration.md) -- Site Sets, TypoScript, TCA
-- [Vite](https://vitejs.dev/) | [Vue.js](https://vuejs.org/) | [Bootstrap 5](https://getbootstrap.com/docs/5.3/) | [ITCSS](https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/)
+- [Vite](https://vitejs.dev/) | [Vue.js](https://vuejs.org/) | [Bootstrap 6](https://getbootstrap.com/docs/6.0/) | [ITCSS](https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/)

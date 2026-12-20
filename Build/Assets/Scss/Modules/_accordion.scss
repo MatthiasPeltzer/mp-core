@@ -1,17 +1,30 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // accordion
 
 .accordion {
-  &-button {
-    @include font-size(map-get($font-size-scale, 2xl));
+  margin-bottom: 32px;
 
-    &:not(.collapsed) {
-      background-color: var(--bs-gray-900);
-      color: var(--bs-body-color);
-      font-weight: 700;
+  &-header {
+    @include font-size(map.get($font-size-scale, 2xl));
 
-      @include light-theme {
-        background-color: var(--bs-gray-200);
-      }
+    line-height: 1.4;
+    padding: 16px 20px;
+
+    :is(h2, h3, h4, h5, h6) {
+      margin-bottom: 0;
+      font: inherit;
+    }
+  }
+
+  &-item[open] > .accordion-header {
+    background-color: var(--gray-900);
+    color: var(--fg-body);
+    font-weight: 700;
+
+    @include light-theme {
+      background-color: var(--gray-200);
     }
   }
 }

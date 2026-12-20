@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Run `npm run audit:bs6` before the production build to catch selected Bootstrap 5 classes, JavaScript hooks, and Sass `@import` statements in frontend sources.
+
+### Changed
+
+- Upgrade the frontend from Bootstrap 5.3 to Bootstrap `6.0.0-alpha.2` and switch menu positioning from Popper to Floating UI. Rebuild the shipped CSS and JavaScript bundles.
+- Upgrade Dart Sass to `2.2.0`, replace legacy `@import` with `@use` and `@forward`, and remove `silenceDeprecations`. Preserve Bootstrap's cascade layers in PostCSS so the site styles and Bootstrap utilities apply in the intended order.
+- Render content overlays and image lightboxes as native Dialogs, the mobile menu as a Drawer, and desktop flyouts as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
+- Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
+- Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
+
+### Fixed
+
+- Restore the desktop mega-menu's full-width layout and align submenu buttons at the right edge of each row. Restore mobile drawer spacing, and keep the header theme switch thumb visible in light and dark mode.
+- Restore spacing and alignment for breadcrumbs, section navigation, tabs, accordions, text with media, and gallery sliders.
+- Restore the gallery lightbox's 40 × 40 px navigation and close buttons, keep the close icon white in both themes, and center the current/total image counter in the footer. The counter updates as visitors move between images.
+- Restore 32 × 32 px image overlay buttons and the description icon. Download and copyright menus open beside their buttons when there is room.
+- Restore the dropdown arrows on the Solr search filters and sort button in light, dark, and forced-colors modes.
+- Restore the light gray active search filter chips with black text and dark borders in both themes, including their hover and keyboard-focus colors.
+- Restore the light gray count pills on selected Solr filters, with bold black numbers centered inside the buttons in both themes.
+
+### Accessibility
+
+- Keep menu controls' expanded states in sync, close nested navigation one level at a time with Escape, and return keyboard focus to the corresponding trigger.
+- Announce the current image position from the lightbox footer and keep inactive lightbox slides out of the tab order.
+
+### Upgrade
+
+- If your site overrides MP Core's templates or styles, review Bootstrap 5 hooks, responsive classes, custom CSS tokens, and saved button styles before deploying. See the [Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
+
 ## [1.4.5] - 2026-12-19
 
 ### Accessibility

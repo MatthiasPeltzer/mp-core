@@ -1,3 +1,6 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
+
 .grid {
   &-fullsize {
     margin: 0 calc(-50vw + 50%);

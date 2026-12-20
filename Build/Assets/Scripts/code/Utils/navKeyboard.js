@@ -4,8 +4,8 @@
  */
 
 import Collapse from 'bootstrap/js/dist/collapse.js';
-import Dropdown from 'bootstrap/js/dist/dropdown.js';
-import { isDropdownNavLinkClick } from './domUtils.js';
+import Menu from 'bootstrap/js/dist/menu.js';
+import { isMenuNavLinkClick } from './domUtils.js';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -144,7 +144,7 @@ function closeCollapse(collapse) {
  * @param {HTMLElement} menu
  * @returns {boolean}
  */
-function closeDropdownMenu(menu) {
+function closeMenu(menu) {
   const toggle =
     document.querySelector(`[aria-controls="${menu.id}"]`) ??
     menu.previousElementSibling;
@@ -153,7 +153,7 @@ function closeDropdownMenu(menu) {
     return false;
   }
 
-  Dropdown.getOrCreateInstance(toggle).hide();
+  Menu.getOrCreateInstance(toggle).hide();
   focusElement(toggle);
 
   return true;
@@ -235,7 +235,7 @@ function handleEscape(event, config) {
         return;
       }
 
-      if (closeDropdownMenu(openMegaMenu)) {
+      if (closeMenu(openMegaMenu)) {
         event.preventDefault();
         event.stopImmediatePropagation();
         return;
@@ -263,7 +263,7 @@ function handleEscape(event, config) {
     mobileToggle instanceof HTMLElement &&
     mobileMenu.classList.contains('show')
   ) {
-    Dropdown.getOrCreateInstance(mobileToggle).hide();
+    Menu.getOrCreateInstance(mobileToggle).hide();
     focusElement(mobileToggle);
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -284,7 +284,7 @@ function registerUserIntentListeners() {
       const target = event.target;
       if (
         target instanceof Element &&
-        target.closest('[data-bs-toggle="collapse"], [data-bs-toggle="dropdown"]')
+        target.closest('[data-bs-toggle="collapse"], [data-bs-toggle="menu"]')
       ) {
         markUserTriggeredPanelOpen();
       }
@@ -312,17 +312,17 @@ function handleNavToggleKey(event) {
     const panel = panelSelector ? document.querySelector(panelSelector) : null;
 
     if (panel instanceof HTMLElement) {
-      Collapse.getOrCreateInstance(panel, { toggle: false }).toggle();
+      Collapse.getOrCreateInstance(panel).toggle();
     }
 
     return;
   }
 
-  if (eventTarget.matches('[data-bs-toggle="dropdown"]')) {
+  if (eventTarget.matches('[data-bs-toggle="menu"]')) {
     event.preventDefault();
     event.stopPropagation();
     markUserTriggeredPanelOpen();
-    Dropdown.getOrCreateInstance(eventTarget).toggle();
+    Menu.getOrCreateInstance(eventTarget).toggle();
   }
 }
 
@@ -363,7 +363,7 @@ export function initNavKeyboard(config) {
     );
   }
 
-  document.addEventListener('shown.bs.dropdown', (event) => {
+  document.addEventListener('shown.bs.menu', (event) => {
     const toggle = event.target;
     if (!(toggle instanceof HTMLElement) || !roots.some((root) => isNavEvent(root, event))) {
       return;
@@ -377,13 +377,13 @@ export function initNavKeyboard(config) {
     focusPanelForToggle(toggle);
   });
 
-  document.addEventListener('hidden.bs.dropdown', (event) => {
+  document.addEventListener('hidden.bs.menu', (event) => {
     const toggle = event.target;
     if (!(toggle instanceof HTMLElement) || !roots.some((root) => isNavEvent(root, event))) {
       return;
     }
 
-    if (isDropdownNavLinkClick(event.clickEvent)) {
+    if (isMenuNavLinkClick(event.clickEvent)) {
       return;
     }
 

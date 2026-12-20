@@ -45,7 +45,7 @@ Activated automatically when the extension is installed:
 
 ## Frontend Stack
 
-- Vite 8, Bootstrap 5.3, Vue.js 3.5, Sass 1.109, PostCSS, ESLint 10, Stylelint 18, Swiper 14, Jarallax 3
+- Vite 8, Bootstrap 6 alpha.2, Vue.js 3.5, Sass 2.2.0, PostCSS, ESLint 10, Stylelint 18, Swiper 14, Jarallax 3
 - ITCSS-based SCSS architecture with light/dark themes
 - Code splitting, tree shaking, lazy loading, WOFF2 font subsetting
 
@@ -95,7 +95,7 @@ See [FormEmail.md](FormEmail.md).
 
 ## Extension Integrations
 
-- **fluid_styled_content** -- Bootstrap 5 styled content rendering
+- **fluid_styled_content** -- Bootstrap 6 styled content rendering
 - **EXT:news** -- List/detail views, categories, pagination
 - **EXT:form** -- Bootstrap forms, YAML configuration, branded contact mails (`ContactReceiver` / `ContactSender`)
 - **EXT:indexed_search** -- Bootstrap search results

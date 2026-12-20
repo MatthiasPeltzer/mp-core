@@ -1,1 +1,8 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // article
+
+div.article {
+  position: relative;
+  z-index: 1;
+}

@@ -53,7 +53,7 @@ let navOverlaySyncFrame = 0;
  */
 export function hasOpenDesktopOrMobileNav(desktopSelector = '.mainnav-desktop') {
   return !!document.querySelector(
-    `${desktopSelector} .dropdown-menu.show, #nav-desktop .dropdown-menu.show, #main-menu.show`
+    `${desktopSelector} .menu.show, #nav-desktop .menu.show, #menu.drawer.show`
   );
 }
 
@@ -61,7 +61,7 @@ export function hasOpenDesktopOrMobileNav(desktopSelector = '.mainnav-desktop') 
  * @param {Event|null|undefined} clickEvent
  * @returns {boolean}
  */
-export function isDropdownNavLinkClick(clickEvent) {
+export function isMenuNavLinkClick(clickEvent) {
   if (!clickEvent) return false;
 
   const link = clickEvent.target?.closest?.('a[href]');
@@ -90,17 +90,6 @@ export function scheduleNavOverlaySync(body, headerWrapper, hasOpenNav) {
       headerWrapper?.classList.toggle('active-nav', isOpen);
     });
   });
-}
-
-/**
- * @param {HTMLElement} element
- * @param {Function} showCallback
- * @param {Function} hideCallback
- */
-export function handleDropdownVisibility(element, showCallback, hideCallback) {
-  if (!element) return;
-  element.addEventListener('show.bs.dropdown', showCallback);
-  element.addEventListener('hide.bs.dropdown', (event) => hideCallback(event));
 }
 
 /**
@@ -237,7 +226,6 @@ export function closeOtherSubmenus(targetButton, buttonSelector = '.btn-open', m
     if (buttonMenu) {
       const isOpen = buttonMenu.classList.contains('show');
       button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      button.classList.toggle('collapsed', !isOpen);
     }
   });
 }

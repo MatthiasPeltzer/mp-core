@@ -1,43 +1,97 @@
-// @import "~bootstrap/scss/mixins/banner";
-// scss-docs-start import-stack
-// Configuration
-@import "Mixins/mixins";
-@import "Base/Bootstrap/bootstrap-config";
-@import "~bootstrap/scss/utilities";
-// Layout & components
-@import "~bootstrap/scss/root";
-@import "~bootstrap/scss/reboot";
-@import "~bootstrap/scss/type";
-@import "~bootstrap/scss/images";
-@import "~bootstrap/scss/containers";
-@import "~bootstrap/scss/grid";
-@import "~bootstrap/scss/tables";
-@import "~bootstrap/scss/forms";
-@import "~bootstrap/scss/buttons";
-@import "~bootstrap/scss/transitions";
-@import "~bootstrap/scss/dropdown";
-//@import "~bootstrap/scss/button-group";
-@import "~bootstrap/scss/nav";
-@import "~bootstrap/scss/navbar";
-//@import "~bootstrap/scss/card";
-@import "~bootstrap/scss/accordion";
-@import "~bootstrap/scss/breadcrumb";
-@import "~bootstrap/scss/pagination";
-//@import "~bootstrap/scss/badge";
-//@import "~bootstrap/scss/alert";
-//@import "~bootstrap/scss/progress";
-//@import "~bootstrap/scss/list-group";
-@import "~bootstrap/scss/close";
-//@import "~bootstrap/scss/toasts";
-@import "~bootstrap/scss/modal";
-//@import "~bootstrap/scss/tooltip";
-//@import "~bootstrap/scss/popover";
-@import "~bootstrap/scss/carousel";
-//@import "~bootstrap/scss/spinners";
-//@import "~bootstrap/scss/offcanvas";
-//@import "~bootstrap/scss/placeholders";
-// Helpers
-@import "~bootstrap/scss/helpers";
-// Utilities
-@import "~bootstrap/scss/utilities/api";
-// scss-docs-end import-stack
+@use "Base/Bootstrap/bootstrap-config";
+@use "Mixins/mixins" as *;
+@use "~bootstrap/scss/colors" with (
+  $blue: #0a406e,
+  $green: #154d3b,
+  $red: #f00,
+);
+@use "~bootstrap/scss/theme" with (
+  $theme-colors: (
+    primary: (
+      base: var(--green-500),
+      fg: light-dark(var(--green-700), var(--green-300)),
+      fg-emphasis: light-dark(var(--green-800), var(--green-200)),
+      bg: var(--primary-base),
+      bg-subtle: light-dark(var(--green-100), var(--green-900)),
+      bg-muted: light-dark(var(--green-200), var(--green-800)),
+      border: light-dark(var(--green-300), var(--green-700)),
+      focus-ring: light-dark(var(--green-300), var(--green-600)),
+      contrast: var(--white),
+    ),
+    secondary: (
+      base: var(--blue-500),
+      fg: light-dark(var(--blue-700), var(--blue-300)),
+      fg-emphasis: light-dark(var(--blue-800), var(--blue-200)),
+      bg: var(--secondary-base),
+      bg-subtle: light-dark(var(--blue-100), var(--blue-900)),
+      bg-muted: light-dark(var(--blue-200), var(--blue-800)),
+      border: light-dark(var(--blue-300), var(--blue-700)),
+      focus-ring: light-dark(var(--blue-300), var(--blue-600)),
+      contrast: var(--white),
+    ),
+    success: (
+      base: var(--blue-500),
+      fg: light-dark(var(--blue-700), var(--blue-300)),
+      fg-emphasis: light-dark(var(--blue-800), var(--blue-200)),
+      bg: var(--blue-500),
+      bg-subtle: light-dark(var(--blue-100), var(--blue-900)),
+      bg-muted: light-dark(var(--blue-200), var(--blue-800)),
+      border: light-dark(var(--blue-300), var(--blue-700)),
+      focus-ring: light-dark(var(--blue-300), var(--blue-600)),
+      contrast: var(--white),
+    ),
+    tertiary: (
+      base: var(--tertiary),
+      fg: var(--tertiary),
+      fg-emphasis: color-mix(in oklch, var(--tertiary), var(--black)),
+      bg: var(--tertiary),
+      bg-subtle: color-mix(in oklch, var(--tertiary) 15%, var(--bg-body)),
+      bg-muted: color-mix(in oklch, var(--tertiary) 30%, var(--bg-body)),
+      border: color-mix(in oklch, var(--tertiary) 45%, var(--bg-body)),
+      focus-ring: color-mix(in oklch, var(--tertiary) 50%, var(--bg-body)),
+      contrast: var(--white),
+    ),
+    quaternary: (
+      base: var(--quaternary),
+      fg: var(--quaternary),
+      fg-emphasis: color-mix(in oklch, var(--quaternary), var(--black)),
+      bg: var(--quaternary),
+      bg-subtle: color-mix(in oklch, var(--quaternary) 15%, var(--bg-body)),
+      bg-muted: color-mix(in oklch, var(--quaternary) 30%, var(--bg-body)),
+      border: color-mix(in oklch, var(--quaternary) 45%, var(--bg-body)),
+      focus-ring: color-mix(in oklch, var(--quaternary) 50%, var(--bg-body)),
+      contrast: var(--white),
+    ),
+  ),
+);
+@use "~bootstrap/scss/root" with (
+  $root-tokens: (
+    --body-font-family: "OpenSans, system-ui, 'Segoe UI', sans-serif",
+    --heading-font-family: "SpecialElite, 'Courier New', monospace",
+    --heading-font-weight: 400,
+    --link-color: var(--fg-body),
+    --link-decoration: none,
+    --tertiary: #300,
+    --quaternary: #777,
+  ),
+);
+@use "~bootstrap/scss/content";
+@use "~bootstrap/scss/layout";
+@use "~bootstrap/scss/forms";
+@use "~bootstrap/scss/buttons";
+@use "~bootstrap/scss/accordion";
+@use "~bootstrap/scss/alert";
+@use "~bootstrap/scss/badge";
+@use "~bootstrap/scss/breadcrumb";
+@use "~bootstrap/scss/card";
+@use "~bootstrap/scss/carousel";
+@use "~bootstrap/scss/dialog";
+@use "~bootstrap/scss/drawer";
+@use "~bootstrap/scss/list-group";
+@use "~bootstrap/scss/menu";
+@use "~bootstrap/scss/nav";
+@use "~bootstrap/scss/navbar";
+@use "~bootstrap/scss/pagination";
+@use "~bootstrap/scss/transitions";
+@use "~bootstrap/scss/helpers";
+@use "~bootstrap/scss/utilities/api";

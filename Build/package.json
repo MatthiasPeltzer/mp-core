@@ -1,13 +1,14 @@
 {
-	"name": "bootstrap5-vite",
+	"name": "bootstrap6-vite",
 	"version": "1.0.0",
-	"description": "Bootstrap 5, Vite, PostCSS, Stylelint, ESLint",
+	"description": "Bootstrap 6, Vite, PostCSS, Stylelint, ESLint",
 	"type": "module",
 	"engines": {
 		"node": ">=26"
 	},
 	"scripts": {
-		"build": "npm run eslint && npm run stylelint && vite build --mode production && npm run check-size",
+		"build": "npm run audit:bs6 && npm run eslint && npm run stylelint && vite build --mode production && npm run check-size",
+		"audit:bs6": "node scripts/bootstrap6-audit.mjs",
 		"build:analyze": "node scripts/build-analyze.js",
 		"dev": "npm run eslint && npm run stylelint && vite build --mode development",
 		"watch": "vite build --mode development --watch",
@@ -25,8 +26,8 @@
 	"author": "Matthias Peltzer",
 	"license": "GPL-2.0-or-later",
 	"dependencies": {
-		"@popperjs/core": "^2.11.8",
-		"bootstrap": "5.3.9",
+		"@floating-ui/dom": "^1.8.1",
+		"bootstrap": "6.0.0-alpha.2",
 		"jarallax": "^3.2.0",
 		"swiper": "^14.5.0",
 		"vue": "^3.5.48"
@@ -42,7 +43,7 @@
 		"postcss": "^8.5.35",
 		"postcss-preset-env": "^11.6.3",
 		"postcss-pxtorem": "^6.1.0",
-		"sass": "1.109.0",
+		"sass": "2.2.0",
 		"stylelint": "^18.2.0",
 		"stylelint-config-recommended": "^19.1.0",
 		"stylelint-config-recommended-scss": "^18.0.0",

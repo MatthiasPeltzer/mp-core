@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // Pre-mount layout for Vue Swiper components (ce_slider, gallery-slider, …).
 // screen.css loads in <head>; vue.css may load later. ThemeInit removes .no-js
 // before Vue runs, so .no-js-only rules do not prevent CLS.

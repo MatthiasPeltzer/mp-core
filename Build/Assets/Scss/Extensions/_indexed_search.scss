@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // indexed search
 
 .results {
@@ -6,10 +9,10 @@
   padding-left: 0;
 
   h2 {
-    background-color: var(--bs-primary);
+    background-color: var(--primary-base);
     display: flex;
 
-    @include font-size(map-get($font-size-scale, lg));
+    @include font-size(map.get($font-size-scale, lg));
 
     letter-spacing: normal;
     padding: 10px;
@@ -31,7 +34,7 @@
     .tx-indexedsearch-percent {
       display: block;
 
-      @include font-size(map-get($font-size-scale, sm));
+      @include font-size(map.get($font-size-scale, sm));
 
       padding-top: 3px;
       text-align: right;
@@ -39,7 +42,7 @@
   }
 
   .tx-indexedsearch-result-number {
-    background-color: var(--bs-primary);
+    background-color: var(--primary-base);
     display: block;
     margin: -10px 10px -10px -10px;
     padding: 10px;
@@ -47,13 +50,13 @@
 }
 
 .tx-indexedsearch-info-sword {
-  @include font-size(map-get($font-size-scale, xl));
+  @include font-size(map.get($font-size-scale, xl));
 
   text-align: center;
   width: 100%;
 
   + p {
-    @include font-size(map-get($font-size-scale, xl));
+    @include font-size(map.get($font-size-scale, xl));
 
     text-align: center;
     width: 100%;
@@ -76,7 +79,7 @@
   display: flex;
   flex-wrap: wrap;
 
-  @include font-size(map-get($font-size-scale, sm));
+  @include font-size(map.get($font-size-scale, sm));
 
   gap: 4px 0;
   list-style: none;
@@ -84,11 +87,11 @@
   padding: 0;
 
   a {
-    background-color: var(--bs-primary);
+    background-color: var(--primary-base);
     border-radius: 4px;
-    color: var(--bs-white) !important;
+    color: var(--white) !important;
     margin: 0;
-    outline-color: var(--bs-white) !important;
+    outline-color: var(--white) !important;
     padding: 4px 8px;
   }
 
@@ -118,7 +121,7 @@
 }
 
 .tx-indexedsearch-info-noresult {
-  @include font-size(map-get($font-size-scale, 2xl));
+  @include font-size(map.get($font-size-scale, 2xl));
 
   font-weight: 700;
   margin-bottom: 30px;
@@ -129,11 +132,11 @@
 .tx-indexedsearch-searchbox {
   .input-group {
     .form-control {
-      @include font-size(map-get($font-size-scale, 2xl));
+      @include font-size(map.get($font-size-scale, 2xl));
     }
 
     .btn {
-      @include font-size(map-get($font-size-scale, lg));
+      @include font-size(map.get($font-size-scale, lg));
 
       padding: 10px 30px;
     }
@@ -141,7 +144,7 @@
 }
 
 .tx-indexedsearch-advanced {
-  border-color: var(--bs-border-color);
+  border-color: var(--border-color);
 
   .card-body {
     .form-label {
@@ -149,7 +152,7 @@
     }
 
     .d-grid .btn {
-      @include font-size(map-get($font-size-scale, lg));
+      @include font-size(map.get($font-size-scale, lg));
 
       padding: 10px 30px;
     }
@@ -157,7 +160,7 @@
 }
 
 .tx-indexedsearch-res {
-  border-bottom: 2px solid var(--bs-primary);
+  border-bottom: 2px solid var(--primary-base);
   margin-bottom: 16px;
 }
 
@@ -177,10 +180,10 @@
   }
 
   .tx-indexedsearch-percent {
-    @include font-size(map-get($font-size-scale, md));
+    @include font-size(map.get($font-size-scale, md));
 
     flex: 0 1 auto;
-    font-family: var(--#{$prefix}body-font-family);
+    font-family: var(--body-font-family);
     letter-spacing: normal;
     margin-left: auto;
     text-align: right;
@@ -207,7 +210,7 @@
 .tx-indexedsearch-info {
   display: flex;
 
-  @include font-size(map-get($font-size-scale, sm));
+  @include font-size(map.get($font-size-scale, sm));
 
   margin-bottom: 16px;
 
@@ -219,7 +222,7 @@
     padding-right: 15px;
 
     p {
-      @include font-size(map-get($font-size-scale, sm));
+      @include font-size(map.get($font-size-scale, sm));
 
       margin-bottom: 0;
     }
@@ -228,11 +231,11 @@
 
 .results-item {
   h2 {
-    color: var(--bs-white) !important;
+    color: var(--white) !important;
 
     a {
-      color: var(--bs-white) !important;
-      outline-color: var(--bs-white) !important;
+      color: var(--white) !important;
+      outline-color: var(--white) !important;
     }
   }
 }
@@ -262,10 +265,10 @@
 }
 
 .tx-indexedsearch-suggest-list {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius);
-  box-shadow: var(--bs-box-shadow);
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-5);
+  box-shadow: var(--box-shadow);
   left: 0;
   list-style: none;
   margin: 4px 0 0;
@@ -276,7 +279,7 @@
   right: 0;
   text-align: left;
   top: 100%;
-  z-index: var(--bs-zindex-dropdown, 1000);
+  z-index: var(--z-menu, 1000);
 
   &[hidden] {
     display: none;
@@ -289,27 +292,27 @@
 }
 
 .tx-indexedsearch-suggest-heading {
-  color: var(--bs-secondary-color);
+  color: var(--fg-2);
   font-weight: 700;
   letter-spacing: .06em;
   margin: 2px 0;
   padding: 6px 10px 4px;
   text-transform: uppercase;
 
-  @include font-size(map-get($font-size-scale, sm));
+  @include font-size(map.get($font-size-scale, sm));
 }
 
 // Separator line above the "top results" group; only added when word
 // suggestions appear above it, so the group reads as a distinct block.
 .tx-indexedsearch-suggest-heading-divided {
-  border-top: 1px solid var(--bs-border-color);
+  border-top: 1px solid var(--border-color);
   margin-top: 6px;
   padding-top: 10px;
 }
 
 .tx-indexedsearch-suggest-option {
   align-items: center;
-  border-radius: var(--bs-border-radius-sm);
+  border-radius: var(--radius-3);
   cursor: pointer;
   display: flex;
   gap: 10px;
@@ -319,7 +322,7 @@
   min-height: 44px;
   padding: 8px 10px;
 
-  @include font-size(map-get($font-size-scale, md));
+  @include font-size(map.get($font-size-scale, md));
 
   // All glyphs inherit the row's text colour via fill="currentColor", so they
   // adapt to light and dark mode automatically. Visual hierarchy comes from
@@ -338,8 +341,8 @@
   // glyphs follow via currentColor.
   &.is-active,
   &:hover {
-    background: var(--bs-primary);
-    color: var(--bs-white);
+    background: var(--primary-base);
+    color: var(--white);
 
     .tx-indexedsearch-suggest-glyph {
       opacity: 1;

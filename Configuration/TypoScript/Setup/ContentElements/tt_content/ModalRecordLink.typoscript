@@ -12,7 +12,7 @@ config {
         ATagParams.cObject = TEXT
         ATagParams.cObject {
           data = field:uid
-          wrap = class="modal-link" data-bs-toggle="modal" data-bs-target="#modal-|"
+          wrap = class="modal-link" data-bs-toggle="dialog" data-bs-target="#modal-|"
         }
       }
     }

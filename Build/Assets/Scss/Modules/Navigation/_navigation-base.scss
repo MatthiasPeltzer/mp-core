@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // =============================================================================
 // NAVIGATION BASE STYLES
 // Shared styles for all navigation variants (Primary, Secondary, Tertiary)
@@ -17,28 +19,6 @@
   .container {
     display: block;
     width: 100%;
-  }
-}
-
-.navbar-collapse {
-  height: auto !important;
-  left: 0;
-  opacity: 0;
-  padding: 0;
-  position: absolute;
-  top: 0;
-  transition: opacity .1s ease-in-out;
-  width: 100%;
-  z-index: 1;
-
-  &.collapsing {
-    opacity: 0;
-    overflow: visible;
-    z-index: 1;
-  }
-
-  &.show {
-    opacity: 1;
   }
 }
 
@@ -70,6 +50,17 @@
   }
 }
 
+.mainnav-desktop .main-menu-desktop {
+  left: 0;
+  max-width: none;
+  min-width: 100%;
+  top: calc(100% + 2px);
+}
+
+#nav-desktop {
+  margin-bottom: 0;
+}
+
 // -----------------------------------------------------------------------------
 // MAIN MENU BASE
 // -----------------------------------------------------------------------------
@@ -84,13 +75,24 @@
       flex: 0 1 0;
     }
 
-    > .dropdown-menu {
+    > .drawer {
       border: 0 none;
-      border-radius: 0;
+      border-radius: var(--radius-0);
+      height: 100dvh;
+      inset: 0;
       margin: 0;
+      max-width: none;
       padding: 0;
-      right: 0;
-      top: 101%;
+      width: 100%;
+
+      .drawer-header {
+        height: 32px;
+        padding: 4px 12px;
+      }
+
+      .drawer-body {
+        padding-inline: 0;
+      }
     }
   }
 
@@ -99,7 +101,7 @@
   }
 
   .sub {
-    color: var(--bs-body-color);
+    color: var(--fg-body);
     display: block;
     font-weight: 400;
     position: relative;
@@ -108,12 +110,12 @@
 
     @include on-interact {
       background-color: transparent;
-      color: var(--bs-body-color);
+      color: var(--fg-body);
     }
   }
 
   .act {
-    color: var(--bs-body-color);
+    color: var(--fg-body);
     text-decoration: underline;
   }
 
@@ -154,13 +156,8 @@ $nav-transition-bounce: transform 0.5s cubic-bezier(0, 1.56, 0.64, 1);
 // Smooth collapse transitions (no flicker)
 .main-menu .collapse {
   // Smooth fade animation
-  &:not(.show, .collapsing) {
+  &:not(.show) {
     opacity: 0;
-  }
-
-  &.collapsing {
-    opacity: 0.7;
-    transition: height 0.2s ease-out, opacity 0.15s ease-out;
   }
 
   &.show {
@@ -189,6 +186,6 @@ $nav-transition-bounce: transform 0.5s cubic-bezier(0, 1.56, 0.64, 1);
 // Only show focus ring for keyboard navigation (not touch/click)
 .main-menu :is(a, button):focus-visible {
   border-radius: 4px;
-  outline: 2px solid var(--bs-primary);
+  outline: 2px solid var(--primary-base);
   outline-offset: -2px;
 }

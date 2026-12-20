@@ -316,7 +316,7 @@
         <source>xl (≥1200px)</source>
       </trans-unit>
       <trans-unit id="grid.breakpoint.xxl" resname="grid.breakpoint.xxl">
-        <source>xxl (≥1400px)</source>
+        <source>2xl (≥1400px)</source>
       </trans-unit>
       <trans-unit id="grid.col.description" resname="grid.col.description">
         <source>Optional Bootstrap column width (col-*). If set, it overrides the default column width for this column position.</source>
@@ -1390,7 +1390,7 @@
         <source>Applies to</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.body" resname="tx_mpcore_domain_model_webfontfamily.role.body">
-        <source>Body text (--bs-body-font-family)</source>
+        <source>Body text (--body-font-family)</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.custom" resname="tx_mpcore_domain_model_webfontfamily.role.custom">
         <source>Custom CSS variable</source>
@@ -1399,7 +1399,7 @@
         <source>Which CSS custom property this family is assigned to.</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.heading" resname="tx_mpcore_domain_model_webfontfamily.role.heading">
-        <source>Headings (--bs-font-sans-serif)</source>
+        <source>Headings (--heading-font-family)</source>
       </trans-unit>
       <trans-unit id="typo3vitedemo_todolist">
         <source>Vue: TodoList</source>

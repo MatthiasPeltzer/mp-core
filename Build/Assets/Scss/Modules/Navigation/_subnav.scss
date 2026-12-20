@@ -1,27 +1,41 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // sub nav
 
 #subnav {
+  gap: 0;
   margin-bottom: 32px;
+  min-width: 0;
 
   .nav-item {
-    background-color: var(--bs-gray-900);
+    background-color: var(--gray-900);
     border-radius: 4px;
+    display: block;
+    min-width: 0;
+    width: 100%;
 
     @include light-theme {
-      background-color: var(--bs-gray-200);
+      background-color: var(--gray-200);
     }
 
     .nav-link {
+      border: 0;
+      display: block;
+      gap: normal;
+      min-width: 0;
+      padding: 8px 16px;
       text-underline-position: under;
+      width: 100%;
 
       &.active {
         font-weight: 700;
-        text-shadow: var(--bs-gray-300) 1px 4px 4px;
+        text-shadow: var(--gray-300) 1px 4px 4px;
         transition: text-shadow 0.15s ease-in-out;
 
         @include on-interact {
           text-shadow: none;
         }
+
       }
 
       @include on-interact {
@@ -34,6 +48,15 @@
       .nav-item {
         padding-left: 16px;
       }
+    }
+
+    ul {
+      box-sizing: border-box;
+      gap: 0;
+      margin-bottom: 0;
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
     }
   }
 }

@@ -1,10 +1,59 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
+
+$solr-light-surface: #efefef;
+
 // solr search toolbar: unselected filter/sort buttons get a theme-aware surface (dark/light mode)
-.tx-solr-toolbar .btn:not(.btn-primary) {
-  --bs-btn-bg: var(--bs-tertiary-bg);
-  --bs-btn-hover-bg: var(--bs-secondary-bg);
-  --bs-btn-active-bg: var(--bs-secondary-bg);
-  --bs-btn-hover-border-color: var(--bs-body-color);
-  --bs-btn-active-border-color: var(--bs-body-color);
+.tx-solr-toolbar .btn:not(.theme-primary) {
+  --btn-bg: var(--bg-3);
+  --btn-hover-bg: var(--bg-4);
+  --btn-active-bg: var(--bg-4);
+  --btn-hover-border-color: var(--fg-body);
+  --btn-active-border-color: var(--fg-body);
+}
+
+.tx-solr-toolbar .btn[data-bs-toggle="menu"]::after {
+  border-block-start: .3em solid currentcolor;
+  border-inline: .3em solid transparent;
+  content: "";
+  flex: none;
+
+  @include forced-colors {
+    border-block-start-color: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+.tx-solr-facet-count {
+  background-color: $solr-light-surface;
+  color: var(--black);
+  font-size: .875em;
+  line-height: 1.5;
+  margin-inline-start: .125rem;
+
+  @include forced-colors {
+    outline: 1px solid ButtonText;
+  }
+}
+
+// Keep the live site's light chip palette in both color modes.
+.tx-solr-filter-chip {
+  --btn-color: var(--black);
+  --btn-bg: #{$solr-light-surface};
+  --btn-hover-color: var(--btn-color);
+  --btn-hover-bg: #cbcbcb;
+
+  border-color: #555;
+
+  &:focus-visible {
+    --btn-bg: var(--btn-hover-bg);
+  }
+
+  &:active {
+    --btn-bg: #bfbfbf;
+    --btn-hover-bg: var(--btn-bg);
+  }
 }
 
 // solr search results
@@ -24,9 +73,9 @@
 
     // Native list-item counter, so the ol start attribute keeps numbering across pages
     &::before {
-      background-color: var(--bs-primary);
+      background-color: var(--primary-base);
       border-radius: 20px;
-      color: var(--bs-white);
+      color: var(--white);
       content: counter(list-item);
       font-weight: 700;
       left: 0;
@@ -38,7 +87,7 @@
       text-align: center;
       top: 16px;
 
-      @include font-size(map-get($font-size-scale, sm));
+      @include font-size(map.get($font-size-scale, sm));
     }
   }
 
@@ -53,7 +102,7 @@
     transition: background-color .2s ease;
 
     &:has(.teaser-link:is(:hover, :focus, :focus-visible, :active)) {
-      background-color: var(--bs-tertiary-bg);
+      background-color: var(--bg-3);
     }
 
     @media (prefers-reduced-motion: reduce) {

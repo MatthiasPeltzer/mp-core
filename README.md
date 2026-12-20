@@ -8,7 +8,7 @@ MP Core delivers a Bootstrap- and Vue-powered site package for TYPO3 13.4 / 14.3
 - Seven Site Sets (`mp-core`, `mp-core-base`, `mp-core-container`, `mp-core-news`, `mp-core-form`, `mp-core-seo`, `mp-core-page`) that plug into TYPO3 Site Settings.
 - Branded form notification mails (`ContactReceiver` / `ContactSender`) via `BrandedEmailFinisher` and `form.email.*` settings.
 - Schema.org JSON-LD output (WebSite, WebPage, BlogPosting, BreadcrumbList, MusicGroup, NewsArticle).
-- Frontend build pipeline based on Vite 8, Bootstrap 5.3, Vue 3, Sass, PostCSS, ESLint, Stylelint, Swiper, and Jarallax.
+- Frontend build pipeline based on Vite 8, Bootstrap 6 alpha.2, Vue 3, Sass, PostCSS, ESLint, Stylelint, Swiper, and Jarallax.
 
 ## Requirements
 

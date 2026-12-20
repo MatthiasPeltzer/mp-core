@@ -1,7 +1,10 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // Variablen
-$blockquote-bg-dark: var(--bs-gray-900);
-$blockquote-bg-light: var(--bs-gray-100);
-$blockquote-border-color: var(--bs-primary);
+$blockquote-bg-dark: var(--gray-900);
+$blockquote-bg-light: var(--gray-100);
+$blockquote-border-color: var(--primary-base);
 $blockquote-icon-size: 50px;
 $blockquote-icon-path: "../Images/Icons/icon-quotation.svg";
 $blockquote-icon-dot-path: "../Images/Icons/icon-dot.svg";
@@ -56,14 +59,14 @@ blockquote {
   p {
     display: block;
 
-    @include font-size(map-get($font-size-scale, 2xl));
+    @include font-size(map.get($font-size-scale, 2xl));
 
     font-style: italic;
     font-weight: 400;
     z-index: 1;
 
     &.small {
-      @include font-size(map-get($font-size-scale, md));
+      @include font-size(map.get($font-size-scale, md));
 
       letter-spacing: normal;
       text-transform: uppercase;

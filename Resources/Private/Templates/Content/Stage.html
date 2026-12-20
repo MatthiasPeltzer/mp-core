@@ -27,7 +27,7 @@
                         </f:if>
                     </div>
                     <f:if condition="{data.tx_header_inside} != '1' && {data.tx_link_text} && {data.tx_link_switch}">
-                        <p class="stage-link mt-3 mb-0">
+                        <p class="stage-link mt-5 mb-0">
                             <f:render partial="Link/ActionLink" arguments="{
                                 linkAction: data.tx_link_action,
                                 linkParameter: '{f:if(condition: \'{data.tx_link_action} == modal\', then: data.tx_link)}',

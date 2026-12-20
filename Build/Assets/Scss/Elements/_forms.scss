@@ -1,7 +1,10 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // forms
 
 legend {
-  @include font-size(map-get($font-size-scale, base));
+  @include font-size(map.get($font-size-scale, base));
 
   font-weight: 700;
 }
@@ -12,7 +15,7 @@ legend.form-fieldset-legend {
   font-weight: normal;
 
   .form-fieldset-heading {
-    font-weight: $headings-font-weight;
+    font-weight: var(--heading-font-weight);
   }
 }
 
@@ -26,11 +29,12 @@ legend.form-fieldset-legend {
   }
 }
 
-.form-select,
-.form-check-input,
+.check,
+.radio,
+.switch input,
 .form-control {
   &:focus {
-    outline: 1px solid var(--bs-body-color);
+    outline: 1px solid var(--fg-body);
     outline-offset: 3px;
   }
 }
@@ -46,28 +50,29 @@ textarea.form-control-lg {
 }
 
 .invalid-feedback {
-  @include font-size(map-get($font-size-scale, base));
+  @include font-size(map.get($font-size-scale, base));
 
   font-weight: 700;
 }
 
-.form-check {
+.form-field {
   + .invalid-feedback {
     display: block;
     padding-left: 26px;
   }
 
-  &-input {
+  .check,
+  .radio {
     margin-right: 8px;
   }
 }
 
 .description {
-  @include font-size(map-get($font-size-scale, base));
+  @include font-size(map.get($font-size-scale, base));
 
   font-weight: 700;
 }
 
-.btn-outline-primary {
-  background-color: var(--bs-white);
+.btn-outline.theme-primary {
+  background-color: var(--white);
 }

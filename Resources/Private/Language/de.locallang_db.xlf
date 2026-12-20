@@ -421,8 +421,8 @@
         <target>xl (≥1200px)</target>
       </trans-unit>
       <trans-unit id="grid.breakpoint.xxl" resname="grid.breakpoint.xxl" approved="yes">
-        <source>xxl (≥1400px)</source>
-        <target>xxl (≥1400px)</target>
+        <source>2xl (≥1400px)</source>
+        <target>2xl (≥1400px)</target>
       </trans-unit>
       <trans-unit id="grid.col.description" resname="grid.col.description" approved="yes">
         <source>Optional Bootstrap column width (col-*). If set, it overrides the default column width for this column position.</source>
@@ -1855,8 +1855,8 @@
         <target>Angewendet auf</target>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.body" resname="tx_mpcore_domain_model_webfontfamily.role.body" approved="yes">
-        <source>Body text (--bs-body-font-family)</source>
-        <target>Fließtext (--bs-body-font-family)</target>
+        <source>Body text (--body-font-family)</source>
+        <target>Fließtext (--body-font-family)</target>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.custom" resname="tx_mpcore_domain_model_webfontfamily.role.custom" approved="yes">
         <source>Custom CSS variable</source>
@@ -1867,8 +1867,8 @@
         <target>Welcher CSS-Custom-Property diese Familie zugewiesen wird.</target>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.heading" resname="tx_mpcore_domain_model_webfontfamily.role.heading" approved="yes">
-        <source>Headings (--bs-font-sans-serif)</source>
-        <target>Überschriften (--bs-font-sans-serif)</target>
+        <source>Headings (--heading-font-family)</source>
+        <target>Überschriften (--heading-font-family)</target>
       </trans-unit>
       <trans-unit id="typo3vitedemo_todolist" approved="yes">
         <source>Vue: TodoList</source>

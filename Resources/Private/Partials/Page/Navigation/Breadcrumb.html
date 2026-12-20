@@ -7,6 +7,9 @@
     <nav aria-label="{f:translate(key: 'breadcrumb.headline', extensionName:'mp_core')}" class="container">
         <ol class="breadcrumb">
             <f:for as="item" each="{breadcrumb}" iteration="iterator">
+                <f:if condition="{iterator.isFirst} == 0">
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
+                </f:if>
                 <li class="breadcrumb-item">
                     <f:if condition="{item.link} == '/' || {item.link} == '/en/'">
                         <f:then>
@@ -15,7 +18,7 @@
                         <f:else>
                             <f:if condition="{item.current} == '1'">
                                 <f:then>
-                                    <a aria-current="page" class="breadcrumb-link fw-bold" href="{item.link}"><span>{item.title}</span></a>
+                                    <a aria-current="page" class="breadcrumb-link active fw-bold" href="{item.link}"><span>{item.title}</span></a>
                                 </f:then>
                                 <f:else>
                                     <a class="breadcrumb-link" href="{item.link}"><span>{item.title}</span></a>

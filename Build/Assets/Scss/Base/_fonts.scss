@@ -1,3 +1,7 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
+@use "Mixins/fontface" as *;
+
 @include font-face("SpecialElite", "../Fonts/specialelite-regular-webfont", 400, normal, woff2, swap);
 @include font-face("OpenSans", "../Fonts/opensans-regular-webfont", 400, normal, woff2, swap);
 @include font-face("OpenSans", "../Fonts/opensans-italic-webfont", 400, italic, woff2, swap);

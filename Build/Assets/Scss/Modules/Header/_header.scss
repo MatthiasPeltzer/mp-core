@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // header
 
 .active-nav-body {
@@ -9,7 +11,7 @@
 
 .header {
   &-text {
-    color: var(--bs-body-color);
+    color: var(--fg-body);
     padding-right: 0;
   }
 
@@ -21,7 +23,7 @@
 
     a,
     .nav-link {
-      color: var(--bs-body-color);
+      color: var(--fg-body);
     }
 
     &.active-nav {
@@ -93,10 +95,10 @@
   }
 }
 
-.header-wrapper:has(.mainnav-desktop .dropdown-menu.show) .layer,
-.header-wrapper:has(#nav-desktop .dropdown-menu.show) .layer,
+.header-wrapper:has(.mainnav-desktop .menu.show) .layer,
+.header-wrapper:has(#nav-desktop .menu.show) .layer,
 .header-wrapper:has(.navtype-1 .main-menu-desktop.show) .layer,
-.header-wrapper:has(#main-menu.show) .layer {
+.header-wrapper:has(#menu.drawer.show) .layer {
   display: block;
 }
 
@@ -104,7 +106,7 @@
   appearance: none;
   background: none;
   border: none;
-  color: var(--bs-body-color);
+  color: var(--fg-body);
   margin-right: 8px;
   padding: 7px 16px;
 }
@@ -147,7 +149,7 @@
     width: 1420px;
   }
 
-  @include media-breakpoint-up(xxl) {
+  @include media-breakpoint-up(2xl) {
     height: 1920px;
     width: 1920px;
   }

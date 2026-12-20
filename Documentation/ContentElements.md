@@ -43,7 +43,7 @@ Used by stage, banner, singleteaser, and others.
 | `tx_link_switch` | check | Enable link button |
 | `tx_link` | link | Page, file, URL, record, or `ce_modal` content element (when action = modal) |
 | `tx_link_text` | input | Custom link label (`displayCond`: switch on) |
-| `tx_link_layout` | select | `btn btn-primary/secondary/tertiary/quaternary`, `internal-link`, `external-link`, `download` |
+| `tx_link_layout` | select | `btn btn-solid theme-primary/secondary/tertiary/quaternary`, `internal-link`, `external-link`, `download` |
 | `tx_link_position` | select | `btn-center`, `btn-left`, `btn-right` |
 
 ### Header palette (`header_config`)
@@ -76,6 +76,17 @@ Used by banner, singleteaser, stage, menu_subpages, containers.
 **TCA:** `Configuration/TCA/Overrides/tt_content_gallery.php`  
 **Wizard:** `Configuration/TsConfig/Page/ContentElement/Element/Gallery.tsconfig`  
 **Frontend:** Vue `GallerySwiper` for slider/thumbs layouts; static layouts otherwise.
+
+### Image controls
+
+- In the single-image and tile layouts, select an image to open the fullscreen
+  lightbox. Its 40 × 40 px previous and next buttons flank a centered
+  current/total counter that updates on each image change. The close button
+  uses a white cross in both light and dark mode.
+- The 32 × 32 px buttons over images are separate from the lightbox controls.
+  Where the layout offers them, available actions depend on the image's
+  metadata: a long description opens a dialog, while download and copyright
+  controls open a menu beside the button when space allows.
 
 ### Layout
 
@@ -235,7 +246,7 @@ Shared wrapper field `grid_container` and palette `grid_container_pallet` are de
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `container_accordion_type` | select | `1` Bootstrap, `2` native `<details>` |
+| `container_accordion_type` | select | `1` Bootstrap-styled, `2` plain details; both render native `<details>` and `<summary>` |
 | `container_headline` | input | Section title |
 | `container_accordion_toggle` | check | Collapse toggle UI |
 | `container_accordion_toggle_all` | check | Expand/collapse all |
@@ -300,7 +311,7 @@ widths only.
 |-------|------|-------------|
 | `grid_type` | select | `ul` (list) or `div` (div wrapper) |
 | `grid_columns` | select | 1–4 columns |
-| `grid_breakpoint` | select | `xl`, `md`, `lg`, `xxl` |
+| `grid_breakpoint` | select | `xl`, `md`, `lg`, `2xl` |
 | `grid_col1` … `grid_col4` | select | Bootstrap width 1–12 per column |
 | `grid_offset1` … `grid_offset4` | select | Column offsets |
 | `grid_gutter` | select | Gutter 0–5 |

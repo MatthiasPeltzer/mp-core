@@ -1,9 +1,12 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // carousel
 
-$carousel-border-radius: var(--bs-border-radius);
-$carousel-body-color: var(--bs-body-color);
-$carousel-bg-dark: var(--bs-gray-900);
-$carousel-bg-light: var(--bs-gray-100);
+$carousel-border-radius: var(--radius-5);
+$carousel-body-color: var(--fg-body);
+$carousel-bg-dark: var(--gray-900);
+$carousel-bg-light: var(--gray-100);
 
 @mixin position-absolute($top: null, $right: null, $bottom: null, $left: null) {
   position: absolute;
@@ -29,10 +32,6 @@ $carousel-bg-light: var(--bs-gray-100);
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.carousel-inner {
-  overflow: visible;
 }
 
 .carousel-item {
@@ -72,19 +71,19 @@ $carousel-bg-light: var(--bs-gray-100);
   }
 }
 
-.carousel-iterator {
-  @include position-absolute(null, null, -69px, null);
-
+.carousel-counter {
   color: $carousel-body-color;
-  display: block;
   font-weight: 400;
-  margin: 0;
-  text-align: center;
-  width: 100%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  z-index: 1;
 }
 
 .carousel-imagetitle {
-  @include font-size(map-get($font-size-scale, sm));
+  @include font-size(map.get($font-size-scale, sm));
   @include position-absolute(null, null, 0, null);
 
   background-color: $carousel-bg-dark;
@@ -100,13 +99,44 @@ $carousel-bg-light: var(--bs-gray-100);
   }
 }
 
-.carousel-control-prev,
-.carousel-control-next {
+.dialog-footer .btn-icon {
   @include flex-center;
 
-  // Custom primary circle buttons use white SVG icons; Bootstrap’s dark-mode
-  // filter also inverts focus outlines (white → black).
-  filter: none;
-  background-color: var(--bs-primary);
+  background-color: var(--primary-base);
+  border: 0;
   border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--white);
+  filter: none;
+  height: 40px;
+  position: absolute;
+  top: 0;
+  width: 40px;
+
+  &[data-mpc-slide="prev"] {
+    left: 0;
+  }
+
+  &[data-mpc-slide="next"] {
+    right: 0;
+  }
+}
+
+.dialog-footer .carousel-icon-prev,
+.dialog-footer .carousel-icon-next {
+  background-color: currentcolor;
+  display: block;
+  height: 40px;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 20px;
+  width: 40px;
+}
+
+.dialog-footer .carousel-icon-prev {
+  mask-image: url("@assets/Images/Icons/icon-chevron-left.svg");
+}
+
+.dialog-footer .carousel-icon-next {
+  mask-image: url("@assets/Images/Icons/icon-chevron-right.svg");
 }

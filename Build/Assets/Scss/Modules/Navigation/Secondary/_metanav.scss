@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // =============================================================================
 // SECONDARY METANAV - Variant-specific overrides
 // Base styles are in ../metanav-base.scss

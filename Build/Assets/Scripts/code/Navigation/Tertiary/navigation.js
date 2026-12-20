@@ -1,6 +1,6 @@
 /**
  * Handles both desktop and mobile navigation interactions including:
- * - Dropdown visibility
+ * - Menu and drawer visibility
  * - Collapse/expand submenus
  * - Button state management (icons, aria attributes)
  * - Responsive behavior
@@ -15,9 +15,8 @@ import {
 } from './../../i18n.js';
 
 import {
-  handleDropdownVisibility,
   hasOpenDesktopOrMobileNav,
-  isDropdownNavLinkClick,
+  isMenuNavLinkClick,
   scheduleNavOverlaySync,
   toggleNavState,
   closeOtherSubmenus,
@@ -25,18 +24,19 @@ import {
   scrollToCurrentElement
 } from '../../Utils/domUtils.js';
 import { registerTieredEscapeHandler } from '../../Utils/navEscape.js';
+import Drawer from 'bootstrap/js/dist/drawer.js';
 
 const CONFIG = {
   desktop: {
     container: '.mainnav-desktop',
-    buttonSelector: '.dropdown-item-button',
-    dropdownButtonSelector: '.first-nav-button',
+    buttonSelector: '.menu-item-button',
+    menuButtonSelector: '.first-nav-button',
     menuSelector: '.collapse',
     parentMenuSelector: '.subnav-children'
   },
   mobile: {
     container: '#main-menu',
-    buttonSelector: '.dropdown-item-button',
+    buttonSelector: '.menu-item-button',
     menuSelector: '.collapse',
     parentMenuSelector: '.collapse'
   },
@@ -47,19 +47,14 @@ const CONFIG = {
  * @param {HTMLElement} button
  * @param {boolean} isOpen
  * @param {boolean} updateVisuallyHidden - Whether to update .visually-hidden text (mobile only)
- * @param {boolean} toggleCollapsed - Whether to toggle Bootstrap collapse .collapsed class
  */
-function updateButtonState(button, isOpen, updateVisuallyHidden = false, toggleCollapsed = true) {
+function updateButtonState(button, isOpen, updateVisuallyHidden = false) {
   if (!button) return;
 
   const label = submenuButtonLabel(button, isOpen);
 
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-
-  if (toggleCollapsed) {
-    button.classList.toggle('collapsed', !isOpen);
-  }
 
   const svgTitle = button.querySelector('svg title');
   if (svgTitle) {
@@ -160,8 +155,11 @@ function registerClickHandler(selector, updateVisuallyHidden = false) {
     const button = event.target.closest(selector);
     if (!button) return;
 
-    const isCurrentlyCollapsed = button.classList.contains('collapsed');
-    updateButtonState(button, isCurrentlyCollapsed, updateVisuallyHidden);
+    const targetSelector = button.getAttribute('data-bs-target');
+    const targetMenu = targetSelector ? document.querySelector(targetSelector) : null;
+    const isOpen = targetMenu?.classList.contains('show')
+      ?? button.getAttribute('aria-expanded') === 'true';
+    updateButtonState(button, isOpen, updateVisuallyHidden);
   });
 }
 
@@ -174,40 +172,40 @@ function syncDesktopNavOverlay() {
 }
 
 /**
- * Syncs aria-label / SVG title on desktop top-level dropdown toggles (.first-nav-button).
+ * Syncs aria-label / SVG title on desktop top-level menu toggles (.first-nav-button).
  */
 function syncDesktopDropdownButtonStates() {
-  const { container, dropdownButtonSelector } = CONFIG.desktop;
+  const { container, menuButtonSelector } = CONFIG.desktop;
 
-  document.querySelectorAll(`${container} ${dropdownButtonSelector}`).forEach(button => {
+  document.querySelectorAll(`${container} ${menuButtonSelector}`).forEach(button => {
     const isOpen = button.classList.contains('show');
-    updateButtonState(button, isOpen, false, false);
+    updateButtonState(button, isOpen);
   });
 }
 
 function initDesktopNavigation() {
   const desktopRoot = CONFIG.desktop.container;
 
-  document.addEventListener('show.bs.dropdown', (event) => {
+  document.addEventListener('show.bs.menu', (event) => {
     if (!event.target.closest(desktopRoot)) return;
     syncDesktopNavOverlay();
   });
 
-  document.addEventListener('shown.bs.dropdown', (event) => {
+  document.addEventListener('shown.bs.menu', (event) => {
     if (!event.target.closest(desktopRoot)) return;
     syncDesktopNavOverlay();
     syncDesktopDropdownButtonStates();
   });
 
-  document.addEventListener('hide.bs.dropdown', (event) => {
+  document.addEventListener('hide.bs.menu', (event) => {
     if (!event.target.closest(desktopRoot)) return;
-    if (isDropdownNavLinkClick(event.clickEvent)) return;
+    if (isMenuNavLinkClick(event.clickEvent)) return;
     syncDesktopNavOverlay();
   });
 
-  document.addEventListener('hidden.bs.dropdown', (event) => {
+  document.addEventListener('hidden.bs.menu', (event) => {
     if (!event.target.closest(desktopRoot)) return;
-    if (isDropdownNavLinkClick(event.clickEvent)) return;
+    if (isMenuNavLinkClick(event.clickEvent)) return;
     syncDesktopNavOverlay();
     syncDesktopDropdownButtonStates();
   });
@@ -227,26 +225,24 @@ function initMobileNavigation() {
   const headerWrapper = document.querySelector('.header-wrapper');
   const navbarToggler = document.querySelector('.navbar-toggler');
   const navbarTogglerText = document.querySelector('.navbar-toggler span.txt > .visually-hidden');
-  const dropdown = document.getElementById('main-menu');
+  const navigation = document.getElementById('main-menu');
+  const drawer = document.getElementById('menu');
 
-  if (!dropdown) return;
+  if (!navigation || !(drawer instanceof HTMLDialogElement)) return;
+  drawer.addEventListener('show.bs.drawer', () => {
+    navbarToggler?.setAttribute('aria-expanded', 'true');
+    toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText,
+                   openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
+  });
 
-  handleDropdownVisibility(
-    dropdown,
-    () => {
-      toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText,
-                     openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
-    },
-    (event) => {
-      if (isDropdownNavLinkClick(event.clickEvent)) return;
-      toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText,
-                     openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
-    }
-  );
+  drawer.addEventListener('hide.bs.drawer', () => {
+    navbarToggler?.setAttribute('aria-expanded', 'false');
+    toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText,
+                   openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
+  });
 
-  dropdown.addEventListener('shown.bs.dropdown', (event) => {
-    if (dropdown.querySelector('.dropdown-menu.show') instanceof HTMLElement
-      && !(event.target instanceof Element && event.target.matches('.btn-search-nav'))) {
+  drawer.addEventListener('shown.bs.drawer', () => {
+    if (drawer.open) {
       openCurrentPageParents(CONFIG.mobile.parentMenuSelector);
       syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.buttonSelector, null, true);
       scrollToCurrentElement(CONFIG.mobile.container);
@@ -275,29 +271,29 @@ function initMobileNavigation() {
 }
 
 function closeMobileMenus() {
-  const mainMenu = document.getElementById('main-menu');
+  const drawer = document.getElementById('menu');
   const navbarToggler = document.querySelector('.navbar-toggler');
   
-  if (mainMenu?.classList.contains('show') && navbarToggler) {
-    navbarToggler.click();
+  if (drawer instanceof HTMLDialogElement && drawer.open && navbarToggler) {
+    Drawer.getOrCreateInstance(drawer).hide();
   }
   
   document.querySelectorAll(`${CONFIG.mobile.container} .collapse.show`).forEach(menu => {
     const button = document.querySelector(`[data-bs-target="#${menu.id}"]`);
-    if (button && !button.classList.contains('collapsed')) {
+    if (button?.getAttribute('aria-expanded') === 'true') {
       button.click();
     }
   });
 }
 
 function closeDesktopMenus() {
-  document.querySelectorAll('.first-nav-button.show, .mainnav-desktop .dropdown-toggle.show').forEach(button => {
+  document.querySelectorAll('.first-nav-button.show').forEach(button => {
     button.click();
   });
   
   document.querySelectorAll(`${CONFIG.desktop.container} .collapse.show`).forEach(menu => {
     const button = document.querySelector(`[data-bs-target="#${menu.id}"]`);
-    if (button && !button.classList.contains('collapsed')) {
+    if (button?.getAttribute('aria-expanded') === 'true') {
       button.click();
     }
   });
