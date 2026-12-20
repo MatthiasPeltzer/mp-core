@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Upgrade the frontend from Bootstrap 5.3 to Bootstrap `6.0.0-alpha.2` and switch menu positioning from Popper to Floating UI. Rebuild the shipped CSS and JavaScript bundles.
 - Upgrade Dart Sass to `2.2.0`, replace legacy `@import` with `@use` and `@forward`, and remove `silenceDeprecations`. Preserve Bootstrap's cascade layers in PostCSS so the site styles and Bootstrap utilities apply in the intended order.
-- Render content overlays and image lightboxes as native Dialogs, the mobile menu of navigation types 2 and 3 as a Drawer, and desktop flyouts and the navigation type 1 menu as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
+- Render content overlays and image lightboxes as native Dialogs, the mobile menu of navigation type 3 as a Drawer, and desktop flyouts and the navigation type 1 and 2 mobile menus as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
 - Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
 - Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
 
@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restore the light gray count pills on selected Solr filters, with bold black numbers centered inside the buttons in both themes.
 - Open the navigation type 1 menu as a full-width dropdown directly below the header again, as in Bootstrap 5, instead of a full-screen drawer. It now uses a Bootstrap Menu, so the header menu button itself turns into the close X and the dark overlay covers the page behind the menu. Clicks inside the menu keep it open; Escape closes open submenus first, then the menu. The "Menü" label next to the menu button sits vertically centred again (`line-height: 1`, which Bootstrap 6 no longer sets on `.navbar-toggler`).
 - Wrap long section navigation entries instead of cutting them off, and restore their body text color without a background on active entries in both themes.
+- Restore the navigation type 2 desktop flyouts as in Bootstrap 5. Panels use the 16 px body font without a rounded border, shadow, scroll area, or open/close animation. Submenu buttons span the full panel width without borders. The 36 × 36 px close button is fully opaque instead of using Bootstrap 6's half-transparent default, sits 1rem in from the right edge, and shows a visible 2 px outline on hover and keyboard focus.
+- Open the navigation type 2 mobile menu as a full-width dropdown directly below the header again, as in Bootstrap 5, instead of a gray full-screen drawer. The header menu button turns into the close X, and the dark overlay covers the page behind the menu. Menu entries span the full width without browser-default button borders. Escape closes the menu and returns focus to the menu button. Resizing to the desktop layout also closes it.
+- Leave `--tertiary` and `--quaternary` unset unless the site configuration sets a color, as in Bootstrap 5. The `theme-tertiary` and `theme-quaternary` classes fall back to `#300` and `#777`. The navigation backgrounds that use these variables stay transparent by default instead of turning gray.
 
 ### Accessibility
 

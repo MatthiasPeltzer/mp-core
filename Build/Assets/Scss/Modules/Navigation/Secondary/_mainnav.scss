@@ -37,12 +37,44 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
     }
   }
 
+  // Bootstrap 6 `.menu` defaults (flex column, small font, scroll box,
+  // scale-in animation) would turn the mega menu into a scrolling popover;
+  // restore the Bootstrap 5 dropdown panel.
   .main-menu-desktop {
     background-color: transparent;
     border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: none;
+    font-size: var(--font-size-base, 1rem);
     height: 80vh !important;
+    line-height: inherit;
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+    overflow-wrap: normal;
     padding: 0;
+    transform: none;
+    transition: none;
     width: 100%;
+
+    &.show {
+      display: block;
+    }
+
+    > ul {
+      margin-bottom: 0;
+    }
+
+    // `.nav-menu-item` replaces Bootstrap 5 `.dropdown-item` and has no base
+    // styles, so set the full-width block button explicitly.
+    .mainnav-children :is(button, a) {
+      background-color: transparent;
+      border: 0;
+      display: block;
+      text-align: start;
+      width: 100%;
+    }
 
     button,
     a {
@@ -115,30 +147,46 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
       }
 
       .btn-close {
-        background: var(--fg-body);
+        background: none;
         border-radius: 50%;
-        mask-image: url("@assets/Images/Icons/icon-close.svg");
-        mask-position: center;
-        mask-repeat: no-repeat;
-        mask-size: 40px;
+        box-sizing: content-box;
+        height: 20px;
+        mask: none;
+        opacity: 1;
+        padding: 8px;
         position: absolute;
+        right: 1rem;
         top: 23px;
+        width: 20px;
 
         @include on-interact {
-          outline: 1px solid var(--fg-body) !important;
+          outline: 2px solid var(--fg-body) !important;
+          outline-offset: 2px;
         }
 
         @include forced-colors {
-          background-color: transparent;
           background-image: url("@assets/Images/Icons/icon-close.svg");
           background-position: center;
           background-repeat: no-repeat;
           background-size: 40px;
-          mask: none !important;
+
+          &::after {
+            display: none;
+          }
         }
 
         &::before {
           display: none;
+        }
+
+        // The icon mask sits on a pseudo-element; masking the button would clip its focus outline.
+        &::after {
+          background-color: var(--fg-body);
+          border-radius: inherit;
+          content: "";
+          inset: 0;
+          mask: url("@assets/Images/Icons/icon-close.svg") center / 40px no-repeat;
+          position: absolute;
         }
       }
 
@@ -423,8 +471,12 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
   button,
   a[role="button"] {
     background-color: var(--tertiary);
+    border: 0;
+    display: block;
     padding-right: 30px !important;
     position: relative;
+    text-align: start;
+    width: 100%;
 
     + ul > li.shortcut > a.sub,
     + ul > li.shortcut > button.sub {

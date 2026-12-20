@@ -53,7 +53,7 @@ let navOverlaySyncFrame = 0;
  */
 export function hasOpenDesktopOrMobileNav(desktopSelector = '.mainnav-desktop') {
   return !!document.querySelector(
-    `${desktopSelector} .menu.show, #nav-desktop .menu.show, #menu.drawer.show`
+    `${desktopSelector} .menu.show, #nav-desktop .menu.show, #menu.show`
   );
 }
 
