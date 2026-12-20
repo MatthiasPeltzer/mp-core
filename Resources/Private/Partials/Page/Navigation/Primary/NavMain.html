@@ -10,14 +10,19 @@
                 title="{f:translate(key: 'header.openMenuTitle', extensionName: 'mp_core')}" type="button">
             <span class="line"></span> <span class="txt">{f:translate(key: 'header.openMenu', extensionName: 'mp_core')}</span>
         </button>
-        <dialog class="drawer drawer-start drawer-sheet" id="menu">
+        <dialog class="drawer drawer-top" id="menu">
             <div class="drawer-header">
-                <button
-                    aria-label="{f:translate(key: 'header.closeMenuTitleClose', extensionName: 'mp_core')}"
-                    class="btn-close"
-                    data-bs-dismiss="drawer"
-                    type="button"
-                ></button>
+                <div class="container">
+                    <button
+                        aria-label="{f:translate(key: 'header.closeMenuTitleClose', extensionName: 'mp_core')}"
+                        class="navbar-toggler show menu-close"
+                        data-bs-dismiss="drawer"
+                        title="{f:translate(key: 'header.closeMenuTitle', extensionName: 'mp_core')}"
+                        type="button"
+                    >
+                        <span class="line"></span> <span class="txt">{f:translate(key: 'header.closeMenuTitleClose', extensionName: 'mp_core')}</span>
+                    </button>
+                </div>
             </div>
             <div class="drawer-body navbar-wrapper">
                 <div class="meta-mobile" id="meta-mobile"></div>

@@ -19,12 +19,19 @@
     }
 
     .nav-link {
+      // Bootstrap 6 mutes inactive nav links and fills active ones; keep the Bootstrap 5 look.
+      --nav-link-color: var(--fg-body);
+      --nav-link-active-bg: transparent;
+
       border: 0;
       display: block;
       gap: normal;
       min-width: 0;
       padding: 8px 16px;
       text-underline-position: under;
+      // Bootstrap 6 sets `.nav-link { white-space: nowrap }`; long page titles must wrap.
+      white-space: normal;
+      overflow-wrap: break-word;
       width: 100%;
 
       &.active {

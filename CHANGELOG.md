@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restore the dropdown arrows on the Solr search filters and sort button in light, dark, and forced-colors modes.
 - Restore the light gray active search filter chips with black text and dark borders in both themes, including their hover and keyboard-focus colors.
 - Restore the light gray count pills on selected Solr filters, with bold black numbers centered inside the buttons in both themes.
+- Slide the navigation type 1 menu in from the top instead of the left. Its close button now matches the header menu button: a 40 × 40 px X in the same position, with the "Close" label beside it from the medium breakpoint up.
+- Wrap long section navigation entries instead of cutting them off, and restore their body text color without a background on active entries in both themes.
 
 ### Accessibility
 

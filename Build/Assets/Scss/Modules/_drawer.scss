@@ -24,3 +24,32 @@
 #menu .drawer-body {
   padding: 0;
 }
+
+// Navtype 1: full-screen layer sliding in from the top. It covers the header,
+// so the close button takes the hamburger's place (same container offset as
+// `.header-wrapper-bg` + its toggler; the stable gutter mirrors the page scrollbar).
+#menu.drawer-top {
+  --drawer-height: 100dvh;
+
+  border-radius: 0;
+
+  .drawer-header {
+    display: block;
+    flex-shrink: 0;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 19px 0 0;
+    scrollbar-gutter: stable;
+  }
+
+  .menu-close {
+    margin: 0;
+
+    .txt {
+      left: calc(100% + 16px);
+      right: auto;
+      white-space: nowrap;
+    }
+  }
+}
