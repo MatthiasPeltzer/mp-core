@@ -1,6 +1,6 @@
 /**
  * Handles both desktop and mobile navigation interactions including:
- * - Menu and drawer visibility
+ * - Menu visibility
  * - Collapse/expand submenus
  * - Button state management (icons, aria attributes)
  * - Responsive behavior
@@ -24,7 +24,6 @@ import {
   scrollToCurrentElement
 } from '../../Utils/domUtils.js';
 import { registerTieredEscapeHandler } from '../../Utils/navEscape.js';
-import Drawer from 'bootstrap/js/dist/drawer.js';
 
 const CONFIG = {
   desktop: {
@@ -223,30 +222,31 @@ function initDesktopNavigation() {
 function initMobileNavigation() {
   const body = document.body;
   const headerWrapper = document.querySelector('.header-wrapper');
-  const navbarToggler = document.querySelector('.navbar-toggler');
+  const navbarToggler = document.querySelector('#main-menu-button');
   const navbarTogglerText = document.querySelector('.navbar-toggler span.txt > .visually-hidden');
   const navigation = document.getElementById('main-menu');
-  const drawer = document.getElementById('menu');
+  const menu = document.getElementById('menu');
 
-  if (!navigation || !(drawer instanceof HTMLDialogElement)) return;
-  drawer.addEventListener('show.bs.drawer', () => {
+  if (!navigation || !menu?.classList.contains('menu')) return;
+  navigation.addEventListener('show.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     navbarToggler?.setAttribute('aria-expanded', 'true');
     toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText,
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
 
-  drawer.addEventListener('hide.bs.drawer', () => {
+  navigation.addEventListener('hide.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     navbarToggler?.setAttribute('aria-expanded', 'false');
     toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText,
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
 
-  drawer.addEventListener('shown.bs.drawer', () => {
-    if (drawer.open) {
-      openCurrentPageParents(CONFIG.mobile.parentMenuSelector);
-      syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.buttonSelector, null, true);
-      scrollToCurrentElement(CONFIG.mobile.container);
-    }
+  navigation.addEventListener('shown.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
+    openCurrentPageParents(CONFIG.mobile.parentMenuSelector);
+    syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.buttonSelector, null, true);
+    scrollToCurrentElement(CONFIG.mobile.container);
   });
 
   document.querySelectorAll('.main-menu-desktop .btn-close').forEach(button => {
@@ -271,11 +271,10 @@ function initMobileNavigation() {
 }
 
 function closeMobileMenus() {
-  const drawer = document.getElementById('menu');
   const navbarToggler = document.querySelector('.navbar-toggler');
   
-  if (drawer instanceof HTMLDialogElement && drawer.open && navbarToggler) {
-    Drawer.getOrCreateInstance(drawer).hide();
+  if (navbarToggler?.getAttribute('aria-expanded') === 'true') {
+    navbarToggler.click();
   }
   
   document.querySelectorAll(`${CONFIG.mobile.container} .collapse.show`).forEach(menu => {

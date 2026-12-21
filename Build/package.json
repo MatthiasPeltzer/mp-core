@@ -43,7 +43,7 @@
 		"postcss": "^8.5.35",
 		"postcss-preset-env": "^11.6.3",
 		"postcss-pxtorem": "^6.1.0",
-		"sass": "2.2.0",
+		"sass": "1.109.0",
 		"stylelint": "^18.2.0",
 		"stylelint-config-recommended": "^19.1.0",
 		"stylelint-config-recommended-scss": "^18.0.0",
