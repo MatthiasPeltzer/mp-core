@@ -14,7 +14,7 @@ Build system, asset pipeline, JavaScript/SCSS architecture, and best practices.
 - **Vite 8** -- Build tool with HMR
 - **Vue.js 3.5** -- Interactive components (TodoList, GallerySwiper, SwiperSlider)
 - **Bootstrap 6 alpha.2** -- UI framework
-- **Sass 2.2.0** -- CSS preprocessing (modern-compiler API)
+- **Sass 1.109.0** -- CSS preprocessing
 - **PostCSS** -- preset-env, pxtorem
 - **ESLint 10** / **Stylelint 18** -- Code quality
 - **Swiper 14** -- Touch sliders (integrated via Vue components)
@@ -52,7 +52,7 @@ Clean build: `rm -rf node_modules Resources/Public && npm ci && npm run build`
 
 ## Bootstrap 6 upgrade notes
 
-MP Core pins Bootstrap `6.0.0-alpha.2` and Dart Sass `2.2.0` for its
+MP Core pins Bootstrap `6.0.0-alpha.2` and Dart Sass `1.109.0` for its
 **frontend**. Upgrade the rendered templates and the compiled CSS and JavaScript
 together. These notes do not apply to TYPO3 backend templates or modules.
 
@@ -75,18 +75,24 @@ together. These notes do not apply to TYPO3 backend templates or modules.
    sizes. Review your own overrides separately; the audit only covers this
    package.
 2. Use `@use` and `@forward` in Sass overrides instead of `@import`, and leave
-   Sass deprecation suppression disabled. Vite 8.4.4 still declares an optional
-   Sass 1.x peer range, so npm can report a peer warning even when the locked
-   Sass 2.2.0 build succeeds.
+   Sass deprecation suppression disabled. Vite 8.4.5 declares an optional Sass
+   peer range of `^1.70.0`; keep the lockfile on Sass `1.109.0`, because Sass
+   `2.2.0` does not satisfy that range.
 3. Keep Bootstrap's native CSS cascade layers. PostCSS puts `screen` and
    `navigation*` in Bootstrap's `custom` layer so utility classes retain their
    intended precedence. The Vue/Swiper stylesheet stays unlayered so it can
    override third-party CSS. Flattening the layers can reintroduce layout and
    component styling regressions.
-4. In a staging browser, check the desktop mega-menu, mobile drawer, nested
-   Escape and focus behavior, and the theme switch in both color modes. Check
-   the [gallery](ContentElements.md#gallery-gallery) as well: image overlays
-   and the fullscreen lightbox use different controls.
+4. In a staging browser, check the desktop mega-menu, each mobile menu, nested
+   Escape and focus behavior, and the theme switch in both color modes. In
+   navtype-3, check that submenu buttons stay centred beside wrapped labels
+   and 8 px from the row's right edge. Check the
+   [gallery](ContentElements.md#gallery-gallery) as well: image overlays and
+   the fullscreen lightbox use different controls.
+5. Deploy MP Core together with a Bootstrap 6-compatible mpc-rss package
+   revision and matching Composer lock entry. The published `1.3.1` release
+   still uses Bootstrap 5 utilities; standalone installs need a compatible
+   template override until the migrated RSS version is released.
 
 ---
 

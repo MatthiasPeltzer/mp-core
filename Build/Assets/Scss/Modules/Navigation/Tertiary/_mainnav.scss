@@ -118,11 +118,19 @@
       // vertical list with their own styling, not the three-column mega-menu grid.
       li:not(.tx-indexedsearch-suggest-option, .tx-indexedsearch-suggest-heading) {
         align-items: center;
-        border-bottom: 1px solid var(--gray-700);
         display: flex;
         width: 33.3333%;
 
         @include font-size(map.get($font-size-scale, xl));
+
+        &:not(:last-child) {
+          border-block-end: 1px solid var(--gray-700);
+        }
+
+        > a {
+          flex: 1 1 0;
+          min-width: 0;
+        }
 
         a,
         button {
@@ -157,6 +165,13 @@
                 height: 2px !important;
               }
             }
+          }
+        }
+
+        a {
+          &,
+          &:is(:hover, :focus, :focus-visible, :active) {
+            outline-offset: -2px !important;
           }
         }
 
@@ -286,6 +301,12 @@
 // MOBILE NAVIGATION (Tertiary variant)
 // -----------------------------------------------------------------------------
 
+.navtype-3 #main-menu > .menu {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .navbar-wrapper {
   background-color: var(--quaternary);
 }
@@ -302,9 +323,6 @@
 
   .menu-item-button {
     height: 40px;
-    position: absolute;
-    right: 12px;
-    top: 9px;
     width: 40px;
   }
 
@@ -338,10 +356,6 @@
       outline-offset: -2px;
       text-decoration: underline;
     }
-
-    + .menu-item-button {
-      top: 16px;
-    }
   }
 
   li {
@@ -349,6 +363,10 @@
     flex-flow: column;
     min-width: 100%;
     z-index: 2;
+
+    &:not(:last-child) {
+      border-block-end: 1px solid var(--gray-700);
+    }
 
     @include media-breakpoint-up(lg) {
       min-width: 50%;
@@ -358,49 +376,26 @@
       min-width: 25%;
     }
 
-    &::before {
-      background-color: var(--gray-700);
-      bottom: 0;
-      content: '';
-      display: block;
-      height: 1px;
-      left: 0;
-      position: absolute;
-      width: 100%;
-      z-index: 1;
-    }
+    &:has(> .menu-item-button) {
+      align-items: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
 
-    &:has(> a[aria-expanded="true"]),
-    &:has(> a.act.hassub) {
-      &::before {
-        background-color: var(--gray-500);
-        height: 2px;
+      > a {
+        overflow-wrap: anywhere;
+        width: 100%;
+      }
+
+      > ul {
+        grid-column: 1 / -1;
       }
     }
   }
 
   ul {
-    li:first-child::after {
-      background-color: var(--gray-700);
-      content: '';
-      display: block;
-      height: 1px;
-      left: 0;
-      position: absolute;
-      top: 0;
-      width: 100%;
-      z-index: 1;
-    }
-
-    li {
-      .menu-item-button {
-        right: 0;
-      }
-
-      a {
-        background-color: transparent !important;
-        padding-left: 2px;
-      }
+    li a {
+      background-color: transparent !important;
+      padding-left: 2px;
     }
 
     ul {
@@ -471,7 +466,7 @@
   flex: 0 0 auto;
   height: 50px;
   justify-content: center;
-  margin-right: 4px;
+  margin-inline-end: 8px;
   padding: 0 !important;
   width: 50px;
 
@@ -494,7 +489,21 @@
 }
 
 // Smooth hover effects override for Tertiary
-.main-menu li a,
+.main-menu li a {
+  &,
+  &:is(:hover, :focus, :focus-visible, :active) {
+    outline-offset: -2px !important;
+  }
+}
+
 .main-menu li button {
   outline-offset: -1px;
+
+  &:is(:hover, :focus-visible) {
+    outline-offset: -2px !important;
+  }
+}
+
+.main-menu li :is(a, button):is(:hover, :focus-visible) {
+  border-radius: 4px;
 }

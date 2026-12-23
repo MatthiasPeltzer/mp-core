@@ -45,7 +45,7 @@ Activated automatically when the extension is installed:
 
 ## Frontend Stack
 
-- Vite 8, Bootstrap 6 alpha.2, Vue.js 3.5, Sass 2.2.0, PostCSS, ESLint 10, Stylelint 18, Swiper 14, Jarallax 3
+- Vite 8, Bootstrap 6 alpha.2, Vue.js 3.5, Sass 1.109.0, PostCSS, ESLint 10, Stylelint 18, Swiper 14, Jarallax 3
 - ITCSS-based SCSS architecture with light/dark themes
 - Code splitting, tree shaking, lazy loading, WOFF2 font subsetting
 
