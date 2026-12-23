@@ -3,6 +3,10 @@
 @use "Mixins/mixins" as *;
 // typography
 
+pre {
+  padding: 16px;
+}
+
 .lead {
   font-size: map.get($font-size-scale, lg);
   font-weight: 300;

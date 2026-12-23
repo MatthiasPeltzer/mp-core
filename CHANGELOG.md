@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Align navtype-3 submenu buttons 8 px from the right edge of each row and vertically centre them alongside their labels, even when the labels wrap.
 - Separate navtype-3 menu items on mobile and desktop with a single divider between entries. The last item of each list and the list itself no longer show a line, while active-link underlines and button outlines remain.
 - Inset the focus and hover outlines of navtype-3 menu text links by 2 px on mobile and desktop. Submenu buttons keep their existing outline offsets. Desktop links next to a submenu button now span the row up to the button. Mobile menu links and submenu buttons show the same rounded, inset outline on hover as on keyboard focus.
+- Add 16 px of padding to all frontend `<pre>` elements.
 - Run the production Bootstrap 6 asset build in CI and fail if its generated public assets are not committed. Correct frontend `lh-base` utilities to the Bootstrap 6 `lh-md` utility.
 - Leave `--tertiary` and `--quaternary` unset unless the site configuration sets a color, as in Bootstrap 5. The `theme-tertiary` and `theme-quaternary` classes fall back to `#300` and `#777`. The navigation backgrounds that use these variables stay transparent by default instead of turning gray.
 
