@@ -358,6 +358,10 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
           }
         }
 
+        a {
+          outline-offset: -2px !important;
+        }
+
         ul {
           background-image: linear-gradient(to top, var(--bg-body) 0%, var(--gray-800) 100%);
           left: 33.333%;
@@ -583,8 +587,8 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
       min-width: 25%;
     }
 
-    // Border line on li
-    &::before {
+    // Draw dividers between items, not after the last item in each list.
+    &:not(:last-child)::before {
       background-color: var(--gray-700);
       bottom: 0;
       content: '';
@@ -601,7 +605,7 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
     &:has(> a[aria-expanded="true"]),
     &:has(> button.act.hassub),
     &:has(> a.act.hassub) {
-      &::before {
+      &:not(:last-child)::before {
         background-color: var(--gray-500);
         height: 2px;
       }
@@ -609,19 +613,6 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
   }
 
   ul {
-    // Top border for first item in each submenu
-    li:first-child::after {
-      background-color: var(--gray-700);
-      content: '';
-      display: block;
-      height: 1px;
-      left: 0;
-      position: absolute;
-      top: 0;
-      width: 100%;
-      z-index: 1;
-    }
-
     li {
       button,
       a {
@@ -710,6 +701,14 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
       outline-offset: -2px;
       text-decoration: underline;
     }
+  }
+
+  li a {
+    outline-offset: -2px !important;
+  }
+
+  li :is(a, button):is(:hover, :focus-visible) {
+    border-radius: 4px;
   }
 
   .current {
