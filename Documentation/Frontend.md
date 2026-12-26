@@ -38,15 +38,16 @@ Output goes to `Resources/Public/` (JavaScripts, StyleSheets, Fonts, Icons, Imag
 |--------|-------------|
 | `build` | Bootstrap 6 audit + lint + production build + bundle-size gate |
 | `audit:bs6` | Check frontend sources for selected Bootstrap 5 patterns and Sass `@import` |
-| `build:analyze` | Production build with `rollup-plugin-visualizer` (writes `reports/bundle-stats.html`) |
 | `dev` | Lint + development build with source maps |
 | `watch` | Development build with file watcher |
 | `check-size` | Run the bundle-size budget gate against `Resources/Public/` |
 | `lint` | Run ESLint + Stylelint |
+| `test:unit` | Run the frontend unit tests with Vitest |
 | `eslint` / `eslint.fix` | JavaScript linting |
 | `stylelint` / `stylelint.fix` | CSS/SCSS linting |
 
-Clean build: `rm -rf node_modules Resources/Public && npm ci && npm run build`
+If dependencies are out of sync, run `npm ci` and `npm run build` from
+`Build/`. Vite replaces the generated output directory on each build.
 
 ---
 
@@ -63,9 +64,10 @@ together. These notes do not apply to TYPO3 backend templates or modules.
 | Modal (`.modal`, `data-bs-toggle="modal"`, `*.bs.modal`) | Use a native `<dialog class="dialog">`, `data-bs-toggle="dialog"`, and `*.bs.dialog` events. Keep existing content modal IDs such as `#modal-{uid}` so links still point at the right element. |
 | Offcanvas (`.offcanvas`, `data-bs-toggle="offcanvas"`) | Use `<dialog class="drawer">` and `data-bs-toggle="drawer"`. Read the drawer's `open` property, not a `.show` class, when synchronizing a custom trigger. |
 | Dropdown (`.dropdown-menu`, `data-bs-toggle="dropdown"`, `dropstart`) | Use `.menu` and `data-bs-toggle="menu"`. For an image menu that opens toward the inline start, set `data-bs-placement="start-start"` on the trigger. Reserve `.menu-item` for Bootstrap Menu markup; MP Core's navigation links use `.nav-menu-item`. |
-| Bootstrap 6 accordion | Use `.accordion` with `<details class="accordion-item">` and `<summary class="accordion-header">`. No Collapse JavaScript is needed: `open` sets the initial state, and a shared `name` limits the group to one open panel. |
+| Accordion based on Collapse | Use `.accordion` with `<details class="accordion-item">` and `<summary class="accordion-header">`. No Collapse JavaScript is needed: `open` sets the initial state, and a shared `name` limits the group to one open panel. |
 | Responsive utilities such as `col-md-6`, `row-cols-xl-3`, or `xxl` | Use `md:col-6`, `xl:row-cols-3`, and `2xl` in markup. The shipped Grid template already maps saved `xxl` values and legacy gutter selections. |
 | Button variants such as `btn btn-primary` | Use `btn btn-solid theme-primary` (or the equivalent secondary, tertiary, or quaternary theme). Review old classes in saved link layouts and rich-text HTML as well as copied templates. |
+| Form classes such as `.form-select` and `.form-check-input` | MP Core's EXT:form prototype uses `.form-control` for selects, `.check` for checkboxes, and `.radio` for radio buttons, with `.form-check-wrapping-label` on their labels. Check custom prototypes and saved element property overrides as well. |
 | Site CSS using `--bs-primary`, `--bs-body-font-family`, or `--bs-font-sans-serif` for headings | Use `--primary-base`, `--body-font-family`, and `--heading-font-family`, respectively. The built-in site color and web font settings already emit the new tokens; review custom `styles` and theme overrides separately. |
 
 ### Rebuild and verify
@@ -75,9 +77,8 @@ together. These notes do not apply to TYPO3 backend templates or modules.
    sizes. Review your own overrides separately; the audit only covers this
    package.
 2. Use `@use` and `@forward` in Sass overrides instead of `@import`, and leave
-   Sass deprecation suppression disabled. Vite 8.4.5 declares an optional Sass
-   peer range of `^1.70.0`; keep the lockfile on Sass `1.109.0`, because Sass
-   `2.2.0` does not satisfy that range.
+   Sass deprecation suppression disabled. Keep Sass at the version pinned by
+   the lockfile; the current Vite 8 peer range `^1.70.0` does not accept Sass 2.
 3. Keep Bootstrap's native CSS cascade layers. PostCSS puts `screen` and
    `navigation*` in Bootstrap's `custom` layer so utility classes retain their
    intended precedence. The Vue/Swiper stylesheet stays unlayered so it can
@@ -89,10 +90,9 @@ together. These notes do not apply to TYPO3 backend templates or modules.
    and 8 px from the row's right edge. Check the
    [gallery](ContentElements.md#gallery-gallery) as well: image overlays and
    the fullscreen lightbox use different controls.
-5. Deploy MP Core together with a Bootstrap 6-compatible mpc-rss package
-   revision and matching Composer lock entry. The published `1.3.1` release
-   still uses Bootstrap 5 utilities; standalone installs need a compatible
-   template override until the migrated RSS version is released.
+5. If the site renders mpc-rss feeds, use a compatible mpc-rss revision with
+   Bootstrap 6 templates and lock it in Composer. If you retain Bootstrap 5 RSS
+   templates, update the class names in your site-specific overrides.
 
 ---
 
@@ -178,12 +178,6 @@ Bootstrap 6 bundle sizes and budgets, run `npm run check-size`.
 | `print.css` | 1.3 KiB | 559 B | 432 B |
 | **total** | -- | **158.7 KiB** | **135.8 KiB** |
 
-After the manual-chunk + dynamic-import refactor (see "Vendor splitting"
-below), expect `vue.js` itself to shrink considerably as the Vue runtime,
-Swiper, and the three Vue SFCs move into long-lived `vendor-*` / per-SFC
-chunks. Re-run `npm run check-size` once after the next build and lower
-the affected budgets in `scripts/bundle-budgets.json`.
-
 ### Vendor splitting
 
 `vite.config.js` declares a `manualChunks` map that pulls these
@@ -222,15 +216,6 @@ Effect: pages without a parallax container never request the
 The chunk stays a separate, cacheable asset thanks to the `manualChunks`
 map; only the network request changes from eager to deferred.
 
-### Visualising the bundle
-
-```bash
-npm run build:analyze
-```
-
-Writes `Build/reports/bundle-stats.html` (treemap, gzip + brotli aware,
-gitignored). Open it directly in a browser; no server required.
-
 ---
 
 ## Vite Entry Points
@@ -257,7 +242,7 @@ Defined in `Build/vite.config.js`:
 4. Include in Fluid:
 
 ```html
-<f:asset.script identifier="myfeature" src="EXT:mp_core/Resources/Public/JavaScripts/myfeature.js" />
+<f:asset.script identifier="myfeature" src="EXT:mp_core/Resources/Public/JavaScripts/myfeature.js" type="module" />
 <f:asset.css identifier="myfeature" href="EXT:mp_core/Resources/Public/StyleSheets/myfeature.css" />
 ```
 
@@ -269,15 +254,22 @@ Defined in `Build/vite.config.js`:
 
 **Core:** `main.js`, `i18n.js`, `i18nLinkHelper.js`
 
-**UI:** `jarallax.js`, `modalGallery.js`, `openAccordionAndTabs.js`, `pagination.js`, `sticky.js`, `tables.js`, `totop.js`
+**UI:** `codeCopy.js`, `jarallax.js`, `modalGallery.js`, `openAccordionAndTabs.js`, `pagination.js`, `sticky.js`, `tables.js`, `totop.js`
 
-`tables.js` adds sort buttons to every `<table data-table-sort="true">` and names, focuses, and pins the first column of scrolling `.table-responsive` regions. The editor style writes the class `table-sortable`; `lib.parseFunc_RTE` turns it into the `data-table-sort` attribute.
+`tables.js` adds sort buttons to eligible tables marked with `data-table-sort`. Scrollable `.table-responsive` regions get a keyboard stop and use the table caption as their accessible name when available. The first column stays visible only when the body rows have row headers in that column and it fits within 40% of the scroll region. See [the editor instructions](Backend.md#preset-highlights-configurationrtedefaultyaml) for table eligibility.
+
+`codeCopy.js` adds a **Copy code** button beside non-empty `<pre><code>` snippets
+when the Clipboard API is available. It copies the original text and whitespace
+and announces the result without moving focus. Feedback clears after five
+seconds or when another copy starts. Code remains selectable if clipboard
+access is unavailable or denied; an overflowing snippet can be focused and
+scrolled with the keyboard.
 
 **Navigation:** `nav-toggle.js`, `Navigation/Primary/navigation.js`, `Navigation/Secondary/navigation.js`, `Navigation/Tertiary/navigation.js`
 
 **Layout:** `moveHeaderDate.js`, `moveMeta.js`, `theme.js`
 
-**Search:** `searchAutosuggest.js` — type-ahead for `indexed_search` (header and `/suche` form)
+**Search:** `searchAutosuggest.js` — type-ahead for indexed_search and the Solr header integration
 
 ### Shared Utilities (`code/Utils/domUtils.js`)
 
@@ -325,10 +317,10 @@ Layers from low to high specificity:
 
 ### Bootstrap Customization
 
-- Light theme: `Build/Assets/Scss/Base/Bootstrap/_custom-variables.scss`
-- Dark theme: `Build/Assets/Scss/Base/Bootstrap/_custom-variables-dark.scss`
+- Bootstrap configuration: `Build/Assets/Scss/Base/Bootstrap/_bootstrap-config.scss`
+- Light and dark CSS tokens: `Build/Assets/Scss/bootstrap.scss`
 
-The site's [Bootstrap root tokens](../Build/Assets/Scss/bootstrap.scss) set
+The site's Bootstrap root tokens in `Build/Assets/Scss/bootstrap.scss` set
 `--focus-ring-width` to `2px`. Use that token for hover and focus outlines,
 leaving color, offset, and the outline target to the component. For example,
 stretched teaser links draw the outline on the card, not the link text.
@@ -352,7 +344,7 @@ stretched teaser links draw the outline on the card, not the link text.
 
 ```html
 <f:asset.css identifier="screen" href="EXT:mp_core/Resources/Public/StyleSheets/screen.css" />
-<f:asset.script identifier="screen" src="EXT:mp_core/Resources/Public/JavaScripts/screen.js" />
+<f:asset.script identifier="screen" src="EXT:mp_core/Resources/Public/JavaScripts/screen.js" type="module" />
 ```
 
 ### TypoScript
@@ -361,6 +353,7 @@ stretched teaser links draw the outline on the card, not the link text.
 page {
   includeCSS.screen = EXT:mp_core/Resources/Public/StyleSheets/screen.css
   includeJSFooter.screen = EXT:mp_core/Resources/Public/JavaScripts/screen.js
+  includeJSFooter.screen.type = module
 }
 ```
 
@@ -379,9 +372,11 @@ Template path precedence: higher numbers override lower (`0` = core, `10` = exte
 
 ---
 
-## Search (indexed_search)
+## Search (indexed_search and Solr)
 
-mp-core replaces the default indexed_search templates and adds an accessible **autosuggest** combobox for the header search field and the dedicated search page (`/suche`).
+MP Core supplies indexed_search result templates and a keyboard-operable
+autosuggest combobox. The header supports indexed_search and sites that
+already configure EXT:solr.
 
 ### Site settings
 
@@ -389,21 +384,27 @@ Configure in **Site Management → Sites → Settings → Search** (or `config/s
 
 | Setting | Default | Effect |
 |---------|---------|--------|
-| `search.headerSearch` | `true` | Show the header search field (all navigation variants) |
-| `search.autosuggest` | `true` | Type-ahead suggestions for header and `/suche` forms |
+| `PIDs.pidSearch` | `0` | Set the page ID of the configured search results page |
+| `search.headerSearch` | `true` | Show the header search form |
+| `search.autosuggest` | `true` | Enable type-ahead suggestions where the search template supports them |
 
-When autosuggest is off, both forms fall back to a plain search field.
+In the site configuration (`config.yaml`), `solr_enabled_read` selects Solr
+for the header. It requires a working EXT:solr results page and suggest
+endpoint; MP Core does not provision or index Solr.
 
 ### Behaviour
 
-- Suggestions are fetched as JSON from `SearchSuggestMiddleware` / `SearchSuggestService` — indexed base words plus matching page titles, scoped to the current site, language, and frontend-user access (no Solr required).
+- With indexed_search, the header submits to its search action with POST.
+  Suggestions come from `SearchSuggestMiddleware` and `SearchSuggestService`
+  and are scoped to the site, language, and frontend-user access.
+- With Solr, the header sends `tx_solr[q]` by GET and requests suggestions
+  from the search page at page type `7384`.
 - The combobox follows the WAI-ARIA listbox pattern with keyboard navigation and polite status announcements.
-- **Top results** link to the same detail URLs as full search results (including mediathek entries resolved via indexer route arguments).
-- Header search submits via POST to the indexed_search `search` action route (cHash-safe). On desktop navType 1/2/3 the field appears in the meta-bar flyout or inline in the mobile hamburger menu depending on breakpoint.
+- Where available, **top results** link directly to the matching pages or detail views.
+- The header search is shown in a desktop menu or inline in the mobile drawer.
+  With autosuggest off, the search form still submits normally.
 
 Frontend module: `Build/Assets/Scripts/code/searchAutosuggest.js` (bundled in `screen.js`).
-
----
 
 ---
 

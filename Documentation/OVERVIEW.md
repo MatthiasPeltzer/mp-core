@@ -14,6 +14,7 @@ Overview of all functions, features, and integrations provided by **mpc/mp-core*
 - **Tabs** -- Tabbed content panels (b13/container)
 - **Slider** -- Swiper-powered carousels (b13/container)
 - **Grid** -- Flexible column layouts (b13/container)
+- **Modal** -- Native dialog with composed child content (b13/container)
 - **Container** -- Generic content wrapper (b13/container)
 - **TodoList** -- Vue.js 3 interactive todo with localStorage
 - **Menu Subpages** -- Enhanced subpage menus
@@ -22,7 +23,7 @@ Overview of all functions, features, and integrations provided by **mpc/mp-core*
 ## Site Sets
 
 1. `mpc/mp-core` (aggregator) -- Pulls in all feature sets below; **include this one** in `config/sites/*/config.yaml` for a full stack
-2. `mpc/mp-core-base` (required foundation) -- System extension dependencies (`typo3/form`, `typo3/indexed-search`, …) and shared Site Settings definitions (YAML files live under `Configuration/Sets/mp-core/`)
+2. `mpc/mp-core-base` -- Shared optional dependencies (`typo3/form`, `typo3/indexed-search`, and other integrations); the full set owns the shared Site Settings definitions
 3. `mpc/mp-core-container` -- Container element configuration
 4. `mpc/mp-core-news` -- News extension integration (`georgringer/news`)
 5. `mpc/mp-core-form` -- Form framework configuration, branded mail finishers (`BrandedEmailFinisher`), `form.email.*` site settings
@@ -34,7 +35,7 @@ Overview of all functions, features, and integrations provided by **mpc/mp-core*
 
 ### Optional extension dependencies (`mpc/mp-core-base`)
 
-Activated automatically when the extension is installed:
+Included as optional sets when the corresponding extensions and sets are available:
 
 | Set / extension | Purpose |
 |-----------------|---------|
@@ -98,13 +99,16 @@ See [FormEmail.md](FormEmail.md).
 - **fluid_styled_content** -- Bootstrap 6 styled content rendering
 - **EXT:news** -- List/detail views, categories, pagination
 - **EXT:form** -- Bootstrap forms, YAML configuration, branded contact mails (`ContactReceiver` / `ContactSender`)
-- **EXT:indexed_search** -- Bootstrap search results
+- **EXT:indexed_search** -- Bootstrap search results and autosuggest
+- **EXT:solr** -- Optional header search and suggestion endpoint for sites that configure Solr
 - **EXT:seo** -- Open Graph, Twitter Cards, Schema.org, XML sitemap
 
 ## Accessibility
 
 - Keyboard navigation, screen reader announcements, ARIA labels/roles
 - Skip links, focus management, high contrast mode (forced-colors)
+- Sortable content tables and keyboard-scrollable wide tables
+- Copy buttons on code examples with localized success and error announcements
 
 ---
 

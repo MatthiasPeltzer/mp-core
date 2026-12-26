@@ -6,14 +6,14 @@ Documentation hub for **mpc/mp-core** — the TYPO3 13.4 / 14.3 site package (`e
 
 ## Getting Started
 
-- **[Installation & Quick Start](../README.md)** -- Composer install, extension activation, first build
+- **[Installation & Quick Start](../README.md)** -- Composer install, extension setup, Site Set selection
 - **[Feature Overview](OVERVIEW.md)** -- Content elements, Site Sets, PHP stack, integrations
 
 ## Guides
 
 | Guide | Topics |
 |-------|--------|
-| [Frontend](Frontend.md) | Vite 8, SCSS (ITCSS), JavaScript modules, Vue 3 components |
+| [Frontend](Frontend.md) | Bootstrap 6 upgrade, Vite 8, JavaScript modules, Vue 3 components |
 | [Configuration](Configuration.md) | Site Sets, Site Settings (auto-synced from YAML), TypoScript, TCA |
 | [Backend](Backend.md) | RTE preset, Page TSconfig, previews, backend layouts, Content Blocks |
 | [Content elements](ContentElements.md) | Per-CType field reference (gallery, stage, containers, …) |
@@ -28,7 +28,8 @@ Documentation hub for **mpc/mp-core** — the TYPO3 13.4 / 14.3 site package (`e
 | `Classes/` | PHP (DataProcessors, ViewHelpers, EventListener, Preview, Service, UserFunc, Backend) |
 | `Configuration/` | Site Sets, TypoScript, TCA, Services (optional `Services.local.yaml` for local-only DI overrides) |
 | `ContentBlocks/` | TYPO3 Content Blocks (e.g. definition list) |
-| `Resources/Private/` | Fluid templates, XLF, Form YAML |
+| `Resources/Private/` | Fluid templates and XLF |
+| `Resources/Extensions/` | Extension-specific templates and form YAML |
 | `Resources/Public/` | **Generated** — output of `npm run build`; do not edit |
 
 ## External Resources
