@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Vertically center icons beside the labels of button-styled links in rich text.
 - Omit site-specific Google verification values when generating site settings documentation.
 - Restore the styling of dropdowns, checkboxes, and radio buttons in TYPO3 forms by giving them Bootstrap 6 classes.
 - Restore the desktop mega-menu's full-width layout and align submenu buttons at the right edge of each row. Restore mobile drawer spacing, and keep the header theme switch thumb visible in light and dark mode.

@@ -85,6 +85,14 @@ a .icon,
   }
 }
 
+a.btn > .icon {
+  padding-left: $icon-default-offset;
+
+  &::before {
+    position: static;
+  }
+}
+
 // Specific rule for all a tags in .list-scroll
 ul.list-scroll a .icon {
   display: inline;
