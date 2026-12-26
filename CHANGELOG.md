@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
+- Keep the first column visible while a wide content table scrolls sideways, if it contains row titles and takes up at most 40% of the width.
+- Name horizontally scrolling content tables after their caption for screen readers, and remove their extra tab stop when the table fits.
 - Run `npm run audit:bs6` before the production build to catch selected Bootstrap 5 classes, JavaScript hooks, and Sass `@import` statements in frontend sources.
 
 ### Changed
@@ -18,9 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Render content overlays and image lightboxes as native Dialogs, and desktop flyouts and the mobile menus of navigation types 1, 2, and 3 as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
 - Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
 - Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
+- Show a 2 px instead of a 1 px outline on links, buttons, teasers, and form fields with keyboard focus, so it stands out from the hover outline.
+- Use stronger borders for form fields, checkboxes, and radio buttons, including fields with errors, so they reach a contrast of at least 3:1 in light and dark mode.
+- Use a stronger text color for table captions, so they keep enough contrast on the dark page background.
 
 ### Fixed
 
+- Restore the styling of dropdowns, checkboxes, and radio buttons in TYPO3 forms by giving them Bootstrap 6 classes.
 - Restore the desktop mega-menu's full-width layout and align submenu buttons at the right edge of each row. Restore mobile drawer spacing, and keep the header theme switch thumb visible in light and dark mode.
 - Restore spacing and alignment for breadcrumbs, section navigation, tabs, accordions, text with media, and gallery sliders.
 - Restore the gallery lightbox's 40 × 40 px navigation and close buttons, keep the close icon white in both themes, and center the current/total image counter in the footer. The counter updates as visitors move between images.
