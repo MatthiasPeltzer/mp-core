@@ -7,6 +7,58 @@ pre {
   padding: 16px;
 }
 
+.code-copy-panel {
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(40%);
+  margin-block-end: var(--spacer);
+  min-inline-size: 0;
+
+  > pre {
+    // The panel now provides the frame, including for imported blocks with .border.
+    border: 0 !important;
+    grid-area: 1 / 1;
+    margin-block-end: 0;
+  }
+
+  @media print {
+    display: block;
+  }
+}
+
+.code-copy-toolbar {
+  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  grid-area: 1 / 2;
+  overflow-wrap: anywhere;
+  padding: 8px;
+
+  [role="status"] {
+    text-align: end;
+  }
+
+  .btn {
+    display: grid;
+    flex: none;
+    min-block-size: 32px;
+    min-inline-size: 32px;
+    padding: 0;
+    place-items: center;
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--fg-body);
+      outline-offset: 2px;
+    }
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
 .lead {
   font-size: map.get($font-size-scale, lg);
   font-weight: 300;

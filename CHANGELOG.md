@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add a keyboard-accessible copy icon beside the first line of each frontend code panel. The localized feedback clears after five seconds or when another copy starts.
+
 - Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
 - Keep the first column visible while a wide content table scrolls sideways, if it contains row titles and takes up at most 40% of the width.
 - Name horizontally scrolling content tables after their caption for screen readers, and remove their extra tab stop when the table fits.
