@@ -32,6 +32,28 @@ TYPO3:
               properties:
                 rows: 10
                 maxlength: 2000
+            # EXT:form ships Bootstrap 5 classes, which have no styles in Bootstrap 6
+            SingleSelect:
+              properties:
+                elementClassAttribute: form-control
+            MultiSelect:
+              properties:
+                elementClassAttribute: 'form-control xlarge'
+            CountrySelect:
+              properties:
+                elementClassAttribute: form-control
+            Checkbox:
+              properties:
+                elementClassAttribute: check
+                labelClassAttribute: 'form-check-wrapping-label gap-4'
+            MultiCheckbox:
+              properties:
+                elementClassAttribute: check
+                labelClassAttribute: 'form-check-wrapping-label d-flex gap-4'
+            RadioButton:
+              properties:
+                elementClassAttribute: radio
+                labelClassAttribute: 'form-check-wrapping-label d-flex gap-4'
             ImageUpload:
               formEditor:
                 predefinedDefaults:
