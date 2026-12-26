@@ -108,6 +108,7 @@ Rebuild with `npm run build` in `Build/` after SCSS changes.
 - **contentsCss:** `ckeditor.css` — editor reflects frontend typography/buttons.
 - **Toolbar:** headings, styles, language, lists (incl. definition list), tables, source editing, etc.
 - **Style plugin:** Bootstrap buttons, kicker/lead, blockquote, headline level classes, link type classes, text utilities.
+- **Sortable tables:** place the cursor in a table and choose **Table: Sortable** in the Styles dropdown. The table needs one header row, at least two data rows, and no merged cells. Sorting works in the frontend only; the saved row order stays the default.
 - **List properties:** custom styles, start index, reversed order.
 - **Definition list plugin:** custom module `@mpc/mp-core/ckeditor/definition-list.js` (see `Configuration/JavaScriptModules.php`).
 - **Allowed link classes:** `internal-link`, `external-link`, `download`, `email`, `phone`, `audio`, `video`, `glossary`, `public`, `legal`, `gallery`, `chart`.

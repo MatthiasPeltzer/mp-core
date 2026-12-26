@@ -24,10 +24,18 @@ lib.parseFunc_RTE {
                                 class {
                                     default = table table-striped table-hover
                                     always = 1
-                                    list = table table-striped table-hover
+                                    list = table table-striped table-hover, table-sortable
                                 }
                             }
                         }
+                    }
+                }
+
+                # RTE style "Table: Sortable": hook for Build/Assets/Scripts/code/tables.js
+                replacement {
+                    10 {
+                        search = class="table-sortable"
+                        replace = class="table table-striped table-hover" data-table-sort="true"
                     }
                 }
             }

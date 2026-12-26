@@ -49,6 +49,9 @@ editor:
         - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.list.unstyled', element: 'ul', classes: [ 'list-unstyled' ] }
         - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.list.scroll', element: 'ul', classes: [ 'list-scroll' ] }
 
+        # Rendered as a data-table-sort hook by lib.parseFunc_RTE (ParseFunc.typoscript)
+        - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.table.sortable', element: 'table', classes: [ 'table-sortable' ] }
+
         - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.headline.h2_to_h1', element: 'h2', classes: [ 'h1' ] }
         - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.headline.h2_to_h3', element: 'h2', classes: [ 'h3' ] }
         - { name: 'LLL:EXT:mp_core/Resources/Private/Language/locallang_rte.xlf:style.headline.h2_to_h4', element: 'h2', classes: [ 'h4' ] }

@@ -269,7 +269,9 @@ Defined in `Build/vite.config.js`:
 
 **Core:** `main.js`, `i18n.js`, `i18nLinkHelper.js`
 
-**UI:** `jarallax.js`, `modalGallery.js`, `openAccordionAndTabs.js`, `pagination.js`, `sticky.js`, `totop.js`
+**UI:** `jarallax.js`, `modalGallery.js`, `openAccordionAndTabs.js`, `pagination.js`, `sticky.js`, `tables.js`, `totop.js`
+
+`tables.js` adds sort buttons to every `<table data-table-sort="true">` and names, focuses, and pins the first column of scrolling `.table-responsive` regions. The editor style writes the class `table-sortable`; `lib.parseFunc_RTE` turns it into the `data-table-sort` attribute.
 
 **Navigation:** `nav-toggle.js`, `Navigation/Primary/navigation.js`, `Navigation/Secondary/navigation.js`, `Navigation/Tertiary/navigation.js`
 

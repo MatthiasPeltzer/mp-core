@@ -16,7 +16,10 @@ import './code/jarallax.js';
 import './code/openAccordionAndTabs.js';
 import './code/i18nLinkHelper.js';
 import './code/searchAutosuggest.js';
+import { initTables } from './code/tables.js';
 import './code/main.js';
 
 // Stylesheets
 import '../Scss/screen.scss';
+
+initTables();

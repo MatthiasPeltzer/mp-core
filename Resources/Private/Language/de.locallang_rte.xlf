@@ -260,6 +260,10 @@
         <source>Paragraph: Subheader</source>
         <target>Absatz: Unterüberschrift</target>
       </trans-unit>
+      <trans-unit id="style.table.sortable" resname="style.table.sortable" approved="yes">
+        <source>Table: Sortable</source>
+        <target>Tabelle: Sortierbar</target>
+      </trans-unit>
       <trans-unit id="style.text.bold" resname="style.text.bold" approved="yes">
         <source>Text: Bold</source>
         <target>Text: Fett</target>
