@@ -6,7 +6,7 @@ button,
 .btn,
 a:not(.btn-icon, .teaser-link) {
   @include on-interact {
-    outline: 1px solid var(--fg-body) !important;
+    outline: var(--focus-ring-width) solid var(--fg-body) !important;
     outline-offset: 2px;
 
     li & {
@@ -16,10 +16,5 @@ a:not(.btn-icon, .teaser-link) {
     .navbar-wrapper & {
       outline-offset: 2px;
     }
-  }
-
-  // Keyboard focus is stronger than hover (WCAG 2.4.13)
-  &:focus-visible {
-    outline-width: 2px !important;
   }
 }

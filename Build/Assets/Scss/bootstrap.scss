@@ -73,6 +73,7 @@
     --heading-font-weight: 400,
     --link-color: var(--fg-body),
     --link-decoration: none,
+    --focus-ring-width: 2px,
   ),
 );
 @use "~bootstrap/scss/content";

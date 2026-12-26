@@ -158,8 +158,8 @@ html[data-bs-theme="light"] {
     .swiper-pagination-bullet {
         pointer-events: auto;
 
-        &:focus-visible {
-            outline: 2px solid var(--primary-base);
+        @include on-interact {
+            outline: var(--focus-ring-width) solid var(--primary-base);
             outline-offset: 2px;
         }
     }
@@ -330,7 +330,7 @@ html[data-bs-theme="light"] {
     text-align: inherit;
 
     &:is(:hover, :focus, :focus-visible) {
-        outline: 2px solid var(--primary-base);
+        outline: var(--focus-ring-width) solid var(--primary-base);
         outline-offset: 2px;
     }
 }

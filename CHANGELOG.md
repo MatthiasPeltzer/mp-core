@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use the Bootstrap 6 accordion for all accordion records and remove the variant selector from the TYPO3 editor. Existing records keep their panels and opening settings.
 - Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
 - Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
-- Show a 2 px instead of a 1 px outline on links, buttons, teasers, and form fields with keyboard focus, so it stands out from the hover outline.
+- Use a consistent 2 px outline on hover, pointer focus, and keyboard focus for links, buttons, form fields, teasers, and accordion headers, keeping component-specific placement and improving accordion outline contrast.
 - Use stronger borders for form fields, checkboxes, and radio buttons, including fields with errors, so they reach a contrast of at least 3:1 in light and dark mode.
 - Use a stronger text color for table captions, so they keep enough contrast on the dark page background.
 

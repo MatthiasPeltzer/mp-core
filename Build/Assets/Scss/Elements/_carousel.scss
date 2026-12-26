@@ -56,8 +56,13 @@ $carousel-bg-light: var(--gray-100);
 
     &:is(:hover, :focus, :focus-visible, :active)::after {
       border-radius: $carousel-border-radius;
-      box-shadow: inset 0 0 0 2px $carousel-body-color;
+      box-shadow: inset 0 0 0 var(--focus-ring-width) $carousel-body-color;
       outline: none;
+
+      @include forced-colors {
+        outline: var(--focus-ring-width) solid LinkText;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+      }
     }
   }
 

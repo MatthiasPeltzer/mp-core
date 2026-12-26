@@ -160,7 +160,7 @@ $transition-bounce: transform .5s cubic-bezier(0, 1.56, .64, 1);
         width: 20px;
 
         @include on-interact {
-          outline: 2px solid var(--fg-body) !important;
+          outline: var(--focus-ring-width) solid var(--fg-body) !important;
           outline-offset: 2px;
         }
 

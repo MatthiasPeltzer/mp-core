@@ -328,6 +328,11 @@ Layers from low to high specificity:
 - Light theme: `Build/Assets/Scss/Base/Bootstrap/_custom-variables.scss`
 - Dark theme: `Build/Assets/Scss/Base/Bootstrap/_custom-variables-dark.scss`
 
+The site's [Bootstrap root tokens](../Build/Assets/Scss/bootstrap.scss) set
+`--focus-ring-width` to `2px`. Use that token for hover and focus outlines,
+leaving color, offset, and the outline target to the component. For example,
+stretched teaser links draw the outline on the card, not the link text.
+
 ---
 
 ## Asset Handling

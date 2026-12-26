@@ -71,7 +71,7 @@
   &:has(.teaser-link :is(:hover, :focus, :focus-visible, :active)) {
     border-radius: var(--radius-5);
     box-shadow: rgb(9 30 66 / 25%) 0 4px 8px -2px, rgb(9 30 66 / 8%) 0 0 0 1px;
-    outline: 1px solid var(--fg-body);
+    outline: var(--focus-ring-width) solid var(--fg-body);
     outline-offset: 2px;
 
     h1,
@@ -84,10 +84,6 @@
         background-size: 100% 100% !important;
       }
     }
-  }
-
-  &:has(.teaser-link:focus-visible, .teaser-link :focus-visible) {
-    outline-width: 2px;
   }
 
   &-content {

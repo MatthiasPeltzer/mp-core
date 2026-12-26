@@ -92,14 +92,10 @@
 
       .teaser-content {
         box-shadow: rgb(9 30 66 / 25%) 0 4px 8px -2px, rgb(9 30 66 / 8%) 0 0 0 1px;
-        outline: 1px solid var(--fg-body);
+        outline: var(--focus-ring-width) solid var(--fg-body);
         outline-offset: 2px;
         position: relative;
       }
-    }
-
-    &:has(.teaser-link:focus-visible, .teaser-link :focus-visible) .teaser-content {
-      outline-width: 2px;
     }
 
     .teaser {

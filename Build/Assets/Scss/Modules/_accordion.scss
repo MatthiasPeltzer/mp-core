@@ -12,6 +12,11 @@
     line-height: 1.4;
     padding: 16px 20px;
 
+    &:is(:hover, :focus) {
+      outline: var(--focus-ring-width) solid var(--fg-body);
+      outline-offset: -1px;
+    }
+
     :is(h2, h3, h4, h5, h6) {
       margin-bottom: 0;
       font: inherit;

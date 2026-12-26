@@ -112,12 +112,8 @@
     // filter:none on controls (_carousel.scss) keeps the white ring visible in dark mode.
     .btn-icon {
       &:is(:hover, :focus, :focus-visible, :active) {
-        outline: 1px solid var(--white) !important;
+        outline: var(--focus-ring-width) solid var(--white) !important;
         outline-offset: 2px;
-      }
-
-      &:focus-visible {
-        outline-width: 2px !important;
       }
     }
   }

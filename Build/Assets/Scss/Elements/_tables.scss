@@ -11,7 +11,7 @@ figure {
 
 // Focusable while it scrolls (Build/Assets/Scripts/code/tables.js)
 .table-responsive:focus-visible {
-  outline: 2px solid var(--fg-body);
+  outline: var(--focus-ring-width) solid var(--fg-body);
   outline-offset: 2px;
 }
 

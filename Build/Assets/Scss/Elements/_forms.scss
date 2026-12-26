@@ -31,16 +31,18 @@ legend.form-fieldset-legend {
 
 .check,
 .radio,
-.switch input,
 .form-control {
-  &:focus {
-    outline: 1px solid var(--fg-body);
+  &:is(:hover, :focus):not(:disabled) {
+    outline: var(--focus-ring-width) solid var(--fg-body);
     outline-offset: 3px;
   }
+}
 
-  &:focus-visible {
-    outline-width: 2px;
-  }
+// Paint the switch's ring on the track, not the transparent input over it.
+.switch:has(input:enabled:hover),
+.switch:focus-within {
+  outline: var(--focus-ring-width) solid var(--fg-body);
+  outline-offset: 3px;
 }
 
 // WCAG 1.4.11: --danger-border is too faint to mark a field, --red-500 reaches 3:1 in both themes
