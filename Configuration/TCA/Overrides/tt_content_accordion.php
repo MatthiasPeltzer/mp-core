@@ -37,7 +37,7 @@ defined('TYPO3') or die('Access denied.');
     --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
         --palette--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:palette.general;general,header_kicker,header,
         --palette--;;header_config,subheader,
-    --div--;LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:accordion.title,container_accordion_type,container_headline,container_accordion_toggle_all,container_accordion_toggle,container_accordion_open,container_accordion_faq_schema,grid_container,
+    --div--;LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:accordion.title,container_headline,container_accordion_toggle_all,container_accordion_toggle,container_accordion_open,container_accordion_faq_schema,grid_container,
     --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance,
         --palette--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:palette.frames;frames,
         --palette--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:palette.appearanceLinks;appearanceLinks,
@@ -53,30 +53,6 @@ defined('TYPO3') or die('Access denied.');
     ;
 
     $accordionOpen = [
-        'container_accordion_type' => [
-            'config' => [
-                'items' =>
-                    [
-                        0 =>
-                            [
-                                'label' => 'LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:accordion.type.bootstrap',
-                                'value' => '1',
-                            ],
-                        1 =>
-                            [
-                                'label' => 'LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:accordion.type.native',
-                                'value' => '2',
-                            ],
-                    ],
-                'renderType' => 'selectSingle',
-                'type' => 'select',
-            ],
-            'exclude' => false,
-            'onChange' => 'reload',
-            'l10n_mode' => 'exclude',
-            'l10n_display' => 'defaultAsReadonly',
-            'label' => 'LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:accordion.type.label',
-        ],
         'container_headline' => [
             'config' => [
                 'items' =>
@@ -115,7 +91,6 @@ defined('TYPO3') or die('Access denied.');
                 'renderType' => 'selectSingle',
                 'type' => 'select',
             ],
-            'displayCond' => 'FIELD:container_accordion_type:=:1',
             'exclude' => 1,
             'l10n_mode' => 'exclude',
             'l10n_display' => 'defaultAsReadonly',

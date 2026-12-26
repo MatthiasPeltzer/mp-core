@@ -64,18 +64,6 @@
         <source>Accordion</source>
         <target>Akkordeon</target>
       </trans-unit>
-      <trans-unit id="accordion.type.bootstrap" resname="accordion.type.bootstrap" approved="yes">
-        <source>Bootstrap Accordion</source>
-        <target>Bootstrap-Akkordeon</target>
-      </trans-unit>
-      <trans-unit id="accordion.type.label" resname="accordion.type.label" approved="yes">
-        <source>Type</source>
-        <target>Typ</target>
-      </trans-unit>
-      <trans-unit id="accordion.type.native" resname="accordion.type.native" approved="yes">
-        <source>Native Detail Accordion</source>
-        <target>Natives Detail-Akkordeon</target>
-      </trans-unit>
       <trans-unit id="banner.description" resname="banner.description" approved="yes">
         <source>Adds a banner element with optional image, link and background color</source>
         <target>Fügt ein Banner Element mit optionalem Bild, Link und Hintergrundfarbe hinzu</target>

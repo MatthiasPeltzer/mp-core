@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade the frontend from Bootstrap 5.3 to Bootstrap `6.0.0-alpha.2` and switch menu positioning from Popper to Floating UI. Rebuild the shipped CSS and JavaScript bundles.
 - Upgrade Dart Sass to `1.109.0`, replace legacy `@import` with `@use` and `@forward`, and remove `silenceDeprecations`. Preserve Bootstrap's cascade layers in PostCSS so the site styles and Bootstrap utilities apply in the intended order.
 - Render content overlays and image lightboxes as native Dialogs, and desktop flyouts and the mobile menus of navigation types 1, 2, and 3 as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
+- Use the Bootstrap 6 accordion for all accordion records and remove the variant selector from the TYPO3 editor. Existing records keep their panels and opening settings.
 - Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
 - Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
 - Show a 2 px instead of a 1 px outline on links, buttons, teasers, and form fields with keyboard focus, so it stands out from the hover outline.
@@ -30,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restore the styling of dropdowns, checkboxes, and radio buttons in TYPO3 forms by giving them Bootstrap 6 classes.
 - Restore the desktop mega-menu's full-width layout and align submenu buttons at the right edge of each row. Restore mobile drawer spacing, and keep the header theme switch thumb visible in light and dark mode.
 - Restore spacing and alignment for breadcrumbs, section navigation, tabs, accordions, text with media, and gallery sliders.
+- Use the site's configured heading font for accordion panel headings.
 - Restore the gallery lightbox's 40 × 40 px navigation and close buttons, keep the close icon white in both themes, and center the current/total image counter in the footer. The counter updates as visitors move between images.
 - Restore 32 × 32 px image overlay buttons and the description icon. Download and copyright menus open beside their buttons when there is room.
 - Restore the dropdown arrows on the Solr search filters and sort button in light, dark, and forced-colors modes.

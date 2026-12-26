@@ -48,15 +48,6 @@
       <trans-unit id="accordion.title" resname="accordion.title">
         <source>Accordion</source>
       </trans-unit>
-      <trans-unit id="accordion.type.bootstrap" resname="accordion.type.bootstrap">
-        <source>Bootstrap Accordion</source>
-      </trans-unit>
-      <trans-unit id="accordion.type.label" resname="accordion.type.label">
-        <source>Type</source>
-      </trans-unit>
-      <trans-unit id="accordion.type.native" resname="accordion.type.native">
-        <source>Native Detail Accordion</source>
-      </trans-unit>
       <trans-unit id="banner.description" resname="banner.description">
         <source>Adds a banner element with optional image, link and background color</source>
       </trans-unit>

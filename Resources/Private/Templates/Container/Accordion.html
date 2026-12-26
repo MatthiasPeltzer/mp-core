@@ -3,22 +3,6 @@
 <f:layout name="Container"/>
 
 <f:section name="Main">
-    <f:if condition="{data.container_accordion_type} == 1">
-        <f:then>
-            <f:render arguments="{_all}" section="AccordionBootstrap"/>
-        </f:then>
-        <f:else>
-            <f:render arguments="{_all}" section="AccordionDetails"/>
-        </f:else>
-    </f:if>
-    <f:if condition="{data.container_accordion_faq_schema} && {children_101}">
-        <script type="application/ld+json" nonce="{f:security.nonce()}">
-            <f:format.raw><mpc:schema.faqPageJsonLd items="{children_101}" /></f:format.raw>
-        </script>
-    </f:if>
-</f:section>
-
-<f:section name="AccordionBootstrap">
     <div class="accordion-wrapper">
         <div class="accordion" id="accordion-{data.uid}">
             <f:for each="{children_101}" as="record" iteration="iterator">
@@ -48,21 +32,11 @@
             </f:for>
         </div>
     </div>
-</f:section>
-
-<f:section name="AccordionDetails">
-    <section class="details" id="details-{data.uid}" aria-label="{data.header}">
-        <ul class="list-unstyled">
-            <f:for as="record" each="{children_101}" iteration="iterator">
-                <li>
-                    <details class="details-item"{f:if(condition:'{data.container_accordion_toggle} == 1 && {iterator.cycle} == {data.container_accordion_open}', then: ' open')}{f:if(condition:'{data.container_accordion_toggle_all} == 0', then:' name="details-item-{data.uid}"')}>
-                        <summary data-mpc-target="#accordion-{record.uid}">{record.header}</summary>
-                        <f:format.raw>{record.renderedContent}</f:format.raw>
-                    </details>
-                </li>
-            </f:for>
-        </ul>
-    </section>
+    <f:if condition="{data.container_accordion_faq_schema} && {children_101}">
+        <script type="application/ld+json" nonce="{f:security.nonce()}">
+            <f:format.raw><mpc:schema.faqPageJsonLd items="{children_101}" /></f:format.raw>
+        </script>
+    </f:if>
 </f:section>
 
 </html>

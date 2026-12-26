@@ -244,13 +244,15 @@ Shared wrapper field `grid_container` and palette `grid_container_pallet` are de
 
 **TCA:** `tt_content_accordion.php`
 
+Existing and new records use the Bootstrap 6 accordion, which is built on native
+`<details>` and `<summary>`. Editors do not select a rendering variant.
+
 | Field | Type | Description |
 |-------|------|-------------|
-| `container_accordion_type` | select | `1` Bootstrap-styled, `2` plain details; both render native `<details>` and `<summary>` |
-| `container_headline` | input | Section title |
-| `container_accordion_toggle` | check | Collapse toggle UI |
-| `container_accordion_toggle_all` | check | Expand/collapse all |
-| `container_accordion_open` | check | First panel open |
+| `container_headline` | select | Panel heading level; headings use the site's heading font |
+| `container_accordion_toggle` | check | Open a panel on page load |
+| `container_accordion_toggle_all` | check | Allow multiple panels to stay open |
+| `container_accordion_open` | number | Position of the panel to open on page load |
 | `grid_container` | check | Width container |
 
 **Allowed child CTypes:** same as tabs — `header`, `text`, `textpic`, `ce_accordion`, `ce_tabs`,
