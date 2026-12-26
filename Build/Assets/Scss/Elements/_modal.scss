@@ -115,6 +115,10 @@
         outline: 1px solid var(--white) !important;
         outline-offset: 2px;
       }
+
+      &:focus-visible {
+        outline-width: 2px !important;
+      }
     }
   }
 

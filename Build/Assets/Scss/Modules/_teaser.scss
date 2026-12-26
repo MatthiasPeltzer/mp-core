@@ -86,6 +86,10 @@
     }
   }
 
+  &:has(.teaser-link:focus-visible, .teaser-link :focus-visible) {
+    outline-width: 2px;
+  }
+
   &-content {
     max-width: 800px;
     padding: 8px 16px 16px;

@@ -77,7 +77,19 @@
 );
 @use "~bootstrap/scss/content";
 @use "~bootstrap/scss/layout";
-@use "~bootstrap/scss/forms";
+// WCAG 1.4.11: the border is all that marks an empty field, so it needs 3:1.
+// --gray-500 reaches that in both themes; --border-color does not.
+@use "~bootstrap/scss/forms" with (
+  $form-control-tokens: (
+    --control-border-color: var(--gray-500),
+  ),
+  $check-tokens: (
+    --check-border-color: var(--gray-500),
+  ),
+  $radio-tokens: (
+    --radio-border-color: var(--gray-500),
+  ),
+);
 @use "~bootstrap/scss/buttons";
 @use "~bootstrap/scss/accordion";
 @use "~bootstrap/scss/alert";

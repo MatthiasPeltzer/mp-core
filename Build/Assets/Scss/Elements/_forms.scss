@@ -37,6 +37,17 @@ legend.form-fieldset-legend {
     outline: 1px solid var(--fg-body);
     outline-offset: 3px;
   }
+
+  &:focus-visible {
+    outline-width: 2px;
+  }
+}
+
+// WCAG 1.4.11: --danger-border is too faint to mark a field, --red-500 reaches 3:1 in both themes
+.is-invalid {
+  --check-border-color: var(--red-500);
+  --control-border-color: var(--red-500);
+  --radio-border-color: var(--red-500);
 }
 
 .radiogroup {

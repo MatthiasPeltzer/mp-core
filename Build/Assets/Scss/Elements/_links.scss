@@ -17,4 +17,9 @@ a:not(.btn-icon, .teaser-link) {
       outline-offset: 2px;
     }
   }
+
+  // Keyboard focus is stronger than hover (WCAG 2.4.13)
+  &:focus-visible {
+    outline-width: 2px !important;
+  }
 }

@@ -98,6 +98,10 @@
       }
     }
 
+    &:has(.teaser-link:focus-visible, .teaser-link :focus-visible) .teaser-content {
+      outline-width: 2px;
+    }
+
     .teaser {
       height: auto !important;
     }
