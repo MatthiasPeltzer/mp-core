@@ -138,7 +138,7 @@ Source: `Configuration/Sets/mp-core/`
 | `meta.appleMobileWebAppCapable` | string | `no` | — |
 | `meta.compatible` | string | `IE=edge` | — |
 | `meta.google` | string | `notranslate` | — |
-| `meta.googleSiteVerification` | string | (empty) | `zPXbpegj_B5wbUDB7aXteJbnbT0IPiTDgsP53on-gRA` |
+| `meta.googleSiteVerification` | string | (empty) | `YOUR_GOOGLE_SITE_VERIFICATION_TOKEN` |
 
 #### Templates & paths
 
