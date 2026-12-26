@@ -18,7 +18,7 @@
         <f:if condition="{data.gallery_layout} == 'gallery-single'">
             <section aria-label="{data.header}" aria-roledescription="{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery')}" class="gallery-image {data.gallery_layout} row list-unstyled" id="gallery-single-{data.uid}">
                 <div class="col-12 pb-5 pt-5">
-                    <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
+                    <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" data-mpc-slide-to="0" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
                         <f:render arguments="{_all}" section="GallerySingle"/>
                         <f:if condition="{files -> f:count()} > 1">
                             <p class="count">{files -> f:count()} {f:translate(key:'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.images')}</p>
@@ -32,7 +32,7 @@
             <ul class="gallery-image {data.gallery_layout} row list-unstyled" id="gallery-tiles-{data.uid}">
                 <f:for as="file" each="{files}" iteration="i">
                     <li class="col-6 md:col-4 lg:col-3 pb-5 pt-5" data-count="{i.index}" aria-label="{i.cycle} {f:translate(key: 'tt_content.gallery_of', extensionName: 'mp_core')} {i.total}">
-                        <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
+                        <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" data-mpc-slide-to="{i.index}" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
                             <f:render arguments="{_all}" section="GalleryTiles"/>
                         </a>
                     </li>
@@ -77,7 +77,7 @@
             >
                 <f:for as="file" each="{files}" iteration="i">
                     <div class="gallery-slide-content" data-count="{i.index}">
-                        <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
+                        <a class="popup" data-bs-target="#galleryModal-{data.uid}" data-bs-toggle="dialog" data-mpc-slide-to="{i.index}" href="#galleryModal-{data.uid}" title="{f:translate(key:'tt_content.gallery_enlarge_picture', extensionName: 'mp_core')}">
                             <f:render arguments="{_all}" section="GallerySlide"/>
                         </a>
                     </div>
@@ -144,7 +144,7 @@
             <dialog aria-labelledby="modalLabel-{data.uid}" class="dialog dialog-fullscreen" data-bs-backdrop="static" id="galleryModal-{data.uid}">
                 <f:render partial="Dialog/Header" arguments="{title: data.header, labelId: 'modalLabel-{data.uid}', closeLabel: galleryCloseLabel, headingLevel: 3}"/>
                         <div class="dialog-body">
-                            <div class="carousel carousel-fade" data-bs-interval="false" data-bs-pause="true" id="galleryCarousel-{data.uid}">
+                            <div class="carousel carousel-fade" id="galleryCarousel-{data.uid}">
                                 <ul class="carousel-inner list-unstyled">
                                     <f:for as="file" each="{files}" iteration="iterator">
                                         <f:if condition="{iterator.index} == 0">
@@ -198,26 +198,26 @@
 
 <f:section name="GallerySingle">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="0" data-bs-target="#galleryCarousel-0" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
     </picture>
 </f:section>
 
 <f:section name="GalleryTiles">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '153c', maxHeight: 153, maxWidth: 272, width: '272c')}">
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '153c', maxHeight: 153, maxWidth: 272, width: '272c')}">
     </picture>
 </f:section>
 
 <f:section name="GallerySlide">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
         <f:if condition="{data.gallery_columns} == '1'">
-            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '731c', maxHeight: 731, maxWidth: 1300, width: '1300c')}">
         </f:if>
         <f:if condition="{data.gallery_columns} == '2'">
-            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '366c', maxHeight: 366, maxWidth: 650, width: '650c')}">
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '366c', maxHeight: 366, maxWidth: 650, width: '650c')}">
         </f:if>
         <f:if condition="{data.gallery_columns} == '3' || {data.gallery_columns} == '4'">
-            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '310c', maxHeight: 310, maxWidth: 551, width: '551c')}">
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, cropVariant: 'default', fileExtension: 'webp', height: '310c', maxHeight: 310, maxWidth: 551, width: '551c')}">
         </f:if>
     </picture>
 </f:section>
@@ -225,7 +225,7 @@
 <f:section name="GalleryThumb">
     <figure class="figure">
         <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-            <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '675c', maxHeight: '675c', maxWidth: '1200c', width: '1200c')}">
+            <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '675c', maxHeight: '675c', maxWidth: '1200c', width: '1200c')}">
         </picture>
         <f:if condition="{file.properties.caption}">
             <figcaption class="figure-caption">
@@ -268,7 +268,7 @@
 
 <f:section name="GalleryThumbnail">
     <picture data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-        <img alt="{file.alternative}" class="figure-img img-fluid rounded" data-bs-slide-to="{i.index}" data-bs-target="#galleryCarousel-{data.uid}" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '225c', maxHeight: '225c', maxWidth: '400c', width: '400c')}">
+        <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(src: file.properties.uid, treatIdAsReference: 1, cropVariant: 'default', fileExtension: 'webp', height: '225c', maxHeight: '225c', maxWidth: '400c', width: '400c')}">
     </picture>
 </f:section>
 

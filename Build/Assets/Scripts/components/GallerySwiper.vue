@@ -340,6 +340,7 @@ watch(
 );
 
 onMounted(() => {
+  mountElement?.addEventListener('mpc:gallery:restore-slide', restoreLightboxSlide);
   nextTick(() => {
     setupThumbsRoving();
     notifyDynamicContentReady(mountElement);
@@ -347,6 +348,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  mountElement?.removeEventListener('mpc:gallery:restore-slide', restoreLightboxSlide);
   thumbsRovingController?.destroy();
   thumbsRovingController = null;
 });
@@ -433,16 +435,31 @@ const onMainSwiper = (swiper) => {
   notifyDynamicContentReady(mountElement);
 };
 
-function goToGallerySlide(index) {
+function goToGallerySlide(index, speed) {
   const swiper = mainSwiperRef.value;
   if (!swiper) {
     return;
   }
   if (swiper.params.loop) {
-    swiper.slideToLoop(index);
+    swiper.slideToLoop(index, speed);
   } else {
-    swiper.slideTo(index);
+    swiper.slideTo(index, speed);
   }
+}
+
+function restoreLightboxSlide({ detail: index }) {
+  if (!Number.isInteger(index) || index < 0 || index >= slides.value.length) return;
+
+  const link = mountElement.querySelector(`.swiper-slide a[data-mpc-slide-to="${index}"]`);
+  if (!link || !mainSwiperRef.value) return;
+
+  goToGallerySlide(index, 0);
+  // Swiper schedules loop jumps for the next frame. Focus after it clears inert.
+  requestAnimationFrame(() => {
+    if (link.isConnected && !link.closest('[inert]')) {
+      link.focus({ preventScroll: true });
+    }
+  });
 }
 
 function thumbAriaLabel(slide, index) {

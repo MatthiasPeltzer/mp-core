@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restore spacing and alignment for breadcrumbs, section navigation, tabs, accordions, text with media, and gallery sliders.
 - Use the site's configured heading font for accordion panel headings.
 - Restore the gallery lightbox's 40 × 40 px navigation and close buttons, keep the close icon white in both themes, and center the current/total image counter in the footer. The counter updates as visitors move between images.
+- Open the selected image in the gallery lightbox by mouse or keyboard, without a Bootstrap carousel error.
+- When closing a gallery slider lightbox, move the slider to the last image viewed and focus its open-image link.
 - Restore 32 × 32 px image overlay buttons and the description icon. Download and copyright menus open beside their buttons when there is room.
 - Restore the dropdown arrows on the Solr search filters and sort button in light, dark, and forced-colors modes.
 - Restore the light gray active search filter chips with black text and dark borders in both themes, including their hover and keyboard-focus colors.
