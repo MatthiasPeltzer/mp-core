@@ -164,3 +164,11 @@ page {
     apple-mobile-web-app-title.data = site:websiteTitle
   }
 }
+
+# Search result pages are endless term and filter combinations: keep them out of
+# search indexes, but let crawlers follow the result links.
+[(page["uid"] ?? 0) > 0 && (page["uid"] ?? 0) == site("settings").get("PIDs.pidSearch")]
+  page.meta.robots >
+  page.meta.robots = noindex,follow
+  page.meta.robots.replace = 1
+[END]

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Keep the site search out of search indexes. `robots.txt` disallows the search page from the `PIDs.pidSearch` setting in every site language, the search page gets `noindex,follow`, and its filter, sorting and spelling-suggestion links get `rel="nofollow"`.
 - Add a keyboard-accessible copy icon beside the first line of each frontend code panel. The localized feedback clears after five seconds or when another copy starts.
 
 - Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
