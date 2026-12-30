@@ -404,6 +404,14 @@ endpoint; MP Core does not provision or index Solr.
 - The header search is shown in a desktop menu or inline in the mobile drawer.
   With autosuggest off, the search form still submits normally.
 
+### Search engines
+
+With `PIDs.pidSearch` set, MP Core keeps the search page out of search indexes:
+
+- `robots.txt` disallows the search page and its result URLs in every site language.
+- The search page gets `noindex,follow` as its robots meta tag.
+- Filter, sorting, and spelling-suggestion links get `rel="nofollow"`.
+
 Frontend module: `Build/Assets/Scripts/code/searchAutosuggest.js` (bundled in `screen.js`).
 
 ---
