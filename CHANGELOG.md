@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
 - Keep the first column visible while a wide content table scrolls sideways, if it contains row titles and takes up at most 40% of the width.
 - Name horizontally scrolling content tables after their caption for screen readers, and remove their extra tab stop when the table fits.
+- Let editors set a caption for each use of an image, including in galleries. Without one, the caption from the file metadata is used.
 - Run `npm run audit:bs6` before the production build to catch selected Bootstrap 5 classes, JavaScript hooks, and Sass `@import` statements in frontend sources.
 
 ### Changed
@@ -32,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Show the caption from the file metadata below images, in the image lightbox, and in galleries. Use the body text color so captions keep enough contrast.
+- Show the caption and copyright directly below the image in the lightbox, and move the long description into a collapsible section. Make the lightbox scroll when its content is taller than the screen.
+- Open the matching long description when a content element or thumbnail gallery contains several images. Make the gallery lightbox scroll when an image is taller than the screen.
 - Vertically center icons beside the labels of button-styled links in rich text.
 - Omit site-specific Google verification values when generating site settings documentation.
 - Restore the styling of dropdowns, checkboxes, and radio buttons in TYPO3 forms by giving them Bootstrap 6 classes.
@@ -66,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Upgrade
 
+- Update the database schema and run the upgrade wizard `mpCoreEmptyFileReferenceCaption`, so images without their own caption show the one from the file metadata.
 - If your site overrides MP Core's templates or styles, review Bootstrap 5 hooks, responsive classes, custom CSS tokens, and saved button styles before deploying. See the [Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
 
 ## [1.4.5] - 2026-12-19
