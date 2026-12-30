@@ -1,36 +1,39 @@
 <html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
 
-<dialog class="dialog dialog-fullscreen" data-bs-backdrop="static" id="Modal-{file.uid}" aria-labelledby="modalLabel-{file.uid}">
+<dialog aria-labelledby="modalLabel-{file.uid}" class="dialog dialog-fullscreen dialog-scrollable" data-bs-backdrop="static" id="Modal-{file.uid}">
     <f:variable name="closeLabel">{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_close')}</f:variable>
-    <f:render partial="Dialog/Header" arguments="{title: file.alternative, labelId: 'modalLabel-{file.uid}', closeLabel: closeLabel, headingLevel: 3}"/>
+    <f:render arguments="{title: file.alternative, labelId: 'modalLabel-{file.uid}', closeLabel: closeLabel, headingLevel: 3}" partial="Dialog/Header"/>
     <div class="dialog-body">
         <div class="container">
-            <div class="row g-0">
+            <div class="d-flex justify-content-center">
                 <figure class="image figure">
                     <picture>
                         <img alt="{file.alternative}" class="figure-img img-fluid rounded" decoding="async" loading="lazy" src="{f:uri.image(image: file, crop: 'false', fileExtension: 'webp', maxWidth: 1920)}">
                     </picture>
-                    <f:if condition="{file.description} || {file.properties.caption} || {file.properties.copyright}">
-                        <figcaption class="image-caption">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-12">
-                                        <f:if condition="{file.description}">
-                                            <span class="description">{file.description} </span>
-                                        </f:if>
-                                        <f:if condition="{file.properties.caption}">
-                                            <span class="caption">{file.properties.caption} </span>
-                                        </f:if>
-                                        <f:if condition="{file.properties.copyright}">
-                                            <span class="copyright">© {file.properties.copyright}</span>
-                                        </f:if>
-                                    </div>
-                                </div>
-                            </div>
+                    <f:if condition="{file.properties.caption} || {file.properties.copyright}">
+                        <figcaption class="figure-caption fg-body text-center">
+                            <f:if condition="{file.properties.caption}">
+                                <span class="caption">{file.properties.caption}</span>
+                            </f:if>
+                            <f:if condition="{file.properties.copyright}">
+                                <p class="copyright mt-2 mb-0">© {file.properties.copyright}</p>
+                            </f:if>
                         </figcaption>
                     </f:if>
                 </figure>
             </div>
+            <f:if condition="{file.description}">
+                <div class="row justify-content-center">
+                    <div class="col-12 lg:col-8">
+                        <details class="mt-3">
+                            <summary>{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_picture_description')}</summary>
+                            <div class="px-6 pb-3">
+                                <f:format.html>{file.description}</f:format.html>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </f:if>
         </div>
     </div>
 </dialog>

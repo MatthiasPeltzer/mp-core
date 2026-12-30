@@ -5,7 +5,7 @@
             <f:link.typolink parameter="{file.link}" title="{file.title}">
                 <f:if condition="{file.extension} == 'svg'">
                     <f:then>
-                        <f:render partial="Media/Rendering/ImageSVG" arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}"/>
+                        <f:render arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}" partial="Media/Rendering/ImageSVG"/>
                     </f:then>
                     <f:else>
                         <f:render arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}" partial="Media/Rendering/Image"/>
@@ -16,7 +16,7 @@
         <f:else>
             <f:if condition="{file.extension} == 'svg'">
                 <f:then>
-                    <f:render partial="Media/Rendering/ImageSVG" arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}"/>
+                    <f:render arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}" partial="Media/Rendering/ImageSVG"/>
                 </f:then>
                 <f:else>
                     <f:render arguments="{file: file, dimensions: dimensions, settings: settings, data: data, i: i.index, metaDataProperties: metaDataProperties}" partial="Media/Rendering/Image"/>
@@ -25,8 +25,8 @@
         </f:else>
     </f:if>
     <f:if condition="{file.properties.caption}">
-        <figcaption class="figure-caption">
-            <span class="caption">{file.properties.caption} </span>
+        <figcaption class="figure-caption fg-body">
+            <span class="caption">{file.properties.caption}</span>
         </figcaption>
     </f:if>
 </figure>
@@ -44,7 +44,7 @@
         </f:if>
         <f:if condition="{file.description}">
             <li>
-                <button class="btn btn-image btn-image-info rounded" data-bs-target="#modal-description-{data.uid}" data-bs-toggle="dialog" title="{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_picture_longdescription')}" type="button">
+                <button class="btn btn-image btn-image-info rounded" data-bs-target="#modal-description-{file.uid}" data-bs-toggle="dialog" title="{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_picture_longdescription')}" type="button">
                     <span class="visually-hidden">{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_picture_longdescription')}</span>
                 </button>
             </li>
@@ -78,8 +78,8 @@
     <f:if condition="{file.description}">
         <f:variable name="descriptionCloseLabel">{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_close')}</f:variable>
         <f:variable name="descriptionTitle">{f:translate(key: 'LLL:EXT:mp_core/Resources/Private/Language/locallang.xlf:tt_content.gallery_picture_description')}</f:variable>
-        <dialog class="dialog dialog-md dialog-scrollable text-start" data-bs-backdrop="static" id="modal-description-{data.uid}" aria-labelledby="modalLabel-description-{data.uid}">
-            <f:render partial="Dialog/Header" arguments="{title: descriptionTitle, labelId: 'modalLabel-description-{data.uid}', closeLabel: descriptionCloseLabel, headingLevel: 2}"/>
+        <dialog aria-labelledby="modalLabel-description-{file.uid}" class="dialog dialog-xl dialog-scrollable text-start" data-bs-backdrop="static" id="modal-description-{file.uid}">
+            <f:render arguments="{title: descriptionTitle, labelId: 'modalLabel-description-{file.uid}', closeLabel: descriptionCloseLabel, headingLevel: 2}" partial="Dialog/Header"/>
             <div class="dialog-body">
                 <f:format.html>{file.description}</f:format.html>
             </div>

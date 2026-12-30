@@ -648,6 +648,11 @@ Palette: `link_config`
 | `sys_file_reference` | `outline` | Display with border |
 | `sys_file_reference` | `allow_download` | Show download button |
 
+An image caption can be set for each use of a file. Without one, the caption
+from the file metadata is shown. When updating an existing site, first run the
+database schema update, then the upgrade wizard
+`mpCoreEmptyFileReferenceCaption`.
+
 ---
 
 ## Common Customization Patterns

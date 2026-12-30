@@ -1179,6 +1179,9 @@
       <trans-unit id="sys_file_reference.allow_download" resname="sys_file_reference.allow_download">
         <source>Allow download</source>
       </trans-unit>
+      <trans-unit id="sys_file_reference.caption" resname="sys_file_reference.caption">
+        <source>Caption</source>
+      </trans-unit>
       <trans-unit id="sys_file_reference.outline" resname="sys_file_reference.outline">
         <source>Show Outline</source>
       </trans-unit>

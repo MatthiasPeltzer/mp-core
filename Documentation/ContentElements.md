@@ -82,7 +82,9 @@ Used by banner, singleteaser, stage, menu_subpages, containers.
 - In the single-image and tile layouts, select an image to open the fullscreen
   lightbox. Its 40 × 40 px previous and next buttons flank a centered
   current/total counter that updates on each image change. The close button
-  uses a white cross in both light and dark mode.
+  uses a white cross in both light and dark mode. Caption and copyright appear
+  directly below the image; the lightbox scrolls when an image or its text is
+  taller than the screen.
 - The 32 × 32 px buttons over images are separate from the lightbox controls.
   Where the layout offers them, available actions depend on the image's
   metadata: a long description opens a dialog, while download and copyright
@@ -121,7 +123,7 @@ When **Autoplay** is enabled on slider or thumbs layouts, a pause/resume control
 | Field | Notes |
 |-------|-------|
 | `header_kicker`, `header`, `subheader`, `bodytext` | RTE on `bodytext` |
-| `image` | Multi-image; FAL `description`/`link`/`title`/`caption` passthrough |
+| `image` | Multi-image; FAL `description`/`link`/`title` passthrough. `caption` can be set per image and defaults to the file metadata |
 
 ---
 

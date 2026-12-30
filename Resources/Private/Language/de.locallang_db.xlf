@@ -1574,6 +1574,10 @@
         <source>Allow download</source>
         <target>Download erlauben</target>
       </trans-unit>
+      <trans-unit id="sys_file_reference.caption" resname="sys_file_reference.caption" approved="yes">
+        <source>Caption</source>
+        <target>Bildunterschrift</target>
+      </trans-unit>
       <trans-unit id="sys_file_reference.outline" resname="sys_file_reference.outline" approved="yes">
         <source>Show Outline</source>
         <target>Outline anzeigen</target>
