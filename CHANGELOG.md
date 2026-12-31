@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use stronger borders for form fields, checkboxes, and radio buttons, including fields with errors, so they reach a contrast of at least 3:1 in light and dark mode.
 - Use a stronger text color for table captions, so they keep enough contrast on the dark page background.
 - Update `stylelint-scss` to 7.6.1 and raise the gzip and Brotli budgets for the screen and secondary navigation stylesheets, along with the total Brotli budget.
+- Update Swiper to 14.6.0 and rebuild the slider and gallery bundles.
 
 ### Fixed
 
