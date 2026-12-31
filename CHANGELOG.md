@@ -5,21 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0-alpha.1] - 2026-12-31
+
+First test version based on Bootstrap 6. To stay on Bootstrap 5.3, require
+`mpc/mp-core:^1.4`.
 
 ### Added
 
 - Keep the site search out of search indexes. `robots.txt` disallows the search page from the `PIDs.pidSearch` setting in every site language, the search page gets `noindex,follow`, and its filter, sorting and spelling-suggestion links get `rel="nofollow"`.
 - Add a keyboard-accessible copy icon beside the first line of each frontend code panel. The localized feedback clears after five seconds or when another copy starts.
-
 - Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
 - Keep the first column visible while a wide content table scrolls sideways, if it contains row titles and takes up at most 40% of the width.
 - Name horizontally scrolling content tables after their caption for screen readers, and remove their extra tab stop when the table fits.
 - Let editors set a caption for each use of an image, including in galleries. Without one, the caption from the file metadata is used.
+- Convert saved Bootstrap 5 button styles with the upgrade wizard `mpCoreButtonStyle`. It updates the link layout of content elements and buttons in rich text and HTML elements, for example from `btn btn-primary` to `btn btn-solid theme-primary`.
 - Run `npm run audit:bs6` before the production build to catch selected Bootstrap 5 classes, JavaScript hooks, and Sass `@import` statements in frontend sources.
 
 ### Changed
 
+- Limit version 1.x (Bootstrap 5.3) to security fixes until 6 months after the stable 2.0.0 release. Serious bugs in 1.x are still fixed until 2.0.0 is released.
 - Upgrade the frontend from Bootstrap 5.3 to Bootstrap `6.0.0-alpha.2` and switch menu positioning from Popper to Floating UI. Rebuild the shipped CSS and JavaScript bundles.
 - Upgrade Dart Sass to `1.109.0`, replace legacy `@import` with `@use` and `@forward`, and remove `silenceDeprecations`. Preserve Bootstrap's cascade layers in PostCSS so the site styles and Bootstrap utilities apply in the intended order.
 - Render content overlays and image lightboxes as native Dialogs, and desktop flyouts and the mobile menus of navigation types 1, 2, and 3 as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
@@ -72,7 +76,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Upgrade
 
 - Update the database schema and run the upgrade wizard `mpCoreEmptyFileReferenceCaption`, so images without their own caption show the one from the file metadata.
-- If your site overrides MP Core's templates or styles, review Bootstrap 5 hooks, responsive classes, custom CSS tokens, and saved button styles before deploying. See the [Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
+- Back up the database and run the upgrade wizard `mpCoreButtonStyle` to convert saved button styles.
+- If you use mpc-rss, update it to version 2.0 as well. Composer no longer installs MP Core 2.0 together with mpc-rss 1.x.
+- If your site overrides MP Core's templates or styles, review Bootstrap 5 hooks, responsive classes, and custom CSS tokens before deploying. See the [Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
 
 ## [1.4.5] - 2026-12-19
 

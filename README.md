@@ -37,10 +37,12 @@ vendor/bin/typo3 extension:setup --extension=mp_core
 Add the `mpc/mp-core` Site Set to the intended site. See
 [Configuration](Documentation/Configuration.md#enabling-sets) for an example.
 
-This documentation describes the Bootstrap 6 branch. Confirm that your chosen
-package version includes the migration before following the Bootstrap 6 upgrade
-notes; older releases use Bootstrap 5. Built assets are shipped with the
-package. To change the frontend from a source checkout, follow the
+This documentation describes version 2.x with Bootstrap 6. Without a version,
+Composer installs the latest stable release. To test 2.0, require
+`mpc/mp-core:^2.0@alpha` instead, together with `mpc/mpc-rss:^2.0@alpha` if you
+use mpc-rss. When updating from 1.x, follow the
+[Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
+Built assets are shipped with the package. To change the frontend from a source checkout, follow the
 [build instructions](Documentation/Frontend.md#quick-start).
 
 ## Documentation

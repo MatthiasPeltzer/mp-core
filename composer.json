@@ -5,7 +5,7 @@
     "GPL-2.0-or-later"
   ],
   "type": "typo3-cms-extension",
-  "version": "1.4.5",
+  "version": "2.0.0-alpha.1",
   "authors": [
     {
       "name": "Matthias Peltzer",
@@ -78,7 +78,10 @@
     "georgringer/news": "^13.0 || ^14.0",
     "georgringer/numbered-pagination": "^2.2",
     "mpc/mpc-vidply": "^1.3",
-    "mpc/mpc-rss": "^1.3"
+    "mpc/mpc-rss": "^2.0"
+  },
+  "conflict": {
+    "mpc/mpc-rss": "<2.0"
   },
   "scripts": {
     "test:unit": "phpunit --colors=always -c phpunit.xml.dist",

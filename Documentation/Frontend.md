@@ -108,9 +108,10 @@ buttons in FlexForm fields, templates, or TypoScript. Review those yourself.
    and 8 px from the row's right edge. Check the
    [gallery](ContentElements.md#gallery-gallery) as well: image overlays and
    the fullscreen lightbox use different controls.
-5. If the site renders mpc-rss feeds, use a compatible mpc-rss revision with
-   Bootstrap 6 templates and lock it in Composer. If you retain Bootstrap 5 RSS
-   templates, update the class names in your site-specific overrides.
+5. If the site renders mpc-rss feeds, update mpc-rss to 2.x, which ships
+   Bootstrap 6 templates. MP Core 2.x cannot be installed together with
+   mpc-rss 1.x. If your site overrides the feed template, update its class
+   names yourself.
 
 ---
 
