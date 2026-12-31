@@ -16,6 +16,15 @@ MP Core delivers a Bootstrap- and Vue-powered site package for TYPO3 13.4 / 14.3
 - PHP `>=8.3 <8.7` (8.3–8.6)
 - Node.js `>=26` and npm `>=10` for the frontend build
 
+## Supported Versions
+
+- **2.x** (Bootstrap 6) receives features, bug fixes, and security fixes.
+- **1.x** (Bootstrap 5.3) receives security fixes only, until 6 months after the
+  stable 2.0.0 release. Until that release, serious bugs are fixed as well.
+
+To stay on Bootstrap 5.3, require `mpc/mp-core:^1.4`. See the
+[security policy](SECURITY.md#supported-versions) for details.
+
 ## Quick Start
 
 From the TYPO3 Composer project root:
