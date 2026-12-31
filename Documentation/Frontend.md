@@ -66,9 +66,27 @@ together. These notes do not apply to TYPO3 backend templates or modules.
 | Dropdown (`.dropdown-menu`, `data-bs-toggle="dropdown"`, `dropstart`) | Use `.menu` and `data-bs-toggle="menu"`. For an image menu that opens toward the inline start, set `data-bs-placement="start-start"` on the trigger. Reserve `.menu-item` for Bootstrap Menu markup; MP Core's navigation links use `.nav-menu-item`. |
 | Accordion based on Collapse | Use `.accordion` with `<details class="accordion-item">` and `<summary class="accordion-header">`. No Collapse JavaScript is needed: `open` sets the initial state, and a shared `name` limits the group to one open panel. |
 | Responsive utilities such as `col-md-6`, `row-cols-xl-3`, or `xxl` | Use `md:col-6`, `xl:row-cols-3`, and `2xl` in markup. The shipped Grid template already maps saved `xxl` values and legacy gutter selections. |
-| Button variants such as `btn btn-primary` | Use `btn btn-solid theme-primary` (or the equivalent secondary, tertiary, or quaternary theme). Review old classes in saved link layouts and rich-text HTML as well as copied templates. |
+| Button variants such as `btn btn-primary` | Use `btn btn-solid theme-primary` (or the equivalent secondary, tertiary, or quaternary theme). The upgrade wizard `mpCoreButtonStyle` converts saved link layouts and rich text; see [Convert saved button styles](#convert-saved-button-styles). Update copied templates yourself. |
 | Form classes such as `.form-select` and `.form-check-input` | MP Core's EXT:form prototype uses `.form-control` for selects, `.check` for checkboxes, and `.radio` for radio buttons, with `.form-check-wrapping-label` on their labels. Check custom prototypes and saved element property overrides as well. |
 | Site CSS using `--bs-primary`, `--bs-body-font-family`, or `--bs-font-sans-serif` for headings | Use `--primary-base`, `--body-font-family`, and `--heading-font-family`, respectively. The built-in site color and web font settings already emit the new tokens; review custom `styles` and theme overrides separately. |
+
+### Convert saved button styles
+
+Back up the database, update the database schema, then run the wizard and flush
+the caches:
+
+```bash
+vendor/bin/typo3 upgrade:run mpCoreButtonStyle
+vendor/bin/typo3 cache:flush
+```
+
+It converts the link layout of content elements and `class` attributes in all
+rich text fields, including `HTML` content elements and other extensions such as
+news. Hidden and deleted records are included. If a link has several button
+styles, the one version 1.x displayed is kept.
+
+Not converted: `btn-light` and `btn-dark`, which have no matching theme, and
+buttons in FlexForm fields, templates, or TypoScript. Review those yourself.
 
 ### Rebuild and verify
 
