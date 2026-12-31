@@ -29,7 +29,7 @@
 		"@floating-ui/dom": "^1.8.1",
 		"bootstrap": "6.0.0-alpha.2",
 		"jarallax": "^3.2.1",
-		"swiper": "^14.5.0",
+		"swiper": "^14.6.0",
 		"vue": "^3.5.48"
 	},
 	"devDependencies": {
