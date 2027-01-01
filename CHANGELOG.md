@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Update Vue to 3.5.49 and rebuild the Vue, slider and gallery bundles.
+
 ## [2.0.0-alpha.1] - 2026-12-31
 
 First test version based on Bootstrap 6. To stay on Bootstrap 5.3, require
