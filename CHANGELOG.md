@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-alpha.4] - 2027-01-02
+
+### Fixed
+
+- Preserve the configured form email logo aspect ratio across email clients.
+- Render TYPO3 Form date pickers without nested wrappers and associate their
+  minute selector with its visible label. Use a native browser date chooser
+  instead of the TYPO3 14.3 initializer, which requires missing jQuery UI.
+- Store form uploads in a private FAL storage, attach them only to the receiver
+  email, delete them after a successful submission and schedule hourly cleanup
+  of abandoned uploads older than 24 hours.
+
 ## [2.0.0-alpha.3] - 2027-01-02
 
 ### Added

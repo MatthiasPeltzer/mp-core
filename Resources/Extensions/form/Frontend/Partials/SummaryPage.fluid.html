@@ -52,15 +52,13 @@
                                                                 <f:if condition="{formValue.isMultiValue}">
                                                                     <f:then>
                                                                         <ul class="image-upload-preview">
-                                                                            <f:for each="{formValue.value}" as="value">
-                                                                                <li class="image-{value.originalResource.extension}">
-                                                                                    <img alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}" src="{f:uri.image(image: value, maxWidth: formValue.element.properties.imageMaxWidth, maxHeight: formValue.element.properties.imageMaxHeight)}">
-                                                                                </li>
+                                                                            <f:for each="{formValue.processedValue}" as="value">
+                                                                                <li>{value}</li>
                                                                             </f:for>
                                                                         </ul>
                                                                     </f:then>
                                                                     <f:else>
-                                                                        <img alt="{formvh:translateElementProperty(element: formValue.element, property: 'altText')}" src="{f:uri.image(image: formValue.value, maxWidth: formValue.element.properties.imageMaxWidth, maxHeight: formValue.element.properties.imageMaxHeight)}">
+                                                                        <f:format.nl2br>{formValue.processedValue}</f:format.nl2br>
                                                                     </f:else>
                                                                 </f:if>
                                                             </f:then>

@@ -21,6 +21,9 @@ use TYPO3\CMS\Extbase\Mvc\Request as ExtbaseRequest;
  */
 final class FormEmailBrandingBuilder
 {
+    private const MAX_LOGO_WIDTH = 220;
+    private const MAX_LOGO_HEIGHT = 48;
+
     public function __construct(
         private readonly SiteLogoResolver $siteLogoResolver,
     ) {}
@@ -42,9 +45,10 @@ final class FormEmailBrandingBuilder
 
         $settings = $site->getSettings();
         $logoReference = trim((string)($settings->get('form.email.logo') ?? ''));
-        $logoUrl = $logoReference !== ''
-            ? $this->siteLogoResolver->resolvePublicFileUrl($logoReference, $site)
-            : '';
+        $logo = $logoReference !== ''
+            ? $this->siteLogoResolver->resolvePublicImage($logoReference, $site)
+            : ['url' => '', 'width' => 0, 'height' => 0];
+        [$logoWidth, $logoHeight] = $this->fitLogo($logo['width'], $logo['height']);
         $logoAlt = trim((string)($settings->get('form.email.logoAlt') ?? ''));
         $headerColorOverride = trim((string)($settings->get('form.email.headerColor') ?? ''));
         $footerColorOverride = trim((string)($settings->get('form.email.footerColor') ?? ''));
@@ -67,7 +71,9 @@ final class FormEmailBrandingBuilder
         }
 
         return [
-            'logoUrl' => $logoUrl,
+            'logoUrl' => $logo['url'],
+            'logoWidth' => $logoWidth,
+            'logoHeight' => $logoHeight,
             'logoAlt' => $logoAlt,
             'homeUrl' => $this->resolveHomeUrl($site, $siteLanguage),
             'headerBackgroundColor' => $headerBackgroundColor !== '' ? $headerBackgroundColor : '#0A406E',
@@ -241,6 +247,27 @@ final class FormEmailBrandingBuilder
         }
 
         return trim((string)$value);
+    }
+
+    /**
+     * @return array{int, int}
+     */
+    private function fitLogo(int $width, int $height): array
+    {
+        if ($width <= 0 || $height <= 0) {
+            return [self::MAX_LOGO_WIDTH, 0];
+        }
+
+        $scale = min(
+            1.0,
+            self::MAX_LOGO_WIDTH / $width,
+            self::MAX_LOGO_HEIGHT / $height,
+        );
+
+        return [
+            max(1, (int)round($width * $scale)),
+            max(1, (int)round($height * $scale)),
+        ];
     }
 
     private function isSafeFooterHyperlink(string $url): bool

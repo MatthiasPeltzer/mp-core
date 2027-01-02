@@ -53,7 +53,10 @@ form.email.footerColor: ''   # empty = site color-secondary
 form.email.footerText: ''    # empty = copyright + Imprint/Privacy from site / mpcConsent.*
 ```
 
-Use a publicly reachable FAL file for the email logo and reference its UID. Empty **`form.email.logo`** means no logo in the mail header. Give a meaningful logo a short `form.email.logoAlt` value.
+Use a publicly reachable FAL file for the email logo and reference its UID. The
+mail layout keeps the file's intrinsic aspect ratio and scales it into a
+220 × 48 px bounding box. Empty **`form.email.logo`** means no logo in the mail
+header. Give a meaningful logo a short `form.email.logoAlt` value.
 
 If `form.email.footerText` is empty, the footer uses the translated or site-level `copyrightText` (or the site identifier) and adds legal links if `mpcConsent.imprintPage` / `mpcConsent.privacyPolicyPage` are configured. Custom footer HTML is **sanitized** in the layout; the plain-text version preserves supported links as text.
 

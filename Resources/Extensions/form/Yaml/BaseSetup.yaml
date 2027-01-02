@@ -42,6 +42,10 @@ TYPO3:
             CountrySelect:
               properties:
                 elementClassAttribute: form-control
+            DatePicker:
+              properties:
+                datePickerInitializationJavaScriptFile: 'EXT:mp_core/Resources/Public/JavaScripts/form-date-picker.js'
+                timeSelectorClassAttribute: form-control
             Checkbox:
               properties:
                 elementClassAttribute: check
