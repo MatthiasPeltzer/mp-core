@@ -24,7 +24,8 @@ In an mpc monorepo with DDEV: `ddev mp-core-build` from the site root.
 
 | Script | Description |
 |--------|-------------|
-| `build` | ESLint + Stylelint + Vite production build |
+| `build` | Bootstrap 6 audit + ESLint + Stylelint + Vite production build + size gate |
+| `audit:bs6` | Reject remaining Bootstrap 5 source patterns |
 | `dev` | Lint + development build (source maps) |
 | `watch` | Development build with watcher |
 | `lint` | ESLint + Stylelint |
@@ -38,6 +39,9 @@ In an mpc monorepo with DDEV: `ddev mp-core-build` from the site root.
 - Config: `vite.config.js`
 - Static copy: `Assets/Static/` → `Resources/Public/` (includes **Favicons**, BackendLayouts)
 - Entry points: `bootstrap`, `screen`, `navigationPrimary|Secondary|Tertiary`, `ckeditor`, `backend`, `print`, `vue`
+- PostCSS keeps Bootstrap's native cascade layers. The frontend entry points
+  `screen` and `navigation*` are emitted into Bootstrap's `custom` layer, while
+  vendor-overriding entries such as `vue` remain unlayered.
 
 See **[Documentation/Frontend.md](../Documentation/Frontend.md)** for architecture, SCSS layers, and Vue components.
 

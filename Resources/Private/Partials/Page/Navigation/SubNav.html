@@ -4,7 +4,7 @@
       xmlns:mpc="http://typo3.org/ns/Mpc/MpCore/ViewHelpers">
 
 <f:if condition="{menuSub}">
-    <nav aria-label="{f:translate(key: 'supplement.areamenu', extensionName: 'mp_core')}" class="d-none d-lg-block">
+    <nav aria-label="{f:translate(key: 'supplement.areamenu', extensionName: 'mp_core')}" class="d-none lg:d-block">
         <ul class="nav flex-column hidden-md-down" id="subnav">
             <f:for as="mainItem" each="{menuSub}" iteration="i">
                 <li class="nav-item mb-1">
@@ -46,7 +46,7 @@
                         </f:else>
                     </f:if>
                     <f:if condition="{mainItem.children} && {mainItem.active}">
-                        <ul class="nav flex-column ps-2">
+                        <ul class="nav flex-column ps-3">
                             <f:for as="mainChild" each="{mainItem.children}">
                                 <f:render arguments="{mainChild: mainChild}" section="submenu"/>
                             </f:for>
@@ -98,7 +98,7 @@
             </f:else>
         </f:if>
         <f:if condition="{mainChild.children}">
-            <ul class="list-unstyled ps-3">
+            <ul class="list-unstyled ps-5">
                 <f:for as="mainChild" each="{mainChild.children}" iteration="i">
                     <f:render arguments="{mainChild: mainChild}" section="submenu"/>
                 </f:for>

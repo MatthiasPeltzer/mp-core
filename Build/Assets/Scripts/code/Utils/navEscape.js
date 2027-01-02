@@ -1,3 +1,5 @@
+import Collapse from 'bootstrap/js/dist/collapse.js';
+
 /**
  * @param {HTMLElement} container
  * @param {EventTarget|null} eventTarget
@@ -18,34 +20,43 @@ function getTargetOpenCollapse(
     const targetSelector = triggerButton.getAttribute('data-bs-target');
     if (targetSelector) {
       const target = container.querySelector(targetSelector);
-      const isOpenOrTransitioning = target instanceof HTMLElement
-        && (target.classList.contains('show') || target.classList.contains('collapsing'));
-      if (isOpenOrTransitioning) {
+      if (target instanceof HTMLElement && target.classList.contains('show')) {
         return target;
       }
     }
 
-    return triggerButton.closest(`${collapseSelector}.show, ${collapseSelector}.collapsing`);
+    return triggerButton.closest(`${collapseSelector}.show`);
   }
 
-  return eventTarget.closest(`${collapseSelector}.show, ${collapseSelector}.collapsing`);
+  return eventTarget.closest(`${collapseSelector}.show`);
 }
 
-function closeAfterTransition(collapse, triggerButton, attempts = 0) {
-  if (collapse.classList.contains('collapsing')) {
-    if (attempts < 100) {
-      setTimeout(() => closeAfterTransition(collapse, triggerButton, attempts + 1), 10);
-    }
-    return;
-  }
+function getDeepestOpenCollapse(container, collapseSelector) {
+  const openCollapses = [...container.querySelectorAll(`${collapseSelector}.show`)];
+  return openCollapses.findLast(
+    (collapse) => !openCollapses.some(
+      (other) => other !== collapse && collapse.contains(other)
+    )
+  ) ?? null;
+}
 
-  if (collapse.classList.contains('show')) {
-    triggerButton.click();
-  }
+function hideCollapse(collapse, triggerButton) {
+  const instance = Collapse.getOrCreateInstance(collapse);
+  const hideAfterOpen = () => {
+    void instance.hide();
+  };
+  const removePendingHide = () => {
+    collapse.removeEventListener('shown.bs.collapse', hideAfterOpen);
+    triggerButton.focus({ preventScroll: true });
+  };
+
+  collapse.addEventListener('shown.bs.collapse', hideAfterOpen, { once: true });
+  collapse.addEventListener('hidden.bs.collapse', removePendingHide, { once: true });
+  void instance.hide();
 }
 
 /**
- * Adds layered Escape handling without importing Bootstrap component instances.
+ * Adds layered Escape handling for Collapse, Menu, and Drawer state.
  *
  * @param {{ container: HTMLElement, collapseButtonSelector: string, collapseSelector?: string }} config
  */
@@ -64,7 +75,7 @@ export function registerTieredEscapeHandler({
       event.target,
       collapseButtonSelector,
       collapseSelector
-    );
+    ) ?? getDeepestOpenCollapse(container, collapseSelector);
 
     if (openCollapse instanceof HTMLElement) {
       const triggerButton = document.querySelector(`[data-bs-target="#${openCollapse.id}"]`);
@@ -73,25 +84,32 @@ export function registerTieredEscapeHandler({
         event.stopImmediatePropagation();
         triggerButton.focus({ preventScroll: true });
 
-        if (openCollapse.classList.contains('collapsing')) {
-          // Bootstrap ignores hide requests while the opening transition is active.
-          closeAfterTransition(openCollapse, triggerButton);
-        } else {
-          triggerButton.click();
-        }
+        hideCollapse(openCollapse, triggerButton);
         return;
       }
     }
 
     const eventContainer = event.target instanceof HTMLElement
-      ? event.target.closest('.dropdown-menu.show')
+      ? event.target.closest('.menu.show')
       : null;
     const openMenu = eventContainer instanceof HTMLElement
       ? eventContainer
-      : container.querySelector('.dropdown-menu.show');
+      : container.querySelector('.menu.show');
 
     if (openMenu instanceof HTMLElement) {
       const toggle = document.querySelector(`[aria-controls="${openMenu.id}"]`);
+      if (toggle instanceof HTMLElement) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        toggle.click();
+        toggle.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    const openDrawer = container.querySelector('dialog.drawer[open]');
+    if (openDrawer instanceof HTMLDialogElement) {
+      const toggle = document.querySelector(`[data-bs-target="#${openDrawer.id}"]`);
       if (toggle instanceof HTMLElement) {
         event.preventDefault();
         event.stopImmediatePropagation();

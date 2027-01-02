@@ -39,7 +39,6 @@ function updateButtonState(button, isOpen) {
   button.setAttribute('title', label);
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  button.classList.toggle('collapsed', !isOpen);
 }
 
 function syncAllButtonStates() {
@@ -61,26 +60,30 @@ function getTriggerButton(event) {
 }
 
 function initPrimaryNavigation() {
-  const dropdown = document.getElementById('main-menu');
-  if (!dropdown) return;
+  const navigation = document.getElementById('main-menu');
+  const menu = document.getElementById('menu');
+  if (!(navigation instanceof HTMLElement) || !menu?.classList.contains('menu')) return;
 
   const body = document.body;
   const headerWrapper = document.querySelector('.header-wrapper');
   const navbarToggler = document.querySelector('.navbar-toggler');
   const navbarTogglerText = document.querySelector('.navbar-toggler span.txt > .visually-hidden');
 
-  dropdown.addEventListener('show.bs.dropdown', () => {
+  navigation.addEventListener('show.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     toggleNavState(true, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
 
-  dropdown.addEventListener('shown.bs.dropdown', () => {
+  navigation.addEventListener('shown.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     openCurrentPageParents(CONFIG.menuSelector);
     syncAllButtonStates();
     scrollToCurrentElement(CONFIG.container);
   });
   
-  dropdown.addEventListener('hide.bs.dropdown', () => {
+  navigation.addEventListener('hide.bs.menu', (event) => {
+    if (event.target !== navbarToggler) return;
     toggleNavState(false, body, headerWrapper, navbarToggler, navbarTogglerText, 
                    openTitleMessage, closeTitleMessage, openNavMessage, closeNavMessage);
   });
@@ -128,7 +131,7 @@ function initPrimaryNavigation() {
   }, 100);
 
   registerTieredEscapeHandler({
-    container: dropdown,
+    container: navigation,
     collapseButtonSelector: CONFIG.buttonSelector,
     collapseSelector: CONFIG.menuSelector
   });

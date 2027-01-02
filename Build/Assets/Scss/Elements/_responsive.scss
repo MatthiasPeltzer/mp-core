@@ -1,3 +1,5 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // responsive
 
 img {
@@ -9,9 +11,48 @@ img {
   width: 100%;
 }
 
+picture.is-media-loading,
+.banner-image.is-media-loading {
+  background-color: color-mix(in oklch, var(--fg-body) 8%, var(--bg-body));
+  position: relative;
+
+  > img {
+    opacity: 0;
+  }
+
+  &::before,
+  &::after {
+    bottom: var(--spacer-3);
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: var(--spacer-3);
+    z-index: 3;
+  }
+
+  &::before {
+    background-color: rgb(0 0 0 / 55%);
+    border-radius: 50%;
+    height: 32px;
+    width: 32px;
+  }
+
+  &::after {
+    @include media-loading-spinner;
+
+    bottom: calc(var(--spacer-3) + 8px);
+    right: calc(var(--spacer-3) + 8px);
+  }
+}
+
+picture.has-media-error,
+.banner-image.has-media-error {
+  background-color: color-mix(in oklch, var(--fg-body) 8%, var(--bg-body));
+}
+
 picture {
-  background-color: var(--bs-body-bg);
-  border-radius: var(--bs-border-radius);
+  background-color: var(--bg-body);
+  border-radius: var(--radius-5);
 
   &[data-aspectratio-xl],
   &[data-aspectratio-lg],
@@ -49,6 +90,20 @@ picture {
 
     &[data-aspectratio-xs="1:1"] {
       aspect-ratio: 1 / 1;
+    }
+  }
+
+  @keyframes media-loading-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    picture.is-media-loading::after,
+    .banner-image.is-media-loading::after,
+    .stage-video-loader .spinner-border {
+      animation: none;
     }
   }
 

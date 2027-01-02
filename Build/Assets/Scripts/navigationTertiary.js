@@ -1,6 +1,6 @@
 /**
  * Tertiary Navigation Entry Point
- * Desktop and mobile navigation with Bootstrap dropdowns and collapses
+ * Desktop and mobile navigation with Bootstrap menus, drawers and collapses
  */
 
 import './code/Navigation/Tertiary/navigation.js';

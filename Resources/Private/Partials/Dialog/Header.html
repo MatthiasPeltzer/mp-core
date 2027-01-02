@@ -1,0 +1,25 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+
+<div class="dialog-header">
+    <div class="container">
+        <div class="row g-0">
+            <div class="flex-grow-1 min-w-0 title">
+                <f:switch expression="{headingLevel}">
+                    <f:case value="2"><h2 class="dialog-title h3" id="{labelId}">{title}</h2></f:case>
+                    <f:defaultCase><h3 class="dialog-title h3" id="{labelId}">{title}</h3></f:defaultCase>
+                </f:switch>
+            </div>
+            <div class="close flex-shrink-0 text-end">
+                <button
+                    aria-label="{closeLabel}"
+                    class="btn-close"
+                    data-bs-dismiss="dialog"
+                    title="{closeLabel}"
+                    type="button"
+                ></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</html>

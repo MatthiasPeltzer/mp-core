@@ -48,15 +48,6 @@
       <trans-unit id="accordion.title" resname="accordion.title">
         <source>Accordion</source>
       </trans-unit>
-      <trans-unit id="accordion.type.bootstrap" resname="accordion.type.bootstrap">
-        <source>Bootstrap Accordion</source>
-      </trans-unit>
-      <trans-unit id="accordion.type.label" resname="accordion.type.label">
-        <source>Type</source>
-      </trans-unit>
-      <trans-unit id="accordion.type.native" resname="accordion.type.native">
-        <source>Native Detail Accordion</source>
-      </trans-unit>
       <trans-unit id="banner.description" resname="banner.description">
         <source>Adds a banner element with optional image, link and background color</source>
       </trans-unit>
@@ -316,7 +307,7 @@
         <source>xl (≥1200px)</source>
       </trans-unit>
       <trans-unit id="grid.breakpoint.xxl" resname="grid.breakpoint.xxl">
-        <source>xxl (≥1400px)</source>
+        <source>2xl (≥1400px)</source>
       </trans-unit>
       <trans-unit id="grid.col.description" resname="grid.col.description">
         <source>Optional Bootstrap column width (col-*). If set, it overrides the default column width for this column position.</source>
@@ -1188,6 +1179,9 @@
       <trans-unit id="sys_file_reference.allow_download" resname="sys_file_reference.allow_download">
         <source>Allow download</source>
       </trans-unit>
+      <trans-unit id="sys_file_reference.caption" resname="sys_file_reference.caption">
+        <source>Caption</source>
+      </trans-unit>
       <trans-unit id="sys_file_reference.outline" resname="sys_file_reference.outline">
         <source>Show Outline</source>
       </trans-unit>
@@ -1390,7 +1384,7 @@
         <source>Applies to</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.body" resname="tx_mpcore_domain_model_webfontfamily.role.body">
-        <source>Body text (--bs-body-font-family)</source>
+        <source>Body text (--body-font-family)</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.custom" resname="tx_mpcore_domain_model_webfontfamily.role.custom">
         <source>Custom CSS variable</source>
@@ -1399,7 +1393,7 @@
         <source>Which CSS custom property this family is assigned to.</source>
       </trans-unit>
       <trans-unit id="tx_mpcore_domain_model_webfontfamily.role.heading" resname="tx_mpcore_domain_model_webfontfamily.role.heading">
-        <source>Headings (--bs-font-sans-serif)</source>
+        <source>Headings (--heading-font-family)</source>
       </trans-unit>
       <trans-unit id="typo3vitedemo_todolist">
         <source>Vue: TodoList</source>

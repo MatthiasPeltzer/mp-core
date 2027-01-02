@@ -27,7 +27,7 @@ const vendorChunks = {
   'vendor-vue': ['/node_modules/vue/', '/node_modules/@vue/'],
   'vendor-swiper': ['/node_modules/swiper/'],
   'vendor-bootstrap': ['/node_modules/bootstrap/'],
-  'vendor-popper': ['/node_modules/@popperjs/'],
+  'vendor-floating-ui': ['/node_modules/@floating-ui/'],
   'vendor-jarallax': ['/node_modules/jarallax/']
 };
 
@@ -67,7 +67,7 @@ export default defineConfig(async ({mode}) => {
       preprocessorOptions: {
         scss: {
           api: 'modern-compiler',
-          silenceDeprecations: ['if-function', 'color-functions', 'global-builtin', 'import'],
+          loadPaths: [resolve(__dirname, 'Assets/Scss')],
           sourcemap: isDev ? 'inline' : false // SCSS sourcemaps
         }
       }

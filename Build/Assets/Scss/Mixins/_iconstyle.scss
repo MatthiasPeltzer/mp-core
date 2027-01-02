@@ -1,10 +1,13 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "utilities" as *;
+
 // Mixins: Reusable styles for socialmedia icons
-@mixin icon-style($name, $color) {
+@mixin icon-style($name, $color, $base-path: "../Images/Icons/") {
   .icon-#{$name} {
-    mask-image: url("#{$icon-path}icon-#{$name}.svg");
+    mask-image: url("#{$base-path}icon-#{$name}.svg");
 
     @include forced-colors {
-      background-image: url("#{$icon-path}icon-#{$name}.svg");
+      background-image: url("#{$base-path}icon-#{$name}.svg");
     }
   }
 
@@ -13,25 +16,25 @@
 
     .icon-#{$name} {
       background-color: $color;
-      mask-image: url("#{$icon-path}icon-#{$name}.svg");
+      mask-image: url("#{$base-path}icon-#{$name}.svg");
     }
   }
 }
 
 // Mixins: Reusable styles for icons
-@mixin apply-icon-style($icon-name) {
+@mixin apply-icon-style($icon-name, $base-path: "../Images/Icons/") {
   &::before {
-    mask-image: url("#{$icon-base-path}#{$icon-name}.svg");
+    mask-image: url("#{$base-path}#{$icon-name}.svg");
 
     @include forced-colors {
-      background-image: url("#{$icon-base-path}#{$icon-name}.svg");
+      background-image: url("#{$base-path}#{$icon-name}.svg");
     }
   }
 }
 
 // Mixin for masked icons with forced-colors accessibility fallback
 @mixin masked-icon($icon-url, $size: 24px) {
-  background-color: var(--bs-body-color);
+  background-color: var(--fg-body);
   content: '';
   display: block;
   height: $size;

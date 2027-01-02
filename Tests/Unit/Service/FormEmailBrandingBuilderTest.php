@@ -40,6 +40,13 @@ final class FormEmailBrandingBuilderTest extends TestCase
     {
         $file = $this->createMock(File::class);
         $file->method('getPublicUrl')->willReturn('https://example.test/fileadmin/logo.png');
+        $file->method('getProperty')->willReturnCallback(
+            static fn (string $property): int => match ($property) {
+                'width' => 180,
+                'height' => 180,
+                default => 0,
+            },
+        );
         $linkService = $this->createMock(LinkService::class);
         $linkService->method('resolveByStringRepresentation')
             ->with('t3://file?uid=5')
@@ -88,6 +95,8 @@ final class FormEmailBrandingBuilderTest extends TestCase
         $brand = $builder->buildFromRequest($request);
 
         self::assertSame('https://example.test/fileadmin/logo.png', $brand['logoUrl']);
+        self::assertSame(48, $brand['logoWidth']);
+        self::assertSame(48, $brand['logoHeight']);
         self::assertSame('mpcore', $brand['logoAlt']);
         self::assertSame('https://example.test/', $brand['homeUrl']);
         self::assertSame('#112233', $brand['headerBackgroundColor']);

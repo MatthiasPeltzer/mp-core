@@ -43,7 +43,7 @@ Used by stage, banner, singleteaser, and others.
 | `tx_link_switch` | check | Enable link button |
 | `tx_link` | link | Page, file, URL, record, or `ce_modal` content element (when action = modal) |
 | `tx_link_text` | input | Custom link label (`displayCond`: switch on) |
-| `tx_link_layout` | select | `btn btn-primary/secondary/tertiary/quaternary`, `internal-link`, `external-link`, `download` |
+| `tx_link_layout` | select | `btn btn-solid theme-primary/secondary/tertiary/quaternary`, `internal-link`, `external-link`, `download` |
 | `tx_link_position` | select | `btn-center`, `btn-left`, `btn-right` |
 
 ### Header palette (`header_config`)
@@ -51,7 +51,7 @@ Used by stage, banner, singleteaser, and others.
 | Field | Type | Description |
 |-------|------|-------------|
 | `header_kicker` | input | Text above headline |
-| `tx_header_style` | select | Override semantic level: `h1`–`h6` (visual class) |
+| `tx_header_style` | select | Set the visual heading style (`h1`–`h6`) independently of the heading level |
 | `tx_header_inside` | check | Render header inside content area |
 
 ### Grid / background (container TCA)
@@ -76,6 +76,19 @@ Used by banner, singleteaser, stage, menu_subpages, containers.
 **TCA:** `Configuration/TCA/Overrides/tt_content_gallery.php`  
 **Wizard:** `Configuration/TsConfig/Page/ContentElement/Element/Gallery.tsconfig`  
 **Frontend:** Vue `GallerySwiper` for slider/thumbs layouts; static layouts otherwise.
+
+### Image controls
+
+- In the single-image and tile layouts, select an image to open the fullscreen
+  lightbox. Its 40 × 40 px previous and next buttons flank a centered
+  current/total counter that updates on each image change. The close button
+  uses a white cross in both light and dark mode. Caption and copyright appear
+  directly below the image; the lightbox scrolls when an image or its text is
+  taller than the screen.
+- The 32 × 32 px buttons over images are separate from the lightbox controls.
+  Where the layout offers them, available actions depend on the image's
+  metadata: a long description opens a dialog, while download and copyright
+  controls open a menu beside the button when space allows.
 
 ### Layout
 
@@ -110,7 +123,7 @@ When **Autoplay** is enabled on slider or thumbs layouts, a pause/resume control
 | Field | Notes |
 |-------|-------|
 | `header_kicker`, `header`, `subheader`, `bodytext` | RTE on `bodytext` |
-| `image` | Multi-image; FAL `description`/`link`/`title`/`caption` passthrough |
+| `image` | Multi-image; FAL `description`/`link`/`title` passthrough. `caption` can be set per image and defaults to the file metadata |
 
 ---
 
@@ -217,7 +230,7 @@ RTE definition lists are also available inside the main RTE preset (toolbar plug
 
 ## Container elements (b13/container)
 
-All five container CTypes register via `B13\Container\Tca\Registry::configureContainer()`.
+The six container CTypes register via `B13\Container\Tca\Registry::configureContainer()`.
 Child content lives in **colPos 101** for every container (shared by design — children are
 scoped by `tx_container_parent`, not colPos alone). Page backend layouts use colPos 0–4;
 **do not assign colPos 101 to page columns.**
@@ -233,13 +246,16 @@ Shared wrapper field `grid_container` and palette `grid_container_pallet` are de
 
 **TCA:** `tt_content_accordion.php`
 
+Existing and new records use the Bootstrap 6 accordion, which is built on native
+`<details>` and `<summary>`. Editors do not select a rendering variant.
+
 | Field | Type | Description |
 |-------|------|-------------|
-| `container_accordion_type` | select | `1` Bootstrap, `2` native `<details>` |
-| `container_headline` | input | Section title |
-| `container_accordion_toggle` | check | Collapse toggle UI |
-| `container_accordion_toggle_all` | check | Expand/collapse all |
-| `container_accordion_open` | check | First panel open |
+| `container_headline` | select | Panel heading level; headings use the site's heading font |
+| `container_accordion_toggle` | check | Open a panel on page load |
+| `container_accordion_toggle_all` | check | Allow multiple panels to stay open |
+| `container_accordion_open` | number | Position of the panel to open on page load |
+| `container_accordion_faq_schema` | check | Add `FAQPage` structured data for eligible questions and answers |
 | `grid_container` | check | Width container |
 
 **Allowed child CTypes:** same as tabs — `header`, `text`, `textpic`, `ce_accordion`, `ce_tabs`,
@@ -291,7 +307,7 @@ When **Autoplay** is enabled, a pause/resume control appears next to the next-ar
 **TCA:** `tt_content_grid.php` — Bootstrap column editor.
 
 Child elements share a **single backend drop zone** (colPos 101). On the frontend,
-[`Grid.html`](../Resources/Private/Templates/Container/Grid.html) distributes children
+`Resources/Private/Templates/Container/Grid.html` distributes children
 **round-robin** across the configured number of columns (`grid_columns`, 1–4). Child
 **sort order** determines placement; `grid_col1`–`grid_col4` and offsets control column
 widths only.
@@ -300,7 +316,7 @@ widths only.
 |-------|------|-------------|
 | `grid_type` | select | `ul` (list) or `div` (div wrapper) |
 | `grid_columns` | select | 1–4 columns |
-| `grid_breakpoint` | select | `xl`, `md`, `lg`, `xxl` |
+| `grid_breakpoint` | select | `xl`, `md`, `lg`, `2xl` |
 | `grid_col1` … `grid_col4` | select | Bootstrap width 1–12 per column |
 | `grid_offset1` … `grid_offset4` | select | Column offsets |
 | `grid_gutter` | select | Gutter 0–5 |

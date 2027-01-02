@@ -16,7 +16,7 @@ import {
 import {
   closeOtherSubmenus,
   hasOpenDesktopOrMobileNav,
-  isDropdownNavLinkClick,
+  isMenuNavLinkClick,
   openCurrentPageParents,
   scheduleNavOverlaySync,
   scrollToCurrentElement
@@ -34,8 +34,6 @@ const CONFIG = {
   mobile: {
     container: '#main-menu',
     menuButton: '#main-menu-button',
-    solrButton: '#solr-button',
-    dropdownSelector: '#main-menu .dropdown-menu',
     collapseButtonSelector: '[data-bs-toggle="collapse"]',
     menuSelector: '.collapse'
   },
@@ -59,7 +57,6 @@ function updateButtonState(button, isOpen) {
       button.setAttribute('title', visibleLabel);
     }
     button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    button.classList.toggle('collapsed', !isOpen);
     return;
   }
 
@@ -67,7 +64,6 @@ function updateButtonState(button, isOpen) {
   button.setAttribute('title', label);
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  button.classList.toggle('collapsed', !isOpen);
 }
 
 /**
@@ -122,26 +118,26 @@ function syncActiveNavClasses() {
 }
 
 function initDesktopNavigation() {
-  document.addEventListener('show.bs.dropdown', (event) => {
+  document.addEventListener('show.bs.menu', (event) => {
     if (!event.target.closest(CONFIG.desktop.container)) return;
     syncActiveNavClasses();
   });
 
-  document.addEventListener('shown.bs.dropdown', (event) => {
+  document.addEventListener('shown.bs.menu', (event) => {
     if (!event.target.closest(CONFIG.desktop.container)) return;
     syncActiveNavClasses();
     updateDesktopButtonTitles();
   });
 
-  document.addEventListener('hide.bs.dropdown', (event) => {
+  document.addEventListener('hide.bs.menu', (event) => {
     if (!event.target.closest(CONFIG.desktop.container)) return;
-    if (isDropdownNavLinkClick(event.clickEvent)) return;
+    if (isMenuNavLinkClick(event.clickEvent)) return;
     syncActiveNavClasses();
   });
 
-  document.addEventListener('hidden.bs.dropdown', (event) => {
+  document.addEventListener('hidden.bs.menu', (event) => {
     if (!event.target.closest(CONFIG.desktop.container)) return;
-    if (isDropdownNavLinkClick(event.clickEvent)) return;
+    if (isMenuNavLinkClick(event.clickEvent)) return;
     syncActiveNavClasses();
     updateDesktopButtonTitles();
   });
@@ -220,14 +216,11 @@ function updateMobileMenuButton(button, isOpen) {
 }
 
 /**
- * @param {Event} event
  * @param {boolean} isOpening
  */
-function handleMobileDropdown(event, isOpening) {
-  const button = event.target.closest(`${CONFIG.mobile.menuButton}, ${CONFIG.mobile.solrButton}`);
+function handleMobileMenu(isOpening) {
+  const button = document.querySelector(CONFIG.mobile.menuButton);
   if (!button) return;
-
-  if (!isOpening && isDropdownNavLinkClick(event.clickEvent)) return;
 
   if (isOpening) {
     document.body.classList.add('active-nav-body');
@@ -236,7 +229,7 @@ function handleMobileDropdown(event, isOpening) {
     scheduleNavOverlaySync(
       document.body,
       headerWrapper,
-      () => !!document.querySelector(`${CONFIG.mobile.dropdownSelector}.show, #main-menu.show`)
+      () => hasOpenDesktopOrMobileNav(CONFIG.desktop.container)
     );
   }
 
@@ -244,24 +237,32 @@ function handleMobileDropdown(event, isOpening) {
 }
 
 function initMobileNavigation() {
-  document.addEventListener('show.bs.dropdown', (event) => handleMobileDropdown(event, true));
-  document.addEventListener('hide.bs.dropdown', (event) => handleMobileDropdown(event, false));
-  document.addEventListener('shown.bs.dropdown', (event) => {
-    const openMobileMenu = document.querySelector(`${CONFIG.mobile.dropdownSelector}.show`);
-    if (openMobileMenu instanceof HTMLElement
-      && !(event.target instanceof Element && event.target.matches('.btn-search-nav'))) {
-      openCurrentPageParents(CONFIG.mobile.menuSelector);
-      syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.collapseButtonSelector);
-      scrollToCurrentElement(CONFIG.mobile.container);
-    }
+  const container = document.querySelector(CONFIG.mobile.container);
+  const toggler = document.querySelector(CONFIG.mobile.menuButton);
+  if (!container || !toggler) return;
+
+  container.addEventListener('show.bs.menu', (event) => {
+    if (event.target === toggler) handleMobileMenu(true);
+  });
+  container.addEventListener('hide.bs.menu', (event) => {
+    if (event.target === toggler) handleMobileMenu(false);
+  });
+  container.addEventListener('shown.bs.menu', (event) => {
+    if (event.target !== toggler) return;
+    openCurrentPageParents(CONFIG.mobile.menuSelector);
+    syncAllButtonStates(CONFIG.mobile.container, CONFIG.mobile.collapseButtonSelector);
+    scrollToCurrentElement(CONFIG.mobile.container);
   });
 
   document.addEventListener('click', (event) => {
     const button = event.target.closest(`${CONFIG.mobile.container} ${CONFIG.mobile.collapseButtonSelector}`);
     if (!button) return;
 
-    const isCurrentlyCollapsed = button.classList.contains('collapsed');
-    updateButtonState(button, isCurrentlyCollapsed);
+    const targetSelector = button.getAttribute('data-bs-target');
+    const targetMenu = targetSelector ? document.querySelector(targetSelector) : null;
+    const isOpen = targetMenu?.classList.contains('show')
+      ?? button.getAttribute('aria-expanded') === 'true';
+    updateButtonState(button, isOpen);
   });
 
   document.addEventListener('show.bs.collapse', (event) => {
@@ -311,29 +312,27 @@ function initMobileNavigation() {
 }
 
 function closeMobileMenus() {
-  const mainMenu = document.getElementById('main-menu');
-  const navbarToggler = document.querySelector('.navbar-toggler');
-  
-  if (mainMenu?.classList.contains('show') && navbarToggler) {
-    navbarToggler.click();
+  const toggler = document.querySelector(CONFIG.mobile.menuButton);
+  if (toggler?.getAttribute('aria-expanded') === 'true') {
+    toggler.click();
   }
   
   document.querySelectorAll(`${CONFIG.mobile.container} .collapse.show`).forEach(menu => {
     const button = document.querySelector(`[data-bs-target="#${menu.id}"]`);
-    if (button && !button.classList.contains('collapsed')) {
+    if (button?.getAttribute('aria-expanded') === 'true') {
       button.click();
     }
   });
 }
 
 function closeDesktopMenus() {
-  document.querySelectorAll('.first-nav-button.show, .first-nav-btn.show, #nav-desktop .dropdown-toggle.show').forEach(button => {
+  document.querySelectorAll('.first-nav-button.show, .first-nav-btn.show').forEach(button => {
     button.click();
   });
   
   document.querySelectorAll(`${CONFIG.desktop.container} .collapse.show`).forEach(menu => {
     const button = document.querySelector(`[data-bs-target="#${menu.id}"]`);
-    if (button && !button.classList.contains('collapsed')) {
+    if (button?.getAttribute('aria-expanded') === 'true') {
       button.click();
     }
   });

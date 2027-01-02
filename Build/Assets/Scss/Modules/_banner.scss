@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // banner
 
 .banner {
@@ -12,7 +15,7 @@
   }
 
   &-link {
-    @include font-size(map-get($font-size-scale, md));
+    @include font-size(map.get($font-size-scale, md));
 
     font-weight: 500;
 
@@ -39,7 +42,7 @@
     position: relative;
 
     &::after {
-      background-color: var(--bs-body-color);
+      background-color: var(--fg-body);
       content: "";
       display: block;
       height: 24px;
@@ -62,7 +65,7 @@
     }
   }
 
-  .col-12.col-lg-8.col-xl-9 & {
+  .col-12.lg\:col-8.xl\:col-9 & {
     margin: 0;
   }
 }

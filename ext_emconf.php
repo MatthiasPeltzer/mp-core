@@ -15,7 +15,7 @@ $EM_CONF['mp_core'] = [
         'suggests' => [
             'news' => '13.4.0-14.3.99',
             'mpc_vidply' => '1.1.0-1.99.99',
-            'mpc_rss' => '1.0.0-1.99.99',
+            'mpc_rss' => '2.0.0-2.99.99',
         ],
     ],
     'autoload' => [
@@ -23,9 +23,9 @@ $EM_CONF['mp_core'] = [
             'Mpc\\MpCore\\' => 'Classes',
         ],
     ],
-    'state' => 'stable',
+    'state' => 'alpha',
     'author' => 'Matthias Peltzer',
     'author_email' => 'mail@mpcore.de',
     'author_company' => 'private',
-    'version' => '1.4.5',
+    'version' => '2.0.0',
 ];

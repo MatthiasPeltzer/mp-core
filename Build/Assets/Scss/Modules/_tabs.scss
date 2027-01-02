@@ -1,1 +1,19 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // tabs
+
+.tab-navigation .nav-tabs {
+  border-bottom: 1px solid var(--gray-700);
+  gap: 0;
+  margin-bottom: 0;
+
+  .nav-item {
+    display: list-item;
+  }
+
+  .nav-link {
+    display: block;
+    margin-bottom: -1px;
+    padding: 8px 16px;
+  }
+}

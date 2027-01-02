@@ -1,6 +1,6 @@
 // Mixins
-@import "Mixins/mixins";
-@import "Base/fonts";
-@import "Base/Bootstrap/bootstrap-config";
+@use "Mixins/mixins" as *;
+@use "Base/fonts" as *;
+@use "Base/Bootstrap/bootstrap-config" as *;
 // Templates
-@import "Modules/Navigation/Tertiary/navigation";
+@use "Modules/Navigation/Tertiary/navigation" as *;

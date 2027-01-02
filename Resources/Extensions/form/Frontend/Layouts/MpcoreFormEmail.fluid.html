@@ -47,7 +47,14 @@
                             <tr>
                                 <td align="center" valign="top" style="padding:0 0 12px 0;">
                                     <a href="{emailBrand.homeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-                                        <img src="{emailBrand.logoUrl -> core:normalizedUrl()}" alt="{emailBrand.logoAlt}" width="220" height="48" style="width:220px;border:0;" />
+                                        <f:if condition="{emailBrand.logoHeight}">
+                                            <f:then>
+                                                <img src="{emailBrand.logoUrl -> core:normalizedUrl()}" alt="{emailBrand.logoAlt}" width="{emailBrand.logoWidth}" height="{emailBrand.logoHeight}" style="display:block;width:{emailBrand.logoWidth}px;max-width:100%;height:auto;border:0;" />
+                                            </f:then>
+                                            <f:else>
+                                                <img src="{emailBrand.logoUrl -> core:normalizedUrl()}" alt="{emailBrand.logoAlt}" width="{emailBrand.logoWidth}" style="display:block;width:{emailBrand.logoWidth}px;max-width:100%;height:auto;border:0;" />
+                                            </f:else>
+                                        </f:if>
                                     </a>
                                 </td>
                             </tr>

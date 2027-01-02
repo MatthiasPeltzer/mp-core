@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // header logo
 
 .logo-wrapper {
@@ -24,12 +27,11 @@
 
 .header {
   &-text {
-    @include font-size(map-get($font-size-scale, 6xl));
+    @include font-size(map.get($font-size-scale, 6xl));
   }
 
   &-image,
   &-image-small {
-    display: block;
     flex-shrink: 0;
     max-width: 100%;
 

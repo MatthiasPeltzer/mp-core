@@ -28,6 +28,21 @@ defined('TYPO3') || die();
                 'default' => 0,
             ],
         ],
+        // NULL means "use the caption from the file metadata", like title and description in core.
+        'caption' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:mp_core/Resources/Private/Language/locallang_db.xlf:sys_file_reference.caption',
+            'l10n_mode' => 'prefixLangTitle',
+            'config' => [
+                'type' => 'text',
+                'cols' => 20,
+                'rows' => 3,
+                'nullable' => true,
+                'placeholder' => '__row|uid_local|metadata|caption',
+                'mode' => 'useOrOverridePlaceholder',
+                'default' => null,
+            ],
+        ],
     ];
 
     ExtensionManagementUtility::addTCAcolumns('sys_file_reference', $newColumns);

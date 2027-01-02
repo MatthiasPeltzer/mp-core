@@ -55,6 +55,7 @@ export default [
     // These run via `node scripts/*.js`, not in the browser.
     files: [
       "scripts/**/*.js",
+      "scripts/**/*.mjs",
       "Scripts/**/*.js",
       "vite.config.js",
       "postcss.config.js",

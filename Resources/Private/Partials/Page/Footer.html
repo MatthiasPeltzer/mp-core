@@ -2,7 +2,7 @@
 
 <f:variable name="langVar"><f:spaceless><f:for as="langText" each="{site.configuration.languages}"><f:if condition="{langText.languageId} == {data.sys_language_uid} && {langText.copyrightText}">{langText.copyrightText}</f:if></f:for></f:spaceless></f:variable>
 
-<footer class="footer pt-4 pb-4" aria-label="{f:translate(key: 'footer.info', extensionName: 'mp_core')}">
+<footer class="footer pt-7 pb-7" aria-label="{f:translate(key: 'footer.info', extensionName: 'mp_core')}">
     <div class="container">
         <f:if condition="{site.configuration.socialMediaSwitch} == 1">
             <f:render arguments="{_all}" partial="Footer.SocialMedia"/>
@@ -10,7 +10,7 @@
         </f:if>
         <f:render arguments="{metaNavFooter: metaNavFooter}" partial="Navigation/MetaNavFooter"/>
         <f:if condition="{copyright}">
-            <p class="copyright text-center pt-3 pb-3">
+            <p class="copyright text-center pt-5 pb-5">
                 <f:if condition="{langVar -> f:format.trim()} != ''">
                     <f:then>
                         © {langVar} {copyright}

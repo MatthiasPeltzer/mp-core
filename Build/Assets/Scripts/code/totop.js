@@ -13,7 +13,7 @@ if (totop && bg) {
     const scrollPercent = maxScrollHeight > 0 ? scrollTop / maxScrollHeight : 0;
     const degrees = scrollPercent * 360;
 
-    bg.style.background = `#fff conic-gradient(var(--bs-primary) ${degrees}deg, #fff ${degrees}deg) center center / 60px`;
+    bg.style.background = `#fff conic-gradient(var(--primary-base) ${degrees}deg, #fff ${degrees}deg) center center / 60px`;
     totop.classList.toggle('on', scrollTop > 250);
   }
 

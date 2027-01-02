@@ -21,9 +21,9 @@ flowchart LR
   subgraph output [Frontend head]
     Partial["Favicons.html\nheaderData 2039"]
     Manifest["Manifest.html\npageType 8412"]
-    Partial --> SiteCfg
-    Partial --> Public
-    Manifest --> Public
+    SiteCfg --> Partial
+    Public --> Partial
+    Public --> Manifest
   end
 ```
 
@@ -72,6 +72,9 @@ If **none** of those keys are set, **defaults** from the extension are used:
 | Manifest | `f:uri.page(pageType: 8412)` (dynamic) |
 
 All `href` values go through `f:uri.image` (site files) or `f:uri.page` (manifest).
+If you set only some site-specific icon fields, the missing icons are not
+filled individually from bundled files. The dynamic manifest remains the
+fallback when `webmanifest` is unset.
 
 ### Extra `<meta>` tags (same partial)
 

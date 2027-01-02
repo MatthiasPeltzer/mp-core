@@ -10,6 +10,7 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use TYPO3\CMS\Core\Http\HtmlResponse;
+use TYPO3\CMS\Core\Routing\InvalidRouteArgumentsException;
 use TYPO3\CMS\Core\Site\Entity\Site;
 
 /**
@@ -102,6 +103,11 @@ final class RobotsTxtMiddleware implements MiddlewareInterface
             $lines[] = $rule;
         }
 
+        foreach ($this->resolveSearchPagePaths($site) as $searchPath) {
+            $lines[] = 'Disallow: ' . $searchPath . '$';
+            $lines[] = 'Disallow: ' . $searchPath . '?';
+        }
+
         $crawlDelay = (int)$this->resolveSiteSetting($site, 'seo.robots.crawlDelay', 0);
         if ($crawlDelay > 0) {
             $lines[] = 'Crawl-delay: ' . $crawlDelay;
@@ -150,6 +156,38 @@ final class RobotsTxtMiddleware implements MiddlewareInterface
         }
 
         return array_values(array_unique($urls));
+    }
+
+    /**
+     * Paths of the site search page (`PIDs.pidSearch`) in every site language.
+     * Each search term and filter combination is a new uncached URL, so crawlers
+     * that follow them keep the server busy without anything worth indexing.
+     * The rules match the page itself and its query strings, not other paths
+     * that share the same prefix.
+     *
+     * @return list<string>
+     */
+    private function resolveSearchPagePaths(Site $site): array
+    {
+        $searchPageId = (int)$this->resolveSiteSetting($site, 'PIDs.pidSearch', 0);
+        if ($searchPageId <= 0) {
+            return [];
+        }
+
+        $paths = [];
+        foreach ($site->getLanguages() as $language) {
+            try {
+                $path = $site->getRouter()->generateUri($searchPageId, ['_language' => $language])->getPath();
+            } catch (InvalidRouteArgumentsException) {
+                continue;
+            }
+            $path = rtrim($path, '/');
+            if ($path !== '') {
+                $paths[] = $path;
+            }
+        }
+
+        return array_values(array_unique($paths));
     }
 
     /**

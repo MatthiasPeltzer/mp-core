@@ -1,24 +1,27 @@
 import { notifyDynamicContentReady, pausePlayersInside } from './vidply-dynamic-content.js';
 
 /**
- * Initialise VidPly inside modals on open and pause players when closed.
+ * Initialise VidPly inside dialogs on open and pause players when closed.
  */
 export function initModalContent() {
-  document.querySelectorAll('.modal[data-bs-backdrop]').forEach((modal) => {
-    if (!(modal instanceof HTMLElement) || modal.dataset.mpcModalBound === '1') {
+  document.querySelectorAll('.dialog').forEach((dialog) => {
+    const contentRoot = dialog.querySelector('[data-modal-content-root]');
+    if (
+      !(dialog instanceof HTMLElement)
+      || !contentRoot
+      || dialog.dataset.mpcModalBound === '1'
+    ) {
       return;
     }
 
-    modal.dataset.mpcModalBound = '1';
+    dialog.dataset.mpcModalBound = '1';
 
-    modal.addEventListener('shown.bs.modal', () => {
-      const root = modal.querySelector('[data-modal-content-root]');
-      notifyDynamicContentReady(root);
+    dialog.addEventListener('shown.bs.dialog', () => {
+      notifyDynamicContentReady(contentRoot);
     });
 
-    modal.addEventListener('hide.bs.modal', () => {
-      const root = modal.querySelector('[data-modal-content-root]') ?? modal.querySelector('.modal-body');
-      pausePlayersInside(root);
+    dialog.addEventListener('hide.bs.dialog', () => {
+      pausePlayersInside(contentRoot);
     });
   });
 }

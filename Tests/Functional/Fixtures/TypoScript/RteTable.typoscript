@@ -1,0 +1,16 @@
+@import 'EXT:mp_core/Configuration/Extensions/fluid_styled_content/TypoScript/Helper/ParseFunc.typoscript'
+
+page = PAGE
+page {
+    10 = TEXT
+    10 {
+        value = <figure class="table"><table class="table-sortable"><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table></figure>
+        parseFunc = < lib.parseFunc_RTE
+    }
+
+    20 = TEXT
+    20 {
+        value = <figure class="table"><table><thead><tr><th>B</th></tr></thead><tbody><tr><td>2</td></tr></tbody></table></figure>
+        parseFunc = < lib.parseFunc_RTE
+    }
+}

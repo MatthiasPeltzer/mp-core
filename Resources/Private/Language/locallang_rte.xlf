@@ -186,6 +186,9 @@
       <trans-unit id="style.paragraph.subheader" resname="style.paragraph.subheader">
         <source>Paragraph: Subheader</source>
       </trans-unit>
+      <trans-unit id="style.table.sortable" resname="style.table.sortable">
+        <source>Table: Sortable</source>
+      </trans-unit>
       <trans-unit id="style.text.bold" resname="style.text.bold">
         <source>Text: Bold</source>
       </trans-unit>

@@ -1,55 +1,55 @@
 // Backend
 // Mixins
-@import "Mixins/mixins";
+@use "Mixins/mixins" as *;
 // Base
-@import "Base/fonts";
-@import "Base/Bootstrap/bootstrap-config";
+@use "Base/fonts" as *;
+@use "Base/Bootstrap/bootstrap-config" as *;
 // Templates
-@import "Templates/general";
-@import "Templates/onecol";
-@import "Templates/twocol";
+@use "Templates/general" as *;
+@use "Templates/onecol" as *;
+@use "Templates/twocol" as *;
 // Elements
-@import "Elements/blockquote";
-@import "Elements/buttons";
-@import "Elements/carousel";
-@import "Elements/details";
-@import "Elements/figures";
-@import "Elements/forms";
-@import "Elements/frame";
-@import "Elements/gradients";
-@import "Elements/gridlightdark";
-@import "Elements/headlines";
-@import "Elements/icons";
-@import "Elements/imagepositions";
-@import "Elements/links";
-@import "Elements/lists";
-@import "Elements/modal";
-@import "Elements/responsive";
-@import "Elements/switch";
-@import "Elements/tables";
-@import "Elements/typography";
+@use "Elements/blockquote" as *;
+@use "Elements/buttons" as *;
+@use "Elements/carousel" as *;
+@use "Elements/details" as *;
+@use "Elements/figures" as *;
+@use "Elements/forms" as *;
+@use "Elements/frame" as *;
+@use "Elements/gradients" as *;
+@use "Elements/gridlightdark" as *;
+@use "Elements/headlines" as *;
+@use "Elements/icons" as *;
+@use "Elements/imagepositions" as *;
+@use "Elements/links" as *;
+@use "Elements/lists" as *;
+@use "Elements/modal" as *;
+@use "Elements/responsive" as *;
+@use "Elements/switch" as *;
+@use "Elements/tables" as *;
+@use "Elements/typography" as *;
 
 // Modules
-@import "Modules/accordion";
-@import "Modules/article";
-@import "Modules/banner";
-@import "Modules/footer";
-@import "Modules/gallery";
-@import "Modules/grid";
-@import "Modules/header";
-@import "Modules/offcanvas";
-@import "Modules/share";
-@import "Modules/singleteaser";
-@import "Modules/stage";
-@import "Modules/swiper-vue-placeholder";
-@import "Modules/sticky";
-@import "Modules/supplement";
-@import "Modules/tabs";
-@import "Modules/teaser";
+@use "Modules/accordion" as *;
+@use "Modules/article" as *;
+@use "Modules/banner" as *;
+@use "Modules/footer" as *;
+@use "Modules/gallery" as *;
+@use "Modules/grid" as *;
+@use "Modules/header" as *;
+@use "Modules/drawer" as *;
+@use "Modules/share" as *;
+@use "Modules/singleteaser" as *;
+@use "Modules/stage" as *;
+@use "Modules/swiper-vue-placeholder" as *;
+@use "Modules/sticky" as *;
+@use "Modules/supplement" as *;
+@use "Modules/tabs" as *;
+@use "Modules/teaser" as *;
 
 // Extensions
-@import "Extensions/fluid_styled_content";
-@import "Extensions/indexed_search";
-@import "Extensions/news";
-@import "Extensions/solr";
+@use "Extensions/fluid_styled_content" as *;
+@use "Extensions/indexed_search" as *;
+@use "Extensions/news" as *;
+@use "Extensions/solr" as *;
 // scss-docs-end import-stack

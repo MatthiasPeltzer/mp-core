@@ -1,4 +1,6 @@
-@import "Header/header";
-@import "Header/search";
-@import "Header/skipnav";
-@import "Header/logo";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
+@use "Header/header" as *;
+@use "Header/search" as *;
+@use "Header/skipnav" as *;
+@use "Header/logo" as *;

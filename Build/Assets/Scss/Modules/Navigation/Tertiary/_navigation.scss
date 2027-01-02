@@ -1,13 +1,15 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // Shared base styles
-@import "../navigation-base";
-@import "../metanav-base";
+@use "../navigation-base" as *;
+@use "../metanav-base" as *;
 // MetaNav (Tertiary-specific overrides)
-@import "metanav";
+@use "metanav" as *;
 // Breadcrumb
-@import "../breadcrumb";
+@use "../breadcrumb" as *;
 // Mainnav (Tertiary-specific)
-@import "mainnav";
+@use "mainnav" as *;
 // Subnav
-@import "../subnav";
+@use "../subnav" as *;
 // Pagination
-@import "../pagination";
+@use "../pagination" as *;

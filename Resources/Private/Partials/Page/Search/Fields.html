@@ -11,7 +11,7 @@
                 <input class="form-control{f:if(condition: size, then: ' form-control-{size}')}" id="{inputId}" maxlength="300" name="{inputName}" type="search" value="{query}" autocomplete="off">
             </f:else>
         </f:if>
-        <button class="btn btn-primary{f:if(condition: size, then: ' btn-{size}')}" type="submit">{f:translate(key: 'search.submit', extensionName: 'mp_core')}</button>
+        <button class="btn btn-solid theme-primary{f:if(condition: size, then: ' btn-{size}')}" type="submit">{f:translate(key: 'search.submit', extensionName: 'mp_core')}</button>
     </div>
     <f:if condition="{suggestUrl}">
         <ul id="{listId}" class="tx-indexedsearch-suggest-list" role="listbox" aria-label="{f:translate(key: 'search.suggestions', extensionName: 'mp_core')}" hidden="hidden"></ul>

@@ -15,6 +15,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\Uri;
+use TYPO3\CMS\Core\Routing\RouterInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Site\Entity\SiteSettings;
@@ -202,6 +203,52 @@ final class RobotsTxtMiddlewareTest extends TestCase
         $body = $this->bodyOf($response);
         self::assertStringContainsString('User-agent: GPTBot', $body);
         self::assertStringContainsString('User-agent: ClaudeBot', $body);
+    }
+
+    #[Test]
+    public function disallowsSearchPageInEveryLanguage(): void
+    {
+        $de = $this->createMock(SiteLanguage::class);
+        $de->method('getBase')->willReturn(new Uri('https://example.com/'));
+        $en = $this->createMock(SiteLanguage::class);
+        $en->method('getBase')->willReturn(new Uri('https://example.com/en/'));
+
+        $router = $this->createMock(RouterInterface::class);
+        $router->method('generateUri')->willReturnCallback(
+            static fn (int $pageId, array $parameters): Uri => new Uri(
+                $parameters['_language'] === $en ? 'https://example.com/en/search' : 'https://example.com/suche'
+            )
+        );
+
+        $site = $this->createMock(Site::class);
+        $site->method('getBase')->willReturn(new Uri('https://example.com/'));
+        $site->method('getIdentifier')->willReturn('main');
+        $site->method('getSettings')->willReturn(SiteSettings::createFromSettingsTree(['PIDs' => ['pidSearch' => 35]]));
+        $site->method('getDefaultLanguage')->willReturn($de);
+        $site->method('getLanguages')->willReturn([$de, $en]);
+        $site->method('getRouter')->willReturn($router);
+
+        $cache = $this->createMock(FrontendInterface::class);
+        $cache->method('get')->willReturn(false);
+        $middleware = new RobotsTxtMiddleware($cache);
+
+        $body = $this->bodyOf($middleware->process($this->request('/robots.txt', $site), $this->passthroughHandler()));
+
+        self::assertStringContainsString("Disallow: /suche\$\nDisallow: /suche?\n", $body);
+        self::assertStringContainsString("Disallow: /en/search\$\nDisallow: /en/search?\n", $body);
+        self::assertLessThan(strpos($body, 'Sitemap:'), strpos($body, 'Disallow: /suche$'));
+    }
+
+    #[Test]
+    public function omitsSearchRulesWithoutSearchPage(): void
+    {
+        $cache = $this->createMock(FrontendInterface::class);
+        $cache->method('get')->willReturn(false);
+        $middleware = new RobotsTxtMiddleware($cache);
+
+        $body = $this->bodyOf($middleware->process($this->request('/robots.txt', $this->site()), $this->passthroughHandler()));
+
+        self::assertStringNotContainsString('$', $body);
     }
 
     #[Test]

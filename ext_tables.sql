@@ -28,7 +28,6 @@ CREATE TABLE sys_file_metadata
 CREATE TABLE sys_file_reference
 (
 	allow_download tinyint(1) unsigned DEFAULT '0' NOT NULL,
-	caption        varchar(1024)       DEFAULT ''  NOT NULL,
 	outline        tinyint(1) unsigned DEFAULT '0' NOT NULL
 );
 
@@ -44,7 +43,6 @@ CREATE TABLE tt_content
 	container_accordion_faq_schema int(11) unsigned DEFAULT '0'  NOT NULL,
 	container_accordion_toggle     int(11) unsigned DEFAULT '0'  NOT NULL,
 	container_accordion_toggle_all int(11) unsigned DEFAULT '0'  NOT NULL,
-	container_accordion_type       int(11) unsigned DEFAULT '1'  NOT NULL,
 	container_headline             tinytext,
 	container_tab_open             int(11) unsigned DEFAULT '1'  NOT NULL,
 	gallery_columns                int(11) unsigned DEFAULT '1'  NOT NULL,

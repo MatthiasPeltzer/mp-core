@@ -60,31 +60,45 @@ final class SiteLogoResolver
      */
     public function resolvePublicFileUrl(string $fileReference, Site $site): string
     {
+        return $this->resolvePublicImage($fileReference, $site)['url'];
+    }
+
+    /**
+     * @return array{url: string, width: int, height: int}
+     */
+    public function resolvePublicImage(string $fileReference, Site $site): array
+    {
         $fileReference = trim($fileReference);
         if ($fileReference === '') {
-            return '';
+            return ['url' => '', 'width' => 0, 'height' => 0];
         }
 
         try {
             $file = $this->resolveFile($fileReference);
         } catch (\Throwable) {
-            return '';
+            return ['url' => '', 'width' => 0, 'height' => 0];
         }
 
         if ($file === null) {
-            return '';
+            return ['url' => '', 'width' => 0, 'height' => 0];
         }
 
         $publicUrl = $file->getPublicUrl() ?? '';
         if ($publicUrl === '') {
-            return '';
+            return ['url' => '', 'width' => 0, 'height' => 0];
         }
 
         if (str_starts_with($publicUrl, 'http://') || str_starts_with($publicUrl, 'https://')) {
-            return $publicUrl;
+            $url = $publicUrl;
+        } else {
+            $url = rtrim((string)$site->getBase(), '/') . '/' . ltrim($publicUrl, '/');
         }
 
-        return rtrim((string)$site->getBase(), '/') . '/' . ltrim($publicUrl, '/');
+        return [
+            'url' => $url,
+            'width' => max(0, (int)$file->getProperty('width')),
+            'height' => max(0, (int)$file->getProperty('height')),
+        ];
     }
 
     /**

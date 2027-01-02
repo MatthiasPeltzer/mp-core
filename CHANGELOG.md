@@ -5,6 +5,113 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Preserve the TYPO3 Form date picker initializer when rebuilding frontend assets.
+
+## [2.0.0-alpha.4] - 2027-01-02
+
+### Fixed
+
+- Preserve the configured form email logo aspect ratio across email clients.
+- Render TYPO3 Form date pickers without nested wrappers and associate their
+  minute selector with its visible label. Use a native browser date chooser
+  instead of the TYPO3 14.3 initializer, which requires missing jQuery UI.
+- Store form uploads in a private FAL storage, attach them only to the receiver
+  email, delete them after a successful submission and schedule hourly cleanup
+  of abandoned uploads older than 24 hours.
+
+## [2.0.0-alpha.3] - 2027-01-02
+
+### Added
+
+- Load stage videos fully before starting playback, with a loading spinner and a poster fallback. Show the same bottom-right loading indicator for dimension-safe content images.
+- Update PostCSS Preset Env to 11.6.4.
+
+## [2.0.0-alpha.2] - 2027-01-01
+
+### Changed
+
+- Update Vue to 3.5.49 and rebuild the Vue, slider and gallery bundles.
+- Update the copyright notice in the license file to © 2027.
+
+## [2.0.0-alpha.1] - 2026-12-31
+
+First test version based on Bootstrap 6. To stay on Bootstrap 5.3, require
+`mpc/mp-core:^1.4`.
+
+### Added
+
+- Keep the site search out of search indexes. `robots.txt` disallows the search page from the `PIDs.pidSearch` setting in every site language, the search page gets `noindex,follow`, and its filter, sorting and spelling-suggestion links get `rel="nofollow"`.
+- Add a keyboard-accessible copy icon beside the first line of each frontend code panel. The localized feedback clears after five seconds or when another copy starts.
+- Let editors make a content table sortable with the CKEditor style "Table: Sortable". Column titles become buttons that sort text, numbers, and dates in the page language, announce the new order to screen readers, and keep keyboard focus. Tables with merged cells or several header rows stay unsorted.
+- Keep the first column visible while a wide content table scrolls sideways, if it contains row titles and takes up at most 40% of the width.
+- Name horizontally scrolling content tables after their caption for screen readers, and remove their extra tab stop when the table fits.
+- Let editors set a caption for each use of an image, including in galleries. Without one, the caption from the file metadata is used.
+- Convert saved Bootstrap 5 button styles with the upgrade wizard `mpCoreButtonStyle`. It updates the link layout of content elements and buttons in rich text and HTML elements, for example from `btn btn-primary` to `btn btn-solid theme-primary`.
+- Run `npm run audit:bs6` before the production build to catch selected Bootstrap 5 classes, JavaScript hooks, and Sass `@import` statements in frontend sources.
+
+### Changed
+
+- Limit version 1.x (Bootstrap 5.3) to security fixes until 6 months after the stable 2.0.0 release. Serious bugs in 1.x are still fixed until 2.0.0 is released.
+- Upgrade the frontend from Bootstrap 5.3 to Bootstrap `6.0.0-alpha.2` and switch menu positioning from Popper to Floating UI. Rebuild the shipped CSS and JavaScript bundles.
+- Upgrade Dart Sass to `1.109.0`, replace legacy `@import` with `@use` and `@forward`, and remove `silenceDeprecations`. Preserve Bootstrap's cascade layers in PostCSS so the site styles and Bootstrap utilities apply in the intended order.
+- Render content overlays and image lightboxes as native Dialogs, and desktop flyouts and the mobile menus of navigation types 1, 2, and 3 as Menus. Render the Bootstrap-styled accordion with native `<details>` and `<summary>`.
+- Use the Bootstrap 6 accordion for all accordion records and remove the variant selector from the TYPO3 editor. Existing records keep their panels and opening settings.
+- Update frontend templates, RTE button presets, and link-layout choices to use Bootstrap 6 themes and utilities. Grid rendering still accepts saved `xxl` breakpoints and preserves the spacing of existing gutter selections.
+- Publish site colors and editor-managed body and heading fonts with the new CSS tokens, including `--primary-base`, `--body-font-family`, and `--heading-font-family`.
+- Use a consistent 2 px outline on hover, pointer focus, and keyboard focus for links, buttons, form fields, teasers, and accordion headers, keeping component-specific placement and improving accordion outline contrast.
+- Use stronger borders for form fields, checkboxes, and radio buttons, including fields with errors, so they reach a contrast of at least 3:1 in light and dark mode.
+- Use a stronger text color for table captions, so they keep enough contrast on the dark page background.
+- Update `stylelint-scss` to 7.6.1 and raise the gzip and Brotli budgets for the screen and secondary navigation stylesheets, along with the total Brotli budget.
+- Update Swiper to 14.6.0 and rebuild the slider and gallery bundles.
+
+### Fixed
+
+- Show the caption from the file metadata below images, in the image lightbox, and in galleries. Use the body text color so captions keep enough contrast.
+- Show the caption and copyright directly below the image in the lightbox, and move the long description into a collapsible section. Make the lightbox scroll when its content is taller than the screen.
+- Open the matching long description when a content element or thumbnail gallery contains several images. Make the gallery lightbox scroll when an image is taller than the screen.
+- Vertically center icons beside the labels of button-styled links in rich text.
+- Omit site-specific Google verification values when generating site settings documentation.
+- Restore the styling of dropdowns, checkboxes, and radio buttons in TYPO3 forms by giving them Bootstrap 6 classes.
+- Restore the desktop mega-menu's full-width layout and align submenu buttons at the right edge of each row. Restore mobile drawer spacing, and keep the header theme switch thumb visible in light and dark mode.
+- Restore spacing and alignment for breadcrumbs, section navigation, tabs, accordions, text with media, and gallery sliders.
+- Use the site's configured heading font for accordion panel headings.
+- Restore the gallery lightbox's 40 × 40 px navigation and close buttons, keep the close icon white in both themes, and center the current/total image counter in the footer. The counter updates as visitors move between images.
+- Open the selected image in the gallery lightbox by mouse or keyboard, without a Bootstrap carousel error.
+- When closing a gallery slider lightbox, move the slider to the last image viewed and focus its open-image link.
+- Restore 32 × 32 px image overlay buttons and the description icon. Download and copyright menus open beside their buttons when there is room.
+- Restore the dropdown arrows on the Solr search filters and sort button in light, dark, and forced-colors modes.
+- Restore the light gray active search filter chips with black text and dark borders in both themes, including their hover and keyboard-focus colors.
+- Restore the light gray count pills on selected Solr filters, with bold black numbers centered inside the buttons in both themes.
+- Open the navigation type 1 menu as a full-width dropdown directly below the header again, as in Bootstrap 5, instead of a full-screen drawer. It now uses a Bootstrap Menu, so the header menu button itself turns into the close X and the dark overlay covers the page behind the menu. Clicks inside the menu keep it open; Escape closes open submenus first, then the menu. The "Menü" label next to the menu button sits vertically centred again (`line-height: 1`, which Bootstrap 6 no longer sets on `.navbar-toggler`).
+- Wrap long section navigation entries instead of cutting them off, and restore their body text color without a background on active entries in both themes.
+- Restore the navigation type 2 desktop flyouts as in Bootstrap 5. Panels use the 16 px body font without a rounded border, shadow, scroll area, or open/close animation. Submenu buttons span the full panel width without borders. The 36 × 36 px close button is fully opaque instead of using Bootstrap 6's half-transparent default, sits 1rem in from the right edge, and shows a visible 2 px outline on hover and keyboard focus.
+- Open the navigation type 2 mobile menu as a full-width dropdown directly below the header again, as in Bootstrap 5, instead of a gray full-screen drawer. The header menu button turns into the close X, and the dark overlay covers the page behind the menu. Menu entries span the full width without browser-default button borders. Escape closes the menu and returns focus to the menu button. Resizing to the desktop layout also closes it.
+- Open the navigation type 3 mobile menu with the same full-width dropdown behavior as navigation types 1 and 2. Replace the full-screen drawer and its separate close button with the header menu toggle, including the close X, page overlay, Escape-to-close focus return, and responsive close behavior.
+- Keep the navtype-3 mobile header toggle visible when the current navigation branch opens by scrolling within the menu panel instead of the header.
+- Align navtype-3 submenu buttons 8 px from the right edge of each row and vertically centre them alongside their labels, even when the labels wrap.
+- Separate navtype-3 menu items on mobile and desktop with a single divider between entries. The last item of each list and the list itself no longer show a line, while active-link underlines and button outlines remain.
+- Inset the focus and hover outlines of navtype-3 menu text links by 2 px on mobile and desktop. Submenu buttons keep their existing outline offsets. Desktop links next to a submenu button now span the row up to the button. Mobile menu links and submenu buttons show the same rounded, inset outline on hover as on keyboard focus.
+- Give navtype-2 mobile lists dividers only between items, with no trailing or extra top divider. Inset text-link outlines by 2 px on mobile and desktop while keeping submenu button offsets, and match mobile hover corners to keyboard focus.
+- Add 16 px of padding to all frontend `<pre>` elements.
+- Run the production Bootstrap 6 asset build in CI and fail if its generated public assets are not committed. Correct frontend `lh-base` utilities to the Bootstrap 6 `lh-md` utility.
+- Leave `--tertiary` and `--quaternary` unset unless the site configuration sets a color, as in Bootstrap 5. The `theme-tertiary` and `theme-quaternary` classes fall back to `#300` and `#777`. The navigation backgrounds that use these variables stay transparent by default instead of turning gray.
+
+### Accessibility
+
+- Keep menu controls' expanded states in sync, close nested navigation one level at a time with Escape, and return keyboard focus to the corresponding trigger.
+- Announce the current image position from the lightbox footer and keep inactive lightbox slides out of the tab order.
+
+### Upgrade
+
+- Update the database schema and run the upgrade wizard `mpCoreEmptyFileReferenceCaption`, so images without their own caption show the one from the file metadata.
+- Back up the database and run the upgrade wizard `mpCoreButtonStyle` to convert saved button styles.
+- If you use mpc-rss, update it to version 2.0 as well. Composer no longer installs MP Core 2.0 together with mpc-rss 1.x.
+- If your site overrides MP Core's templates or styles, review Bootstrap 5 hooks, responsive classes, and custom CSS tokens before deploying. See the [Bootstrap 6 upgrade notes](Documentation/Frontend.md#bootstrap-6-upgrade-notes).
+
 ## [1.4.5] - 2026-12-19
 
 ### Accessibility

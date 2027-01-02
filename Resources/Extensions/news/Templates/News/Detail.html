@@ -152,7 +152,7 @@
             <h2>
                 <f:translate key="related-links"/>
             </h2>
-            <ul class="list-unstyled pb-3">
+            <ul class="list-unstyled pb-5">
                 <f:for as="relatedLink" each="{newsItem.relatedLinks}">
                     <li>
                         <f:link.typolink class="external-link" parameter="{relatedLink.uri}" target="{n:targetLink(link:relatedLink.uri)}" title="{relatedLink.title}">
@@ -167,7 +167,7 @@
     </f:if>
 
     <f:if condition="{settings.backPid}">
-        <f:link.page class="btn btn-primary" pageUid="{settings.backPid}">
+        <f:link.page class="btn btn-solid theme-primary" pageUid="{settings.backPid}">
             <f:translate key="back-link"/>
         </f:link.page>
     </f:if>

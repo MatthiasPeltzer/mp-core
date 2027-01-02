@@ -1,7 +1,9 @@
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
 // footer
 
 .footer {
   background-attachment: fixed;
-  color: var(--bs-body-color);
+  color: var(--fg-body);
   margin-top: 0;
 }

@@ -78,7 +78,7 @@ final class MpCoreTcaManifest
         'pages' => ['newsletter', 'socialmedia', 'breadcrumb', 'mainCategory'],
         'sys_category' => [],
         'sys_file_metadata' => ['is_accessible'],
-        'sys_file_reference' => ['outline', 'allow_download'],
+        'sys_file_reference' => ['outline', 'allow_download', 'caption'],
         'sys_template' => [],
     ];
 

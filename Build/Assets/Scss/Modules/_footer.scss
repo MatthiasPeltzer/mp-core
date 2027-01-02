@@ -1,5 +1,7 @@
-@import "Footer/footer";
-@import "Footer/footer-socials";
-@import "Footer/footer-minimap";
-@import "Footer/footer-footernav";
-@import "Footer/totop";
+@use "Base/Bootstrap/bootstrap-config" as *;
+@use "Mixins/mixins" as *;
+@use "Footer/footer" as *;
+@use "Footer/footer-socials" as *;
+@use "Footer/footer-minimap" as *;
+@use "Footer/footer-footernav" as *;
+@use "Footer/totop" as *;

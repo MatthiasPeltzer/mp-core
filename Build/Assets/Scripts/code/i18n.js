@@ -85,7 +85,13 @@ const messages = {
         newWindow: 'Neues Fenster',
         suggestNone: 'Keine Vorschläge',
         suggestOne: 'Ein Vorschlag verfügbar',
-        suggestMany: '{{count}} Vorschläge verfügbar'
+        suggestMany: '{{count}} Vorschläge verfügbar',
+        tableScrollRegion: 'Tabelle, horizontal scrollbar',
+        tableSortedAscending: 'Sortiert nach {{column}}, aufsteigend',
+        tableSortedDescending: 'Sortiert nach {{column}}, absteigend',
+        codeCopy: 'Code kopieren',
+        codeCopied: 'Kopiert!',
+        codeCopyFailed: 'Kopieren nicht möglich. Bitte den Code manuell kopieren.'
     },
     en: {
         prevSlide: 'Previous slide',
@@ -171,7 +177,13 @@ const messages = {
         newWindow: 'New window',
         suggestNone: 'No suggestions',
         suggestOne: 'One suggestion available',
-        suggestMany: '{{count}} suggestions available'
+        suggestMany: '{{count}} suggestions available',
+        tableScrollRegion: 'Table, scrolls horizontally',
+        tableSortedAscending: 'Sorted by {{column}}, ascending',
+        tableSortedDescending: 'Sorted by {{column}}, descending',
+        codeCopy: 'Copy code',
+        codeCopied: 'Copied!',
+        codeCopyFailed: 'Could not copy. Please copy the code manually.'
     }
 };
 

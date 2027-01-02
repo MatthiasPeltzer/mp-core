@@ -1,5 +1,5 @@
 const SELECTORS = {
-  accordion: (id) => `[data-bs-target="#accordion-${id}"]`,
+  accordion: (id) => `[data-mpc-target="#accordion-${id}"]`,
   tabs: (id) => `[data-bs-target="#tab-content-${id}"]`,
   scrollList: '.list-scroll',
   scrollLink: 'li a'
