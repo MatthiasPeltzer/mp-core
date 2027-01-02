@@ -18,6 +18,38 @@
     }
   }
 
+  &-video {
+    order: 0;
+    position: relative;
+    width: 100%;
+
+    video {
+      display: block;
+    }
+  }
+
+  &-video-loader {
+    background-color: rgb(0 0 0 / 55%);
+    border-radius: 50%;
+    bottom: var(--spacer-3);
+    display: grid;
+    height: 32px;
+    place-items: center;
+    pointer-events: none;
+    position: absolute;
+    right: var(--spacer-3);
+    width: 32px;
+    z-index: 3;
+
+    &[hidden] {
+      display: none;
+    }
+
+    .spinner-border {
+      @include media-loading-spinner;
+    }
+  }
+
   &-link {
     margin-top: revert;
 
@@ -34,6 +66,7 @@
         display: inline-block;
       }
     }
+
   }
 
   &-content-wrapper {

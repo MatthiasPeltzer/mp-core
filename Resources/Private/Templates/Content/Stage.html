@@ -52,8 +52,11 @@
             </f:if>
         </f:then>
         <f:else>
-            <div class="stage-video" data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
-                <video autoplay class="img-fluid" muted playsinline poster="{f:uri.image(image: files.0)}" src="{f:uri.image(image: video.0)}"></video>
+            <div class="stage-video" data-stage-video data-aspectratio-lg="16:9" data-aspectratio-md="16:9" data-aspectratio-sm="16:9" data-aspectratio-xl="16:9" data-aspectratio-xs="16:9">
+                <video class="img-fluid" muted playsinline preload="auto" poster="{f:uri.image(image: files.0)}" src="{f:uri.image(image: video.0)}" aria-hidden="true"></video>
+                <div class="stage-video-loader" data-stage-video-loader hidden aria-hidden="true">
+                    <span class="spinner-border"></span>
+                </div>
             </div>
         </f:else>
     </f:if>

@@ -88,3 +88,18 @@
     mask: none !important;
   }
 }
+
+@mixin media-loading-spinner {
+  animation: media-loading-spin .75s linear infinite;
+  border: 2px solid rgb(255 255 255 / 35%);
+  border-right-color: var(--white);
+  border-radius: 50%;
+  display: block;
+  height: 16px;
+  width: 16px;
+
+  @include forced-colors {
+    border-color: CanvasText;
+    border-right-style: none;
+  }
+}

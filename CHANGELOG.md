@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-alpha.3] - 2027-01-02
+
+### Added
+
+- Load stage videos fully before starting playback, with a loading spinner and a poster fallback. Show the same bottom-right loading indicator for dimension-safe content images.
+- Update PostCSS Preset Env to 11.6.4.
+
 ## [2.0.0-alpha.2] - 2027-01-01
 
 ### Changed
